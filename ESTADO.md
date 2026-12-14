@@ -1,6 +1,6 @@
 # Estado del proyecto (para reanudar)
 
-**Última actualización:** 14/12/2026, tras el prompt 7.
+**Última actualización:** 14/12/2026, tras el prompt 8.
 **Actividad:** *Actividad 2: Generación de entornos de pruebas y casos de test asistidos por IA*. El enunciado está en
 `psuiadesoft02_act2.docx`, que no se publica.
 **Repositorio:** https://github.com/JavierLima/DesarrolloIAAct2 (rama `main`).
@@ -31,7 +31,8 @@
 | 4 | **165 pruebas de integración**: 164 superadas y 1 `xfail`. Cobertura total del 99 %. La mutación detecta 12 de 12. **FALLO-1** encontrado. |
 | 5 | **42 pruebas de interfaz** con Playwright: 41 superadas y 1 `xfail`. La mutación detecta 6 de 6. **FALLO-2** encontrado. |
 | 6 | Se subió el proyecto a GitHub: 2 commits (`631c386` y `29c5f23`). |
-| 7 | Este `ESTADO.md`, reescrito para reanudar otro día. Los scripts de mutación se pasaron de la carpeta temporal al proyecto (`herramientas/mutaciones/`). **Cambios sin commit ni push** (ver «Avisos»). |
+| 7 | Este `ESTADO.md`, reescrito para reanudar otro día. Los scripts de mutación se pasaron de la carpeta temporal al proyecto (`herramientas/mutaciones/`). |
+| 8 | Commit y push de lo anterior. **Todo el trabajo está subido a GitHub.** |
 
 ### Estado de los objetivos (`docs/01`, apartado 4)
 
@@ -120,8 +121,8 @@ capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para 
 
 ## Avisos
 
-- **Cambios del prompt 7 sin subir:** `ESTADO.md`, `herramientas/mutaciones/`, `pyproject.toml` (excepción de
-  línea larga para las listas de mutantes) y `docs/` (registro del prompt 7). Hay que pedir el commit y el push.
+- El repositorio local y GitHub están al día. Para seguir en otro ordenador: `git clone`, `.\instalar.ps1` y leer este
+  archivo. El commit y el push se hacen solo cuando el alumno los pide.
 - **Nunca subir** `instance/` (base de datos real y clave secreta), el enunciado `.docx` ni datos personales del
   alumno. Las capturas deben mostrar solo datos de prueba (`ana@example.com`, etc.).
 - **Haz capturas de la conversación sobre la marcha** (`docs/capturas/0N_prompt_respuesta.png`). Hay del prompt 1 al

@@ -370,6 +370,26 @@ y este registro, `docs/03` y `docs/00`.
 
 ---
 
+## Prompt 8: commit y push
+**Fecha:** 14/12/2026 · **Tipo:** control de versiones
+
+**Alumno:**
+> commit y push
+
+**Asistente:** no hizo preguntas. Antes del commit comprobó que no se subían el email del alumno ni la reserva real.
+Hizo el commit de los cambios del prompt 7 (`8979f39`) y lo subió. Después corrigió `ESTADO.md`, que decía que esos
+cambios estaban sin subir, registró este prompt y subió también esa corrección.
+
+**Archivos creados o cambiados:** `ESTADO.md` y este registro.
+
+**Verificación:** `git status` muestra la rama local igual que `origin/main`.
+
+**Problemas:** ninguno.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
 <!-- PLANTILLA para nuevas entradas (el asistente la rellena tras cada prompt)
 
 ## Prompt N: título corto
