@@ -18,6 +18,7 @@ prompt: la tabla indica a qué prompt corresponde cada una).
 | `06_prompt_respuesta.png` | Respuesta al prompt 9 (propiedades) — del alumno. El número es el de la captura, no el del prompt |
 | `07_promt_respuesta.png` | Respuesta al prompt 12 (concurrencia) — del alumno. Revisada en el prompt 13: sin datos personales |
 | `08_prompt_respuesta.png` | Respuesta al prompt 13 (corrección de fallos y estrés) — del alumno. Revisada en el prompt 15: sin datos personales |
+| `p21_cobertura_final.png` | Informe de cobertura final (99 %; líneas 99,9 %, ramas 97,8 %), prompt 21, tras borrar el código muerto — de la IA |
 | `09_prompt_respuesta.png` | Respuesta al prompt 17 (pruebas que faltaban) — del alumno. Revisada en el prompt 18 (después del primer commit, L37): sin datos personales |
 | `p13_estres_150_usuarios.png` | Informe de Locust con 150 usuarios y 100 conexiones: errores por tiempo de espera (L31) |
 | `p5_portada.png` | Portada con un partido abierto, tomada por las pruebas de interfaz |

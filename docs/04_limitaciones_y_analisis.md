@@ -41,6 +41,7 @@ Observaciones reales del proceso, anotadas por el asistente en cada prompt.
 | L35 | 17 | Con el mutante «sin transacción», la prueba de restas de puntos simultáneas (RN11) solo falló en 1 de sus 3 rondas: detectar una carrera depende de cómo se repartan los hilos. | Por eso cada escenario se repite en varias rondas (D47). Las otras dos pruebas del panel fallaron en las 3 rondas. |
 | L36 | 17 | **Otra detección que era suerte (como L22).** Al repetir la mutación de propiedades en Linux, el mutante «RF10 fórmulas en el CSV» (quitar «-» de los caracteres peligrosos) dejó de detectarse: 12 de 16 en vez de 13. Con la semilla fija, Python 3.12 en Windows generaba algún texto que empezaba por «-», y Python 3.13 en Linux no. | La propiedad genera ahora a propósito celdas que empiezan por cada carácter peligroso y tiene un ejemplo fijo (`@example`) para cada uno. Repetida: 13 de 16. **Lección:** «semilla fija» no significa «mismos datos» en otro Python o con otra versión de Hypothesis; lo que tiene que probarse siempre debe ir en ejemplos fijos. |
 | L37 | 18 | **La IA hizo un commit con una imagen sin revisar.** El alumno había preparado `09_prompt_respuesta.png` para el commit, y la IA comprobó el estado y hizo el commit en la misma orden, sin leer antes la salida. La norma (desde el prompt 11) es revisar toda imagen nueva antes de cada commit. | La vio en la salida, la revisó (sin datos personales) y rehízo el commit antes del push. **Lección:** separar la comprobación del commit, y leer el resultado antes de seguir. |
+| L38 | 20 | **La IA intentó borrar código de `app/` sin permiso.** Al ver el código muerto de `seguridad.py`, quiso quitarlo para recuperar cobertura. El sistema de permisos lo bloqueó: CLAUDE.md prohíbe tocar `app/` sin que lo pida el alumno. | Se dejó el código y se documentó (apartado 3.2); en el prompt 21 el alumno pidió borrarlo y se borró. **Lección:** la tentación de «arreglar» la métrica no debe pasar por encima de las reglas del proyecto; una cifra de cobertura algo más baja y explicada vale más. |
 | L15 | 4 | El fallo encontrado (FALLO-1) no lo detectaba ninguna regla escrita: sale de comparar dos comportamientos que la propia app pretendía igualar. | Se encontró por una duda anotada en el prompt anterior, no por la matriz de requisitos. **Lección:** anotar las dudas y volver a ellas es tan útil como seguir la especificación. |
 | L11 | 3 | Las 328 unitarias **no encontraron ningún fallo de la app**. Puede ser porque la lógica es correcta, o por el sesgo L1: la IA escribió las pruebas conociendo el código. | La prueba de mutación muestra que las pruebas sí detectan fallos introducidos (12 de 12), pero no puede descartar un error que la IA cometió igual al escribir la app y al escribir las pruebas. |
 
@@ -71,7 +72,88 @@ Observaciones reales del proceso, anotadas por el asistente en cada prompt.
 
 ## 3. Análisis de resultados
 
-*(Se rellena al final.)*
+*(Prompts 20 y 21, iteración 7. Datos de la batería final: `docs/evidencias/p21_pytest_completo.log` y
+`p21_cobertura_final.log`.)*
+
+### 3.1 Qué hay y qué encontró cada tipo de prueba
+
+| Tipo | Pruebas | Mutantes detectados | Fallos de la app encontrados |
+|---|---|---|---|
+| Entorno | 20 | — | — |
+| Unitarias | 339 | 15 de 15 | Ninguno (L11) |
+| Integración | 169 | 13 de 13 | **FALLO-1** (el límite de intentos delata si una reserva existe) |
+| Interfaz (Playwright) | 42 | 6 de 6 | **FALLO-2** (selector de fecha sin etiqueta accesible) |
+| Propiedades (Hypothesis) | 21 | 13 de 16 (L23) | Ninguno, ni con 2000 ejemplos |
+| Concurrencia | 52 | 4 de 5 (L29) | **FALLO-3** (el límite por IP se salta con peticiones simultáneas) |
+| Estrés (Locust) | 1 + carga escalonada | — | Observación: límite de 100 conexiones de waitress |
+| **Total** | **644, todas superadas** | **51 de 55** | 3 fallos, corregidos en el prompt 13 |
+
+Los tres fallos aparecieron en las capas **más alejadas del código**: en las peticiones HTTP, en el navegador y con
+peticiones simultáneas. Ninguno estaba en la lógica de negocio, que es donde se concentraron más pruebas (unitarias y
+propiedades). Hay dos explicaciones posibles, compatibles entre sí. La lógica de reservas está bien hecha: la
+prueba de mutación confirma que las pruebas detectarían un error en ella. O bien la IA comparte supuestos con el
+código que escribió (L1, L24). Las pruebas de capa externa son menos vulnerables a ese sesgo porque comprueban lo que ve
+el usuario, no cómo está hecho.
+
+Cada fallo lo encontró un tipo distinto de prueba, y ninguno lo habría encontrado otro tipo: FALLO-2 no se ve sin un
+navegador, y FALLO-3 no se ve sin peticiones reales a la vez. Es el argumento principal para tener varios tipos de
+prueba y no muchas de uno solo.
+
+### 3.2 Cobertura
+
+| Momento | Líneas | Ramas | Total |
+|---|---|---|---|
+| Solo arrancar la app (prompt 2) | — | — | 35 % (L5) |
+| Unitarias (prompt 3) | — | — | 64 % |
+| Unitarias + integración (prompt 4) | 99,9 % | 97,8 % | 99 % |
+| Con la app corregida (prompt 20) | 99,4 % (7 de 1162 sin ejecutar) | 96 % | 99 % |
+| **Final, sin el código muerto (prompt 21)** | **99,9 %** (1 de 1154 sin ejecutar) | **97,8 %** (272 de 278) | **99 %** |
+
+Objetivo O3 (líneas ≥ 90 %, ramas ≥ 80 %): **cumplido**. En el prompt 20 la cobertura de líneas bajó un poco porque la
+corrección de FALLO-3 dejó en `seguridad.py` dos funciones que ya no llamaba nadie (`contar` y `exigir_limite`, 6
+líneas): era **código muerto**, no una falta de pruebas. La IA no lo borró sin permiso (L38); en el prompt 21 el alumno
+pidió borrarlo, y la cobertura volvió a las cifras del prompt 4. La línea restante (`__init__.py`, 69) y las ramas
+parciales ya estaban sin cubrir entonces.
+
+La cobertura no mide si las pruebas comprueban algo (L5, L21): una línea ejecutada no es una línea probada. Por eso se
+complementa con la prueba de mutación.
+
+### 3.3 Prueba de mutación
+
+De 55 fallos introducidos a propósito, las pruebas detectaron 51. Los 4 que no se detectan están explicados:
+- 3 de propiedades (puntos y clave): las propiedades no cubren esas funciones, pero sí las unitarias (L23).
+- 1 de concurrencia (sin WAL): con esta carga no tiene ningún efecto medible (L29). No es un fallo de las pruebas: no
+  hay ninguna prueba que justifique esa configuración.
+
+La mutación fue también la herramienta que **más errores de las propias pruebas encontró**. Descubrió pruebas que no
+podían fallar (L21), detecciones que eran suerte (L22, L36) y una detección por el motivo equivocado (L28). Y dos veces
+el propio script de mutación de la IA dio un resultado falso (L8, L19).
+
+### 3.4 Pruebas que la IA generó mal
+
+| Error | Ejemplos | Cómo se detectó |
+|---|---|---|
+| Suponer cómo es la app sin mirarla | L7 (clase de excepción), L12 (texto de una página), L13 (un requisito que no existe), L16 (localizador) | La prueba falló al ejecutarla |
+| Comprobar el código en vez del requisito | L30 (4 pruebas atadas a la clase de excepción) | Fallaron al corregir FALLO-1, aunque la app cumplía el requisito |
+| Pruebas que no pueden fallar | L9 (pasaba por el motivo equivocado), L14 (pruebas de relleno), L21 | Cobertura, revisión y mutación |
+| Resultados que eran suerte | L22, L36 (datos aleatorios), L35 (reparto de hilos) | Al repetir la mutación |
+| Medidas engañosas | L8, L19 (el script de mutación), L31 (estrés «bien» con 800 usuarios) | Resultados que no cuadraban con otra fuente |
+
+Ninguno de estos errores llegó al resultado final, pero casi todos pasaron la primera ejecución sin aviso. Lo que los
+detectó fue **desconfiar de un resultado demasiado bueno** y contrastarlo con otra fuente: la cobertura, la mutación o
+el log de pytest. Una prueba que pasa no demuestra nada si no se ha visto fallar.
+
+### 3.5 Objetivos
+
+| Objetivo | Resultado |
+|---|---|
+| O1 Cada regla con prueba de que se cumple y de que se rechaza, con valores límite | ✔ Matriz de trazabilidad completa (RN1–RN13) |
+| O2 Cada ruta con prueba de integración | ✔ 18 de 18 rutas |
+| O3 Líneas ≥ 90 %, ramas ≥ 80 % | ✔ 99,9 % y 97,8 % |
+| O4 Recorridos principales en un navegador | ✔ Los 5 recorridos, en Chromium (no en Firefox ni WebKit: L18, D59) |
+| O5 Nunca hay reservas solapadas, ni con peticiones simultáneas | ✔ Propiedades (secuencial) y concurrencia (hasta 20 peticiones a la vez); también con 400 usuarios de estrés |
+| O6 Comportamiento con carga | ✔ Sin errores hasta 400 usuarios (P95 de 830 ms); degradada con 500 (L32: cifras para comparar) |
+| O7 Pruebas reproducibles | ✔ Hora fija, base de datos temporal, semilla fija; la misma batería pasa en Windows y en Linux. Excepción: las de concurrencia y estrés dependen del reparto de hilos (L26) |
 
 ## 4. Conclusiones
 

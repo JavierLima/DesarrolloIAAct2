@@ -1,0 +1,98 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 70%]
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/integracion/test_infraestructura.py::test_las_reservas_canceladas_de_demo_no_ocupan_franjas
+  /usr/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b816832d40>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_las_reservas_canceladas_de_demo_no_ocupan_franjas
+  /usr/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8168326b0>
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_la_demo_no_se_vuelve_a_cargar_al_reiniciar
+  /usr/lib/python3.13/ast.py:279: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8168323e0>
+    yield field, getattr(node, field)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_comando_demo_no_duplica_datos
+  /home/javi/PycharmProjects/DesarrolloIAAct2/app/reservas/servicios/comun.py:181: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8168309a0>
+    return "".join(c for c in descompuesto if unicodedata.category(c) != "Mn")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_comando_demo_no_duplica_datos
+  /home/javi/PycharmProjects/DesarrolloIAAct2/app/reservas/servicios/comun.py:181: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b816830310>
+    return "".join(c for c in descompuesto if unicodedata.category(c) != "Mn")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_una_base_de_datos_v1_se_migra_a_la_version_actual
+  /home/javi/PycharmProjects/DesarrolloIAAct2/app/reservas/db.py:44: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8168325c0>
+    db.execute(sentencia)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_tras_migrar_la_busqueda_encuentra_las_reservas_antiguas
+  /home/javi/PycharmProjects/DesarrolloIAAct2/.venv/lib/python3.13/site-packages/jinja2/parser.py:625: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b816c73970>
+    def parse_unary(self, with_filter: bool = True) -> nodes.Expr:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_bases_de_datos_v2_y_v3_sin_numero_de_version_se_migran[3]
+  /home/javi/PycharmProjects/DesarrolloIAAct2/.venv/lib/python3.13/site-packages/jinja2/nodes.py:140: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b816832e30>
+    for name, arg in zip(self.fields, fields):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_registro_se_escribe_en_el_archivo
+  /usr/lib/python3.13/functools.py:36: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b816832020>
+    def update_wrapper(wrapper,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_registro_se_escribe_en_el_archivo
+  /usr/lib/python3.13/functools.py:36: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8168322f0>
+    def update_wrapper(wrapper,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_sin_produccion_usa_el_servidor_de_desarrollo
+  /usr/lib/python3.13/ast.py:295: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b816831990>
+    yield item
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                  Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------
+app/reservas/__init__.py                 56      1     16      2    96%   52->54, 69
+app/reservas/db.py                       62      0     20      0   100%
+app/reservas/demo.py                    125      0     36      3    98%   82->81, 144->exit, 199->201
+app/reservas/registro.py                 18      0      4      1    95%   19->21
+app/reservas/routes.py                  258      0     46      0   100%
+app/reservas/seguridad.py               127      6     24      0    93%   104-107, 111-112
+app/reservas/servicios/__init__.py        6      0      0      0   100%
+app/reservas/servicios/comun.py         135      0     22      0   100%
+app/reservas/servicios/informes.py       32      0      2      0   100%
+app/reservas/servicios/jugadores.py     113      0     38      0   100%
+app/reservas/servicios/partidos.py       81      0     24      0   100%
+app/reservas/servicios/reservas.py       98      0     44      0   100%
+app/reservas/utils.py                    51      0      6      0   100%
+---------------------------------------------------------------------------------
+TOTAL                                  1162      7    282      6    99%
+Coverage HTML written to dir htmlcov
+508 passed, 136 deselected, 11 warnings in 14.29s

@@ -4,9 +4,9 @@
 
 | Archivo | Tarea del enunciado | Estado |
 |---|---|---|
-| [01_analisis_y_plan_pruebas.md](01_analisis_y_plan_pruebas.md) | Análisis de la aplicación: funcionalidades críticas, alcance y objetivos | ✔ Redactado (prompt 1); prioridades y objetivos pendientes de validar |
+| [01_analisis_y_plan_pruebas.md](01_analisis_y_plan_pruebas.md) | Análisis de la aplicación: funcionalidades críticas, alcance y objetivos | ✔ Redactado (prompt 1); validado (prompt 20) |
 | [02_registro_interacciones_ia.md](02_registro_interacciones_ia.md) | Interacciones con la IA | ✔ Al día; se actualiza en cada prompt |
-| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 60 decisiones, 54 de la IA sin validar |
+| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 62 decisiones; todas validadas salvo D62 |
 | [04_limitaciones_y_analisis.md](04_limitaciones_y_analisis.md) | Limitaciones, fallos encontrados, análisis y conclusiones | ⏳ Se va rellenando |
 | [05_informe_tecnico.md](05_informe_tecnico.md) | Informe final (se exportará a PDF) | ⏳ Plantilla |
 | [evidencias/](evidencias/) | Logs de ejecución e informes de cobertura | ⏳ Entorno, todos los tipos de prueba, mutación, fallos antes y después de corregir, y estrés con Locust (prompts 2–13) |
@@ -19,7 +19,7 @@ Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la r
 **Criterio 1: identificación y priorización de las funcionalidades a probar (20 %)**
 - [x] Funcionalidades críticas identificadas y priorizadas por riesgo
 - [x] Alcance y objetivos de las pruebas definidos
-- [ ] Validar la priorización y los objetivos (`03_decisiones.md`)
+- [x] Validar la priorización y los objetivos (`03_decisiones.md`; todo validado en el prompt 20)
 
 **Criterio 2: comunicación con la IA para generar y ajustar el entorno (25 %)**
 - [x] Prompts para generar el entorno de pruebas (prompt 2)
@@ -35,13 +35,13 @@ Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la r
 - [x] Pruebas basadas en propiedades (21 con Hypothesis, prompt 9)
 - [x] Pruebas de concurrencia (40 con peticiones HTTP simultáneas, prompt 12; FALLO-3; +9 del panel, prompt 17)
 - [x] Pruebas de estrés (Locust: prueba de carga y carga escalonada hasta 400 usuarios, prompt 13)
-- [ ] Informe de cobertura y objetivos O1–O7 comprobados
+- [x] Informe de cobertura y objetivos O1–O7 comprobados (prompts 20–21: 99 %, líneas 99,9 %, ramas 97,8 %; O1–O7 cumplidos)
 
 **Criterio 4: documentación del proceso y de los resultados (20 %)**
 - [x] Registro de cada prompt con el texto literal
-- [ ] Evidencias de ejecución: logs y capturas
+- [x] Evidencias de ejecución: logs y capturas (`docs/evidencias/`, `docs/capturas/`)
 - [ ] Capturas de la conversación con la IA
-- [ ] Análisis de resultados y conclusiones
+- [ ] Análisis de resultados y conclusiones (análisis hecho en el prompt 20; faltan las conclusiones)
 
 **Criterio 5: organización y presentación (10 %)**
 - [ ] Informe final en PDF

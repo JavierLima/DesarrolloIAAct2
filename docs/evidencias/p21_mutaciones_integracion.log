@@ -1,0 +1,15 @@
+DETECTADO     | CSRF desactivado               | test_un_formulario_sin_token_csrf_se_rechaza[/reservar-datos0]
+DETECTADO     | Sin cabecera X-Frame-Options   | test_cabeceras_de_seguridad[/]
+DETECTADO     | Redirección abierta tras login | test_el_login_no_redirige_fuera_de_la_app[//malicioso.example]
+DETECTADO     | La sesión de admin no caduca   | test_la_sesion_caduca_tras_60_minutos_sin_uso
+DETECTADO     | Sin límite de logins fallidos  | test_tras_5_contrasenas_fallidas_se_bloquea_el_login
+DETECTADO     | Mis reservas sin clave         | test_nueva_clave_desde_el_panel_sustituye_a_la_anterior
+DETECTADO     | Nombre sin escapar (XSS)       | test_un_nombre_con_html_se_muestra_escapado_en_la_confirmacion
+DETECTADO     | La clave se muestra más de una vez | test_el_mismo_navegador_no_necesita_la_clave_para_volver_a_reservar
+DETECTADO     | Cancelar como admin sin login  | test_sin_login_las_acciones_del_panel_no_hacen_nada[/admin/cancelar/PR-ABC234]
+DETECTADO     | Olvidar no olvida              | test_olvidar_hace_que_el_navegador_vuelva_a_pedir_la_clave
+DETECTADO     | Regenerar la demo borra reservas reales | test_regenerar_la_demo_conserva_las_reservas_reales
+DETECTADO     | Migración v1 mal convertida    | test_una_base_de_datos_v1_se_migra_a_la_version_actual
+DETECTADO     | Producción con la contraseña por defecto | test_en_produccion_no_arranca_con_la_contrasena_por_defecto
+
+13 de 13 mutantes detectados

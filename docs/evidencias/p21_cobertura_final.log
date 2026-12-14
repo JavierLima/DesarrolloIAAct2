@@ -1,0 +1,90 @@
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 56%]
+........................................................................ [ 70%]
+........................................................................ [ 85%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/integracion/test_infraestructura.py::test_los_datos_de_demo_cumplen_las_reglas
+  /usr/lib/python3.13/random.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca114e0>
+    k = n.bit_length()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_usuario_de_demo_entra_con_su_clave
+  /usr/lib/python3.13/random.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca12020>
+    k = n.bit_length()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_usuario_de_demo_entra_con_su_clave
+  /usr/lib/python3.13/random.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca10310>
+    k = n.bit_length()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_comando_demo_no_duplica_datos
+  <frozen importlib._bootstrap>:1412: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca11030>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_comando_demo_no_duplica_datos
+  <frozen importlib._bootstrap>:1412: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca10130>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_una_base_de_datos_v1_se_migra_a_la_version_actual
+  /usr/lib/python3.13/ast.py:272: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca127a0>
+    def iter_fields(node):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_tras_migrar_la_busqueda_encuentra_las_reservas_antiguas
+  /usr/lib/python3.13/functools.py:545: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcce7a200>
+    wrapper = _lru_cache_wrapper(user_function, maxsize, typed, _CacheInfo)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_registro_se_escribe_en_el_archivo
+  /usr/lib/python3.13/functools.py:36: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca13010>
+    def update_wrapper(wrapper,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_infraestructura.py::test_el_registro_se_escribe_en_el_archivo
+  /usr/lib/python3.13/functools.py:36: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca13a60>
+    def update_wrapper(wrapper,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integracion/test_jugador_web.py::test_mis_reservas_muestra_el_nivel_del_jugador
+  /usr/lib/python3.13/logging/__init__.py:167: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7eadcca12890>
+    currentframe = lambda: sys._getframe(1)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                  Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------
+app/reservas/__init__.py                 56      1     16      2    96%   52->54, 69
+app/reservas/db.py                       62      0     20      0   100%
+app/reservas/demo.py                    125      0     36      3    98%   82->81, 144->exit, 199->201
+app/reservas/registro.py                 18      0      4      1    95%   19->21
+app/reservas/routes.py                  258      0     46      0   100%
+app/reservas/seguridad.py               119      0     20      0   100%
+app/reservas/servicios/__init__.py        6      0      0      0   100%
+app/reservas/servicios/comun.py         135      0     22      0   100%
+app/reservas/servicios/informes.py       32      0      2      0   100%
+app/reservas/servicios/jugadores.py     113      0     38      0   100%
+app/reservas/servicios/partidos.py       81      0     24      0   100%
+app/reservas/servicios/reservas.py       98      0     44      0   100%
+app/reservas/utils.py                    51      0      6      0   100%
+---------------------------------------------------------------------------------
+TOTAL                                  1154      1    278      6    99%
+Coverage HTML written to dir htmlcov
+508 passed, 136 deselected, 10 warnings in 15.00s

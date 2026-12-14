@@ -1,6 +1,6 @@
 # Estado del proyecto (para reanudar)
 
-**Última actualización:** 14/12/2026, tras el prompt 18.
+**Última actualización:** 14/12/2026, tras el prompt 21.
 **Actividad:** *Actividad 2: Generación de entornos de pruebas y casos de test asistidos por IA*. El enunciado está en
 `psuiadesoft02_act2.docx`, que no se publica.
 **Repositorio:** https://github.com/JavierLima/DesarrolloIAAct2 (rama `main`).
@@ -46,7 +46,10 @@
 | 15 | `connection_limit=1000` en `app/main.py` (D55); el estrés usa la misma configuración. Sin errores hasta 400 usuarios; degradada con 500 (por CPU). Commit de los prompts 12 a 15 (`327e037`). |
 | 16 | El alumno hizo el push él mismo (en este Linux git no tiene credenciales de GitHub); comprobado: `main` = `origin/main` en `327e037`. Revisión de las pruebas que faltan. |
 | 17 | Pruebas que faltaban: +11 unitarias del limitador, +3 del arranque (`main.py`), +9 de concurrencia del panel (RN11). Mutaciones repetidas con la app corregida (15/15, 13/13, 6/6, 13/16, 4/5); la propiedad del CSV se dirigió a los caracteres peligrosos (L36). **644 superadas.** |
-| 18 | `ESTADO.md` al día y commit de los prompts 16 a 18 (sin push: en este Linux lo hace el alumno). |
+| 18 | `ESTADO.md` al día y commit de los prompts 16 a 18 (`91f7e3c`). El push lo hizo el alumno. |
+| 19 | Consulta de lo pendiente: ya solo queda la iteración 7 (cobertura final y análisis), la 8 (informe y entrega) y la validación del alumno. |
+| 20 | El alumno validó todo (D5–D60 y las valoraciones de `docs/02`). **Iteración 7 hecha:** cobertura final del 99 % (líneas 99,4 %, ramas 96 %), análisis de resultados (`docs/04`, apartado 3) y O1–O7 cumplidos. Código muerto en `seguridad.py` documentado, no borrado (D61, L38). |
+| 21 | A petición del alumno se borró el código muerto de `seguridad.py`: cobertura 99,9 % de líneas y 97,8 % de ramas; 644 superadas; mutación 15/15 y 13/13. Commit de los prompts 19 a 21 (el push lo hace el alumno). |
 
 ### Estado de los objetivos (`docs/01`, apartado 4)
 
@@ -82,7 +85,7 @@ waitress, los usuarios que pasaban de 100 no eran atendidos.
    `-m "unitaria or integracion" --cov`), y resumen de fallos.
 2. **Iteración 8:** rellenar `docs/05_informe_tecnico.md` (ahora es una plantilla), generar el PDF, revisar el README y
    preparar la entrega (repositorio o zip). El zip está en `.gitignore`.
-3. **Validación del alumno:** D5–D60 (salvo D11 y D54, ya resueltas) en `docs/03_decisiones.md` están marcadas «☐» (sin validar). En `docs/02`, las
+3. **Validación del alumno:** solo D62 (lo anterior se validó en los prompts 20 y 21). Antes: D5–D60 (salvo D11 y D54, ya resueltas) en `docs/03_decisiones.md` están marcadas «☐» (sin validar). En `docs/02`, las
    entradas tienen «Valoración del alumno: *(pendiente)*».
 
 ## Cómo está montado (lo que hace falta saber para seguir)
@@ -148,8 +151,8 @@ capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para 
 
 ## Avisos
 
-- Los prompts 16 a 18 tienen commit local (prompt 18) pero **falta el push**: en este Linux git no tiene credenciales de
-  GitHub y lo hace el alumno. Comprobarlo con `git fetch` y `git status -sb`. **En el Linux del alumno, git no tiene credenciales
+- GitHub está al día hasta el prompt 18 (`91f7e3c`). Los prompts 19 a 21 tienen commit local: **falta el push**. En este Linux git no tiene
+  credenciales de GitHub: el push lo hace el alumno. Comprobarlo con `git fetch` y `git status -sb`. **En el Linux del alumno, git no tiene credenciales
   de GitHub:** el push lo hace el alumno. El commit y el push se hacen solo cuando el alumno los pide.
 - Para seguir en otro ordenador: `git clone`, `.\instalar.ps1` y leer este archivo.
 - **Nunca subir** `instance/` (base de datos real y clave secreta), el enunciado `.docx` ni datos personales del

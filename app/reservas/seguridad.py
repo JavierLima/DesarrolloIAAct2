@@ -100,18 +100,6 @@ def limite_superado(tipo: str) -> bool:
     return _limitador().bloqueado(_clave_limite(tipo), maximo, ventana)
 
 
-def contar(tipo: str) -> None:
-    _, ventana = current_app.config[f"LIMITE_{tipo.upper()}"]
-    _limitador().registrar(_clave_limite(tipo), ventana)
-    if limite_superado(tipo):
-        auditar("limite_alcanzado", tipo=tipo)
-
-
-def exigir_limite(tipo: str) -> None:
-    if limite_superado(tipo):
-        abort(429)
-
-
 class Intento:
     """Un intento apartado en el límite de esta IP. Al terminar se devuelve, salvo que se haya llamado a `contar()`."""
 
