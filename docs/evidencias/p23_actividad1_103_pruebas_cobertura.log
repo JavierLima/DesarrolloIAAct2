@@ -1,0 +1,22 @@
+........................................................................ [ 69%]
+...............................                                          [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+Name                              Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------------------
+reservas/__init__.py                 56      4     16      4    89%
+reservas/db.py                       62      1     20      1    98%
+reservas/demo.py                    125      0     36      2    99%
+reservas/registro.py                 18      0      4      1    95%
+reservas/routes.py                  259     23     46      8    90%
+reservas/seguridad.py                92      3     16      2    95%
+reservas/servicios/__init__.py        6      0      0      0   100%
+reservas/servicios/comun.py         135      8     22      4    92%
+reservas/servicios/informes.py       32      0      2      0   100%
+reservas/servicios/jugadores.py     113      7     38      5    92%
+reservas/servicios/partidos.py       81      5     24      5    90%
+reservas/servicios/reservas.py       98      7     44      7    90%
+reservas/utils.py                    51      4      6      1    91%
+-------------------------------------------------------------------
+TOTAL                              1128     62    274     40    93%
+103 passed in 5.32s

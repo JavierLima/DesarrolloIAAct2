@@ -22,3 +22,6 @@ locust>=2.29
 
 # Linter del código de pruebas
 ruff>=0.5
+
+# Informe técnico en PDF (herramientas/informe_pdf.py; el PDF lo imprime el Chromium de Playwright)
+markdown>=3.5

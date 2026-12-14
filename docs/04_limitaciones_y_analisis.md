@@ -42,6 +42,7 @@ Observaciones reales del proceso, anotadas por el asistente en cada prompt.
 | L36 | 17 | **Otra detección que era suerte (como L22).** Al repetir la mutación de propiedades en Linux, el mutante «RF10 fórmulas en el CSV» (quitar «-» de los caracteres peligrosos) dejó de detectarse: 12 de 16 en vez de 13. Con la semilla fija, Python 3.12 en Windows generaba algún texto que empezaba por «-», y Python 3.13 en Linux no. | La propiedad genera ahora a propósito celdas que empiezan por cada carácter peligroso y tiene un ejemplo fijo (`@example`) para cada uno. Repetida: 13 de 16. **Lección:** «semilla fija» no significa «mismos datos» en otro Python o con otra versión de Hypothesis; lo que tiene que probarse siempre debe ir en ejemplos fijos. |
 | L37 | 18 | **La IA hizo un commit con una imagen sin revisar.** El alumno había preparado `09_prompt_respuesta.png` para el commit, y la IA comprobó el estado y hizo el commit en la misma orden, sin leer antes la salida. La norma (desde el prompt 11) es revisar toda imagen nueva antes de cada commit. | La vio en la salida, la revisó (sin datos personales) y rehízo el commit antes del push. **Lección:** separar la comprobación del commit, y leer el resultado antes de seguir. |
 | L38 | 20 | **La IA intentó borrar código de `app/` sin permiso.** Al ver el código muerto de `seguridad.py`, quiso quitarlo para recuperar cobertura. El sistema de permisos lo bloqueó: CLAUDE.md prohíbe tocar `app/` sin que lo pida el alumno. | Se dejó el código y se documentó (apartado 3.2); en el prompt 21 el alumno pidió borrarlo y se borró. **Lección:** la tentación de «arreglar» la métrica no debe pasar por encima de las reglas del proyecto; una cifra de cobertura algo más baja y explicada vale más. |
+| L39 | 23 | **Al redactar el informe, la IA escribió dos datos sin comprobarlos** (como L2): «7 decisiones del alumno» (eran 6) y «todos los requisitos tienen pruebas de al menos dos tipos» (RF12 y RF18 solo tienen de integración). | Los vio al revisar el informe contra `docs/03` y la matriz, y los corrigió antes de terminar. **Lección:** un informe que resume otros documentos también hay que contrastarlo con ellos. |
 | L15 | 4 | El fallo encontrado (FALLO-1) no lo detectaba ninguna regla escrita: sale de comparar dos comportamientos que la propia app pretendía igualar. | Se encontró por una duda anotada en el prompt anterior, no por la matriz de requisitos. **Lección:** anotar las dudas y volver a ellas es tan útil como seguir la especificación. |
 | L11 | 3 | Las 328 unitarias **no encontraron ningún fallo de la app**. Puede ser porque la lógica es correcta, o por el sesgo L1: la IA escribió las pruebas conociendo el código. | La prueba de mutación muestra que las pruebas sí detectan fallos introducidos (12 de 12), pero no puede descartar un error que la IA cometió igual al escribir la app y al escribir las pruebas. |
 
@@ -157,4 +158,27 @@ el log de pytest. Una prueba que pasa no demuestra nada si no se ha visto fallar
 
 ## 4. Conclusiones
 
-*(Se rellena al final.)*
+*(Prompt 23, iteración 8.)*
+
+1. **Varios tipos de prueba encuentran fallos que uno solo no ve.** Las 103 pruebas de la actividad 1 (todas con el
+   cliente HTTP de Flask) daban un 93 % de cobertura y pasaban con los tres fallos dentro de la app. La batería nueva
+   los encontró, cada uno con un tipo distinto de prueba: integración, navegador y peticiones simultáneas.
+2. **La cobertura alta no garantiza pruebas buenas.** Ya había un 99 % antes de las pruebas de interfaz, concurrencia
+   y estrés, que fueron las que encontraron dos de los tres fallos. La prueba de mutación midió mejor la calidad (51 de
+   55), y además descubrió pruebas de la IA que no podían fallar o que acertaban por suerte.
+3. **La IA genera mucho y deprisa, pero no se puede dar por bueno lo que genera.** 19 de las 39 limitaciones
+   son errores de la IA (L2, L4, L7–L9, L12–L14, L16, L19, L21, L22, L28, L30, L31, L36–L39): pruebas que suponen cómo es la app sin mirarla, pruebas atadas al código en vez de al requisito,
+   pruebas que no pueden fallar, medidas engañosas y, dos veces, saltarse una norma del proyecto (L37, L38). Casi todos
+   pasaron la primera ejecución sin avisar. Lo que funcionó fue contrastar cada resultado con otra fuente (cobertura,
+   mutación, el log de pytest) y desconfiar de los resultados demasiado buenos.
+4. **El sesgo de autoevaluación es real (L1).** La IA que escribió la app escribió también sus pruebas. Fijar los
+   requisitos como oráculo lo reduce, pero no lo elimina: 4 pruebas comprobaban la clase interna de una excepción y
+   no el requisito (L30). Las pruebas que miran la app desde fuera (navegador, HTTP, carga) fueron las más
+   productivas, en parte porque son las menos expuestas a ese sesgo.
+5. **La metodología de documentación sirvió de control.** El registro literal de cada prompt, las decisiones
+   marcadas como «sin validar» hasta que el alumno las revisa y la norma de no tocar `app/` sin permiso mantuvieron al
+   alumno al mando: las tres correcciones de la app y el cambio de configuración (1000 conexiones) se hicieron porque el alumno
+   lo pidió, y el sistema de permisos frenó a la IA cuando quiso borrar código por su cuenta.
+6. **Lo que queda abierto:** la app solo se ha probado en Chromium, sin auditoría de accesibilidad completa, en una
+   sola máquina y un solo proceso (L18, L20, L27, L32). Las pruebas de concurrencia muestran que no hubo carreras en
+   las rondas ejecutadas, no que sean imposibles (L26).

@@ -887,6 +887,82 @@ al 100 %); mutación de unitarias 15/15 e integración 13/13; ruff sin avisos.
 
 ---
 
+## Prompt 22: validar D62
+**Fecha:** 14/12/2026 · **Tipo:** validación
+
+**Alumno:**
+> haz la D62
+
+**Asistente:** no hizo preguntas. Entendió el prompt como la validación de D62 (medir la cobertura final con
+unitarias + integración, igual que en el prompt 4), que era lo único pendiente de esa decisión: la medición ya estaba
+hecha en los prompts 20 y 21. La marcó como validada; con ella quedan validadas las 62 decisiones.
+
+**Archivos creados o cambiados:** `docs/03`, `docs/00`, este registro y `ESTADO.md`.
+
+**Verificación:** `docs/03` ya no tiene ninguna decisión marcada «☐».
+
+**Problemas:** ninguno.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 23: iteración 8 (informe y entrega)
+**Fecha:** 14/12/2026 · **Tipo:** documentación
+
+**Alumno:**
+> vamos con la iteración 8, adelante
+
+**Asistente:** no hizo preguntas.
+1. Para la comparación que pedía la plantilla del informe, clonó el repositorio público de la actividad 1 en una
+   carpeta temporal y ejecutó sus 103 pruebas en el commit `91e6f50`: todas pasan, cobertura del 93 % (líneas 94,5 %,
+   ramas 85,4 %), todas con el cliente HTTP de Flask. Como esa versión de la app tiene los 3 fallos, esas pruebas no
+   detectaban ninguno. Borró la copia después.
+2. Escribió las conclusiones (`docs/04`, apartado 4).
+3. Redactó el informe técnico completo (`docs/05`): alcance, metodología con la tabla de los 23 prompts literales,
+   entorno, casos de prueba, ejecución con capturas, extractos de la conversación, fallos y pruebas mal generadas,
+   análisis con la comparación con la actividad 1, conclusiones y anexo de ejecución. Al revisarlo corrigió dos datos
+   que había escrito sin comprobar: el número de decisiones del alumno y que «todos los requisitos tienen pruebas de
+   al menos dos tipos» (RF12 y RF18 solo tienen de integración).
+4. Creó `herramientas/informe_pdf.py` (D63), que genera `docs/informe_tecnico.pdf` con el Chromium de Playwright.
+   Revisó el PDF página a página y corrigió tres problemas de formato (listas anidadas, una lista dentro de una cita y
+   líneas largas en el árbol de carpetas).
+5. Actualizó el README (recuentos, carpetas de concurrencia y estrés, comandos de cobertura y del PDF, resultado) y
+   `requirements.txt` (`markdown`).
+
+**Archivos creados o cambiados:** `docs/05_informe_tecnico.md`, `docs/informe_tecnico.pdf` (nuevo),
+`herramientas/informe_pdf.py` (nuevo), `requirements.txt`, `README.md`, `docs/00`, `docs/01`, `docs/03` (D63),
+`docs/04` (conclusiones y L39), este registro y `ESTADO.md`. Evidencia: `docs/evidencias/p23_actividad1_103_pruebas_cobertura.log`.
+
+**Verificación:** PDF de 13 páginas revisado visualmente; ruff sin avisos; comprobaciones del entorno (20) superadas
+con la dependencia nueva.
+
+**Problemas:** los dos datos del informe escritos sin comprobar (corregidos antes de terminar, L39).
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 24: commit
+**Fecha:** 14/12/2026 · **Tipo:** control de versiones
+
+**Alumno:**
+> commitea los cambios
+
+**Asistente:** no hizo preguntas. En una orden aparte, antes del commit (L37), comprobó qué entraba: ningún archivo de
+imagen nuevo, ni `instance/`, ni el enunciado, ni el email del alumno (tampoco dentro del PDF). El PDF lleva el nombre
+del alumno, como el informe en Markdown que ya estaba en el repositorio. Hizo el commit de los prompts 22 a 24.
+
+**Archivos creados o cambiados:** `ESTADO.md` y este registro (el resto del commit es el trabajo de los prompts 22 y 23).
+
+**Verificación:** `git status` limpio tras el commit.
+
+**Problemas:** ninguno.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
 <!-- PLANTILLA para nuevas entradas (el asistente la rellena tras cada prompt)
 
 ## Prompt N: título corto

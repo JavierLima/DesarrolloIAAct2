@@ -2,8 +2,8 @@
 
 Documento de la tarea 1 del enunciado: *identificar funcionalidades críticas que requieren validación* y *definir el
 alcance y objetivos de las pruebas*. Lo redactó el asistente en el prompt 1 a partir de la especificación
-(`app/REQUISITOS.md`) y de la lectura del código. Las prioridades y los objetivos están pendientes de que el alumno
-los valide (ver `03_decisiones.md`).
+(`app/REQUISITOS.md`) y de la lectura del código. Las prioridades y los objetivos los validó el alumno
+(prompt 20).
 
 ## 1. La aplicación bajo prueba
 
@@ -147,8 +147,8 @@ Cada iteración corresponde a una o varias tareas del enunciado.
 | 4 | Pruebas de integración ✔ | Generación de casos |
 | 5 | Pruebas de interfaz con Playwright ✔ | Generación de casos |
 | 6 | Propiedades ✔, concurrencia ✔ y estrés ✔ | Generación de casos |
-| 7 | Ejecución completa, cobertura, fallos encontrados y correcciones o mejoras *(correcciones de FALLO-1, 2 y 3 hechas en el prompt 13)* | Ejecución y verificación |
-| 8 | Informe final, README y entrega | Documentación |
+| 7 | Ejecución completa, cobertura, fallos encontrados y correcciones o mejoras ✔ *(correcciones en el prompt 13; cierre en los prompts 20 y 21)* | Ejecución y verificación |
+| 8 | Informe final, README y entrega ✔ *(prompt 23)* | Documentación |
 
 ## 8. Resultados
 
