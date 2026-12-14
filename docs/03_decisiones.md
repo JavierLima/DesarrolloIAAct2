@@ -41,3 +41,4 @@ casilla «¿Validada?» para que el alumno confirme si está de acuerdo o pida u
 | D34 | 5 | Navegador en español y hora de Madrid (`locale`, `timezone_id` y `--lang=es-ES`) | IA | Es como lo usarán los socios del club; sin ello, el selector de fecha se ve en formato estadounidense. | ☐ |
 | D35 | 5 | Capturas para revisarlas a ojo, sin comparación píxel a píxel | IA | La comparación exacta falla con cualquier cambio de tipografía o de versión del navegador. | ☐ |
 | D36 | 5 | Solo Chromium (no Firefox ni WebKit) | IA | Reduce el tiempo de ejecución a la tercera parte; la app no usa nada propio de un navegador. Queda como limitación (L18). | ☐ |
+| D37 | 7 | Guardar los scripts de mutación en el proyecto (`herramientas/mutaciones/`), con un motor común y una lista de fallos por tipo de prueba | IA | Estaban en una carpeta temporal y se habrían perdido; sin ellos las evidencias de mutación no se podrían repetir. | ☐ |

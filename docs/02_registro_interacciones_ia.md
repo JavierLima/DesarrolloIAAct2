@@ -331,6 +331,45 @@ archivos.
 
 ---
 
+## Prompt 7: estado del proyecto para otra sesión
+**Fecha:** 14/12/2026 · **Tipo:** documentación del proceso
+
+**Alumno:**
+> prepara un estado.md con el estado del proyecto para que otras sesiones puedan trabajar con el estado actual en otro dia
+
+**Asistente:** no hizo preguntas. Reescribió `ESTADO.md` como guía para reanudar el trabajo sin el contexto de esta
+conversación. Recoge:
+- cómo reanudar y cómo comprobar que todo sigue en verde;
+- qué se hizo en cada prompt y el estado de los objetivos O1–O7;
+- los dos fallos de la app, con dónde se corregirían, y la decisión del alumno que sigue pendiente;
+- qué falta, con indicaciones concretas para propiedades, concurrencia y estrés;
+- cómo está montado el código de pruebas y las **trampas ya encontradas**, para no repetirlas;
+- los avisos.
+
+Al revisar lo que necesitaría otra sesión, la IA vio que los **scripts de la prueba de mutación solo existían en la
+carpeta temporal de la sesión**: otro día se habrían perdido y no se podrían repetir las evidencias de los prompts 3
+a 5. Los pasó al proyecto (`herramientas/mutaciones/`). Además, los reorganizó: los tres scripts repetían el mismo
+código, así que quedaron como un motor común y tres listas de fallos. Ya no necesitan argumentos. El motor incluye la
+corrección del prompt 5, que cuenta como detección un ERROR al cerrar una prueba.
+
+**Archivos creados o cambiados:** `ESTADO.md` (reescrito), `herramientas/mutaciones/` (`motor.py`, `unitarias.py`,
+`integracion.py` e `interfaz.py`), `pyproject.toml` (excepción de línea larga para las listas de mutantes), `README.md`
+y este registro, `docs/03` y `docs/00`.
+
+**Verificación:**
+- Los tres scripts, ejecutados desde su nueva ubicación, dan los mismos resultados que antes: 12/12, 12/12 y 6/6.
+- `ruff check .`: sin avisos.
+- Se comprobaron los datos que cita `ESTADO.md`:
+  - la función `_fallo_de_identidad` existe en `routes.py`;
+  - el campo sin etiqueta está en la línea 15 de `disponibilidad.html`;
+  - las pruebas sin navegador tardan unos 19 s (512 superadas y 1 `xfail`).
+
+**Problemas:** ninguno. Los cambios quedan **sin commit ni push**; así se indica en `ESTADO.md`.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
 <!-- PLANTILLA para nuevas entradas (el asistente la rellena tras cada prompt)
 
 ## Prompt N: título corto

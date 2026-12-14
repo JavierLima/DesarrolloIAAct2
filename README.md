@@ -46,6 +46,7 @@ Con el entorno activado (`.venv\Scripts\activate`):
 | Informe HTML de la ejecución | `python -m pytest --html=informe.html --self-contained-html` |
 | Ver el navegador mientras se prueba | `python -m pytest -m interfaz --headed --slowmo 300` |
 | Linter del código de pruebas | `ruff check .` |
+| Prueba de mutación (¿detectan fallos las pruebas?) | `python herramientas/mutaciones/unitarias.py` (o `integracion.py`, `interfaz.py`) |
 
 ## Estructura
 
@@ -62,6 +63,8 @@ tests/
 docs/                Documentación del proceso: análisis, registro de prompts, decisiones, limitaciones, informe
   evidencias/        Logs e informes de ejecución
   capturas/          Capturas para el informe
+herramientas/
+  mutaciones/        Prueba de mutación: introduce fallos en una copia de la app y comprueba que las pruebas los detectan
 instalar.ps1 / .sh   Scripts de instalación
 pyproject.toml       Configuración de pytest, cobertura y ruff
 requirements.txt     Dependencias (app + pruebas)

@@ -6,7 +6,7 @@
 |---|---|---|
 | [01_analisis_y_plan_pruebas.md](01_analisis_y_plan_pruebas.md) | Análisis de la aplicación: funcionalidades críticas, alcance y objetivos | ✔ Redactado (prompt 1); prioridades y objetivos pendientes de validar |
 | [02_registro_interacciones_ia.md](02_registro_interacciones_ia.md) | Interacciones con la IA | ✔ Al día; se actualiza en cada prompt |
-| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 36 decisiones, 32 de la IA sin validar |
+| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 37 decisiones, 33 de la IA sin validar |
 | [04_limitaciones_y_analisis.md](04_limitaciones_y_analisis.md) | Limitaciones, fallos encontrados, análisis y conclusiones | ⏳ Se va rellenando |
 | [05_informe_tecnico.md](05_informe_tecnico.md) | Informe final (se exportará a PDF) | ⏳ Plantilla |
 | [evidencias/](evidencias/) | Logs de ejecución e informes de cobertura | ⏳ Entorno, unitarias, integración e interfaz, con pruebas de mutación (prompts 2–5) |
