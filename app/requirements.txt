@@ -1,0 +1,6 @@
+Flask>=3.0,<4
+pytest>=8.0
+# Zona horaria del club en Windows, que no trae la base de datos de zonas horarias
+tzdata>=2024.1
+# Servidor para publicar la app (python main.py --produccion)
+waitress>=3.0

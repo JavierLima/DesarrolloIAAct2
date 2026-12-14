@@ -1,0 +1,49 @@
+# Configuración del club. Se puede cambiar sin tocar el código (hay que reiniciar la app).
+# Para usar otro archivo, define la variable de entorno CLUB_CONFIG con su ruta.
+#
+# Las horas se escriben "HH:MM" y deben caer en una media hora (09:00, 09:30...).
+# Las duraciones de las reservas (60 y 90 min) no se configuran aquí: están fijadas en la base de datos.
+
+[horario]
+apertura = "09:00"
+cierre = "22:00"          # ninguna reserva puede terminar más tarde
+
+[reglas]
+dias_antelacion = 14
+max_reservas_dia_por_email = 2
+horas_min_cancelacion = 2
+
+[partidos]
+plazas = 4                # jugadores por partido (quien reserva + 3)
+puntos_por_hora = 10      # 60 min -> 10 puntos; 90 min -> 15 puntos
+max_ajuste_puntos = 1000  # límite de un ajuste manual del admin (en positivo o negativo)
+
+# Una entrada por pista: número y nombre visible
+[[pistas]]
+numero = 1
+nombre = "Pista 1 · Cristal"
+
+[[pistas]]
+numero = 2
+nombre = "Pista 2 · Cristal"
+
+[[pistas]]
+numero = 3
+nombre = "Pista 3 · Muro"
+
+# Niveles en orden, con los puntos mínimos para alcanzarlos (el primero debe empezar en 0)
+[[niveles]]
+nombre = "Iniciación"
+minimo = 0
+
+[[niveles]]
+nombre = "Intermedio"
+minimo = 100
+
+[[niveles]]
+nombre = "Avanzado"
+minimo = 250
+
+[[niveles]]
+nombre = "Experto"
+minimo = 500

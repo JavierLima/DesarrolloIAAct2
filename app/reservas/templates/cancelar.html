@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Cancelar reserva{% endblock %}
+{% block contenido %}
+<section class="tarjeta estrecha">
+  <h1>Cancelar una reserva</h1>
+  <p class="sutil">Introduce el código de reserva, el email con el que la hiciste y tu clave de jugador.
+    Se puede cancelar hasta {{ HORAS_MIN_CANCELACION }} horas antes.</p>
+  <form method="post" class="formulario">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Código de reserva
+      <input name="codigo" required placeholder="PR-XXXXXX" value="{{ codigo }}" class="mono" autocapitalize="characters">
+    </label>
+    <label>Email
+      <input type="email" name="email" required value="{{ email }}">
+    </label>
+    <label>Clave de jugador
+      <input name="clave" maxlength="20" autocomplete="off" placeholder="XXXX-XXXX" class="mono" autocapitalize="characters">
+    </label>
+    <button class="boton boton--peligro">Cancelar reserva</button>
+  </form>
+</section>
+{% endblock %}

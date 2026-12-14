@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import insignia_nivel %}
+{% block titulo %}Reserva {{ r.codigo }}{% endblock %}
+{% block contenido %}
+<section class="tarjeta centrada">
+  {% if r.estado == 'activa' %}
+    {% if recien_creada %}<p class="exito-icono" aria-hidden="true">✓</p><h1>¡Reserva confirmada!</h1>
+    {% else %}<h1>Reserva activa</h1>{% endif %}
+  {% else %}
+    <h1>Reserva cancelada</h1>
+  {% endif %}
+
+  <p class="sutil">Código de reserva</p>
+  <p class="codigo">{{ r.codigo }}</p>
+  {% if recien_creada %}<p class="sutil">Guárdalo: lo necesitarás para cancelar.</p>{% endif %}
+  {% if clave_nueva %}
+  <div class="clave-nueva" role="alert">
+    <p><strong>Tu clave de jugador</strong></p>
+    <p class="codigo">{{ clave_nueva }}</p>
+    <p class="sutil">Es la primera vez que reservas con este email. Guarda la clave: la necesitarás para ver
+      «Mis reservas», cancelar o volver a reservar desde otro dispositivo. <strong>No se volverá a mostrar.</strong></p>
+  </div>
+  {% endif %}
+
+  <dl class="detalle">
+    <dt>Pista</dt><dd>{{ PISTAS[r.pista] }}</dd>
+    <dt>Día</dt><dd>{{ r.fecha | fecha_larga | capitalize }}</dd>
+    <dt>Horario</dt><dd>{{ r.inicio | franja(r.duracion) }}</dd>
+    <dt>A nombre de</dt><dd>{{ r.nombre }}</dd>
+    <dt>Email</dt><dd>{{ r.email | ocultar_email }}</dd>
+    <dt>Estado</dt><dd><span class="estado estado--{{ r.estado }}">{{ r.estado | capitalize }}</span></dd>
+  </dl>
+
+  {% if partido %}
+  <div class="partido-info">
+    <h2>Partido abierto · {{ partido.plazas }} plaza{{ 's' if partido.plazas != 1 }} libre{{ 's' if partido.plazas != 1 }}</h2>
+    <p class="sutil">Nivel medio del partido: {{ insignia_nivel(partido.nivel) }}</p>
+    <ul class="jugadores">
+      {% for j in partido.jugadores %}<li>{{ j.nombre }}{% if j.titular %} <span class="sutil">(reserva)</span>{% endif %} {{ insignia_nivel(j.nivel) }}</li>{% endfor %}
+    </ul>
+    {% if r.estado == 'activa' and partido.plazas > 0 %}
+      <p class="sutil">Comparte este enlace para que se apunten: <a href="{{ url_for('publico.unirse', codigo=r.codigo) }}">{{ url_for('publico.unirse', codigo=r.codigo, _external=true) }}</a></p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="acciones">
+    <a class="boton" href="{{ url_for('publico.disponibilidad', fecha=r.fecha) }}">Hacer otra reserva</a>
+    {% if r.estado == 'activa' %}
+      <a class="boton boton--fantasma" href="{{ url_for('publico.cancelar', codigo=r.codigo) }}">Cancelar esta reserva</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "_macros.html" import insignia_nivel %}
+{% block titulo %}Jugadores{% endblock %}
+{% block contenido %}
+<section class="titular">
+  <div>
+    <h1>Jugadores y niveles</h1>
+    <p class="sutil">{{ PUNTOS_POR_HORA }} puntos por hora jugada + los puntos asignados a mano.
+      {% for numero, nombre, minimo in NIVELES %}{{ nombre }} desde {{ minimo }}{{ '.' if loop.last else ' · ' }}{% endfor %}</p>
+  </div>
+  <a class="boton boton--fantasma" href="{{ url_for('admin.panel') }}">‹ Volver al panel</a>
+</section>
+
+<section class="tarjeta bloque-ajuste">
+  <h2>Asignar puntos</h2>
+  <p class="sutil">Para un jugador nuevo que ya tiene nivel, o para corregir el de uno existente (en negativo para restar).
+    Si el email no existe, se da de alta con el nombre indicado.</p>
+  <form method="post" action="{{ url_for('admin.ajustar_puntos') }}" class="formulario rejilla-ajuste">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="q" value="{{ busqueda }}">
+    <label>Email <input type="email" name="email" required maxlength="120"></label>
+    <label>Nombre <input name="nombre" maxlength="80" placeholder="Solo si es nuevo"></label>
+    <label>Puntos <input type="number" name="puntos" required min="-1000" max="1000" step="1" value="100"></label>
+    <label>Motivo <input name="motivo" maxlength="120" placeholder="Prueba de nivel con el monitor"></label>
+    <button class="boton">Guardar</button>
+  </form>
+</section>
+
+<form class="buscador" method="get" role="search">
+  <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar jugador por nombre o email…" aria-label="Buscar jugadores">
+  <button class="boton">Buscar</button>
+  {% if busqueda %}<a class="boton boton--fantasma" href="{{ url_for('admin.jugadores') }}">Quitar búsqueda</a>{% endif %}
+</form>
+
+{% if jugadores %}
+<div class="tabla-scroll">
+  <table class="listado">
+    <thead>
+      <tr><th>Jugador</th><th>Nivel</th><th class="num">Puntos</th><th class="num">Partidos</th><th class="num">Por partidos</th><th class="num">Asignados</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for j in jugadores %}
+      <tr>
+        <td>{{ j.nombre }}<br><span class="sutil">{{ j.email }}</span></td>
+        <td>{{ insignia_nivel(j.nivel) }}</td>
+        <td class="num"><strong>{{ j.puntos }}</strong></td>
+        <td class="num">{{ j.partidos }}</td>
+        <td class="num">{{ j.puntos_juego }}</td>
+        <td class="num">{{ '%+d' % j.puntos_ajuste if j.puntos_ajuste else '—' }}</td>
+        <td>
+          {% if j.nivel.siguiente %}
+          <form method="post" action="{{ url_for('admin.subir_nivel') }}"
+                data-confirmar="¿Subir a {{ j.nombre }} a nivel {{ j.nivel.siguiente }} (+{{ j.nivel.faltan }} puntos)?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="email" value="{{ j.email }}">
+            <input type="hidden" name="q" value="{{ busqueda }}">
+            <button class="boton boton--fantasma boton--pequeno sin-salto">Subir a {{ j.nivel.siguiente }} (+{{ j.nivel.faltan }})</button>
+          </form>
+          {% else %}<span class="sutil">Nivel máximo</span>{% endif %}
+          <form method="post" action="{{ url_for('admin.nueva_clave') }}"
+                data-confirmar="¿Generar una clave nueva para {{ j.nombre }}? La anterior dejará de valer.">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="email" value="{{ j.email }}">
+            <input type="hidden" name="q" value="{{ busqueda }}">
+            <button class="boton boton--fantasma boton--pequeno sin-salto">Nueva clave</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="vacio">{% if busqueda %}No hay jugadores que coincidan con «{{ busqueda }}».{% else %}Aún no hay jugadores.{% endif %}</p>
+{% endif %}
+
+{% if ajustes %}
+<section class="bloque">
+  <h2>Últimos puntos asignados</h2>
+  <div class="tabla-scroll">
+    <table class="listado">
+      <thead><tr><th>Fecha</th><th>Jugador</th><th class="num">Puntos</th><th>Motivo</th></tr></thead>
+      <tbody>
+        {% for a in ajustes %}
+        <tr><td class="sin-salto">{{ a.creado_en[:16] | replace('T', ' ') }}</td><td>{{ a.nombre }}</td>
+            <td class="num">{{ '%+d' % a.puntos }}</td><td>{{ a.motivo }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

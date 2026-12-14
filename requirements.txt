@@ -1,0 +1,21 @@
+# Aplicación bajo prueba: Flask, tzdata, waitress y pytest
+-r app/requirements.txt
+
+# Framework de pruebas y complementos
+# pytest < 10: pytest-playwright define su fixture base_url de una forma que pytest 10 ya no admite
+pytest>=8.0,<10
+pytest-cov>=5.0          # cobertura de líneas y ramas
+pytest-html>=4.1         # informe HTML de cada ejecución (evidencias)
+pytest-timeout>=2.3      # corta las pruebas que se queden colgadas (concurrencia, navegador)
+
+# Pruebas de interfaz: navegador Chromium controlado por Playwright
+pytest-playwright>=0.5
+
+# Pruebas basadas en propiedades
+hypothesis>=6.100
+
+# Pruebas de estrés
+locust>=2.29
+
+# Linter del código de pruebas
+ruff>=0.5

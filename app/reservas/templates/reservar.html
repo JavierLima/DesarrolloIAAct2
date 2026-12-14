@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}Nueva reserva{% endblock %}
+{% block contenido %}
+<a class="volver" href="{{ url_for('publico.disponibilidad', fecha=fecha.isoformat()) }}">‹ Volver a la disponibilidad</a>
+
+<div class="dos-columnas">
+  <section class="tarjeta resumen">
+    <h1>Tu reserva</h1>
+    <dl>
+      <dt>Pista</dt><dd>{{ PISTAS[pista] }}</dd>
+      <dt>Día</dt><dd>{{ fecha | fecha_larga | capitalize }}</dd>
+      <dt>Empieza</dt><dd>{{ inicio | hhmm }}</dd>
+    </dl>
+    <p class="sutil">Podrás cancelarla hasta {{ HORAS_MIN_CANCELACION }} horas antes con el código y tu clave de jugador.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Tus datos</h2>
+    <form method="post" class="formulario" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="pista" value="{{ pista }}">
+      <input type="hidden" name="fecha" value="{{ fecha.isoformat() }}">
+      <input type="hidden" name="inicio" value="{{ inicio }}">
+
+      <fieldset class="duraciones">
+        <legend>Duración</legend>
+        {% set elegida = valores.get('duracion') or preseleccion|string %}
+        {% for minutos, disponible in duraciones | dictsort %}
+        <label class="opcion{{ ' opcion--desactivada' if not disponible }}">
+          <input type="radio" name="duracion" value="{{ minutos }}" required
+                 {{ 'disabled' if not disponible }}
+                 {{ 'checked' if disponible and elegida == minutos|string }}>
+          <span class="opcion__titulo">{{ minutos }} min</span>
+          <span class="opcion__detalle">{{ inicio | franja(minutos) }}{% if not disponible %} · no disponible{% endif %}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+
+      <label>Nombre y apellidos
+        <input name="nombre" required maxlength="80" autocomplete="name" value="{{ valores.get('nombre', '') }}">
+      </label>
+      <label>Email
+        <input type="email" name="email" required maxlength="120" autocomplete="email" value="{{ valores.get('email', '') }}">
+      </label>
+      <label>Teléfono
+        <input type="tel" name="telefono" required autocomplete="tel" placeholder="600 123 456" value="{{ valores.get('telefono', '') }}">
+      </label>
+      <label>Clave de jugador <span class="sutil">(solo si ya has reservado o jugado antes con este email)</span>
+        <input name="clave" maxlength="20" autocomplete="off" placeholder="XXXX-XXXX" class="mono" autocapitalize="characters">
+      </label>
+      <label class="casilla">
+        <input type="checkbox" name="abierta" value="1" {{ 'checked' if valores.get('abierta') }}>
+        <span><strong>Partido abierto:</strong> busco jugadores para completar el partido.
+          <span class="sutil">Aparecerá en «Partidos abiertos» con tu nombre y tu nivel para que se apunten otros.</span></span>
+      </label>
+      <button class="boton boton--grande">Confirmar reserva</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

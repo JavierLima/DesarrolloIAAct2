@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Reservas{% endblock %} · Club Pádel Ribera</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="{{ url_for('publico.disponibilidad') }}">
+        <span class="marca__icono" aria-hidden="true">●</span> Club Pádel Ribera
+      </a>
+      <nav class="menu">
+        <a href="{{ url_for('publico.disponibilidad') }}">Reservar</a>
+        <a href="{{ url_for('publico.partidos') }}">Partidos abiertos</a>
+        <a href="{{ url_for('publico.mis_reservas') }}">Mis reservas</a>
+        <a href="{{ url_for('publico.cancelar') }}">Cancelar</a>
+        {% if session.es_admin %}
+          <a href="{{ url_for('admin.panel') }}">Panel</a>
+          <a href="{{ url_for('admin.jugadores') }}">Jugadores</a>
+          <form method="post" action="{{ url_for('admin.logout') }}" class="en-linea">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="enlace">Salir</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('admin.login') }}" class="menu__secundario">Administración</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    {% if session.es_admin and config.PASSWORD_POR_DEFECTO %}
+      <div class="aviso aviso--error" role="alert">Se está usando la contraseña de administración por defecto.
+        Define la variable de entorno <code>ADMIN_PASSWORD</code> antes de publicar la aplicación.</div>
+    {% endif %}
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <div class="aviso aviso--{{ categoria }}" role="status">{{ mensaje }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer class="pie contenedor">
+    Club Pádel Ribera (club ficticio) · Abierto de {{ APERTURA | hhmm }} a {{ CIERRE | hhmm }} · Reservas con hasta {{ DIAS_ANTELACION }} días de antelación
+  </footer>
+</body>
+</html>

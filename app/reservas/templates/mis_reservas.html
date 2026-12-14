@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "_macros.html" import insignia_nivel, progreso_nivel %}
+{% block titulo %}Mis reservas{% endblock %}
+{% block contenido %}
+<section class="tarjeta estrecha">
+  <h1>Mis reservas</h1>
+  <p class="sutil">Escribe tu email y tu clave de jugador para ver tus próximas reservas, tus partidos y tu nivel.
+    La clave se te mostró al hacer tu primera reserva; si la has perdido, pídela en el club.</p>
+  <form method="post" class="formulario en-fila">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="email" name="email" required placeholder="tu@email.com" value="{{ email }}" aria-label="Email">
+    <input name="clave" placeholder="Tu clave" maxlength="20" autocomplete="off" class="mono" aria-label="Clave de jugador">
+    <button class="boton">Ver</button>
+  </form>
+  {% if identificados %}
+  <p class="sutil">Este navegador recuerda tu clave para:
+    {% for e in identificados %}{{ e }}{{ ', ' if not loop.last }}{% endfor %} (no hace falta escribirla).</p>
+  <form method="post" action="{{ url_for('publico.olvidar') }}" class="en-linea">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="enlace">Olvidar en este navegador</button>
+  </form>
+  {% endif %}
+</section>
+
+{% if jugador %}
+<section class="tarjeta estrecha mi-nivel">
+  <div class="mi-nivel__cabecera">
+    <div>
+      <p class="sutil">Tu nivel</p>
+      <p class="mi-nivel__puntos"><strong>{{ jugador.puntos }}</strong> puntos</p>
+    </div>
+    {{ insignia_nivel(jugador.nivel) }}
+  </div>
+  {{ progreso_nivel(jugador) }}
+  <p class="sutil progreso__texto">{{ jugador.partidos }} partido{{ 's' if jugador.partidos != 1 }} jugado{{ 's' if jugador.partidos != 1 }}
+    ({{ jugador.puntos_juego }} puntos){% if jugador.puntos_ajuste %} · {{ '%+d' % jugador.puntos_ajuste }} puntos asignados por el club{% endif %}.</p>
+</section>
+{% endif %}
+
+{% if reservas is not none %}
+  {% if reservas or partidos %}
+    <ul class="lista-reservas">
+      {% for r in reservas %}
+      <li class="tarjeta fila-reserva">
+        <div>
+          <strong>{{ r.fecha | fecha_larga | capitalize }}</strong>
+          <span class="sutil">· {{ r.inicio | franja(r.duracion) }} · {{ PISTAS[r.pista] }}</span>
+          {% if r.abierta %}<span class="etiqueta">Partido abierto</span>{% endif %}
+          <div class="sutil">Código <a class="mono" href="{{ url_for('publico.confirmacion', codigo=r.codigo) }}">{{ r.codigo }}</a></div>
+        </div>
+        <form method="post" action="{{ url_for('publico.cancelar') }}"
+              data-confirmar="¿Seguro que quieres cancelar esta reserva?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="codigo" value="{{ r.codigo }}">
+          <input type="hidden" name="email" value="{{ email }}">
+          <button class="boton boton--peligro">Cancelar</button>
+        </form>
+      </li>
+      {% endfor %}
+      {% for r in partidos %}
+      <li class="tarjeta fila-reserva">
+        <div>
+          <strong>{{ r.fecha | fecha_larga | capitalize }}</strong>
+          <span class="sutil">· {{ r.inicio | franja(r.duracion) }} · {{ PISTAS[r.pista] }}</span>
+          <span class="etiqueta">Apuntado</span>
+          <div class="sutil">Partido de {{ r.nombre }} · <a href="{{ url_for('publico.unirse', codigo=r.codigo) }}">ver jugadores</a></div>
+        </div>
+        <form method="post" action="{{ url_for('publico.salir', codigo=r.codigo) }}"
+              data-confirmar="¿Seguro que quieres salir de este partido?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="email" value="{{ email }}">
+          <button class="boton boton--peligro">Salir del partido</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vacio">No hay reservas ni partidos próximos para <strong>{{ email }}</strong>.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{# Insignia de nivel: el color va de claro a oscuro según el nivel (escala de un solo tono). #}
+{% macro insignia_nivel(nivel) -%}
+<span class="nivel nivel--{{ nivel.numero }}" title="Nivel {{ nivel.numero }} de 4">{{ nivel.numero }} · {{ nivel.nombre }}</span>
+{%- endmacro %}
+
+{# Barra de progreso hacia el siguiente nivel #}
+{% macro progreso_nivel(jugador) -%}
+<div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ jugador.nivel.progreso }}"
+     aria-label="Progreso hacia el siguiente nivel">
+  <span style="width: {{ jugador.nivel.progreso }}%"></span>
+</div>
+<p class="sutil progreso__texto">
+  {% if jugador.nivel.siguiente %}Te faltan <strong>{{ jugador.nivel.faltan }} puntos</strong> para nivel {{ jugador.nivel.siguiente }}.
+  {% else %}Has alcanzado el nivel máximo.{% endif %}
+</p>
+{%- endmacro %}

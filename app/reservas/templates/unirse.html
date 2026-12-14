@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import insignia_nivel %}
+{% block titulo %}Partido {{ partido.r.codigo }}{% endblock %}
+{% block contenido %}
+{% set r = partido.r %}
+<a class="volver" href="{{ url_for('publico.partidos') }}">‹ Volver a los partidos abiertos</a>
+
+<div class="dos-columnas">
+  <section class="tarjeta resumen">
+    <h1>Partido abierto</h1>
+    <dl>
+      <dt>Pista</dt><dd>{{ PISTAS[r.pista] }}</dd>
+      <dt>Día</dt><dd>{{ r.fecha | fecha_larga | capitalize }}</dd>
+      <dt>Horario</dt><dd>{{ r.inicio | franja(r.duracion) }}</dd>
+      <dt>Nivel medio</dt><dd>{{ insignia_nivel(partido.nivel) }}</dd>
+    </dl>
+    <h2>Jugadores ({{ partido.jugadores | length }}/{{ PLAZAS_PARTIDO }})</h2>
+    <ul class="jugadores">
+      {% for j in partido.jugadores %}
+        <li>{{ j.nombre }}{% if j.titular %} <span class="sutil">(reserva)</span>{% endif %} {{ insignia_nivel(j.nivel) }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="tarjeta">
+    {% if r.estado != 'activa' %}
+      <h2>Partido cancelado</h2>
+      <p class="sutil">Quien reservó la pista ha cancelado este partido.</p>
+    {% elif partido.plazas == 0 %}
+      <h2>Partido completo</h2>
+      <p class="sutil">Ya hay {{ PLAZAS_PARTIDO }} jugadores. Mira otros <a href="{{ url_for('publico.partidos') }}">partidos abiertos</a>.</p>
+    {% else %}
+      <h2>Apúntate</h2>
+      <p class="sutil">Quedan {{ partido.plazas }} plaza{{ 's' if partido.plazas != 1 }}. Tu nivel se calcula con tu email.</p>
+      <form method="post" class="formulario" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Nombre y apellidos
+          <input name="nombre" required maxlength="80" autocomplete="name" value="{{ valores.get('nombre', '') }}">
+        </label>
+        <label>Email
+          <input type="email" name="email" required maxlength="120" autocomplete="email" value="{{ valores.get('email', '') }}">
+        </label>
+        <label>Teléfono
+          <input type="tel" name="telefono" required autocomplete="tel" placeholder="600 123 456" value="{{ valores.get('telefono', '') }}">
+        </label>
+        <label>Clave de jugador <span class="sutil">(solo si ya has reservado o jugado antes con este email)</span>
+          <input name="clave" maxlength="20" autocomplete="off" placeholder="XXXX-XXXX" class="mono" autocapitalize="characters">
+        </label>
+        <button class="boton boton--grande">Apuntarme al partido</button>
+      </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

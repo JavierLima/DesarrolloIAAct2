@@ -1,0 +1,80 @@
+
+==> Comprobando Python
+Python 3.12
+
+==> Instalando dependencias
+Requirement already satisfied: Flask<4,>=3.0 in .\.venv\Lib\site-packages (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1)) (3.1.3)
+Requirement already satisfied: pytest>=8.0 in .\.venv\Lib\site-packages (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2)) (9.2.0)
+Requirement already satisfied: tzdata>=2024.1 in .\.venv\Lib\site-packages (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 4)) (2026.6)
+Requirement already satisfied: waitress>=3.0 in .\.venv\Lib\site-packages (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 6)) (3.0.2)
+Requirement already satisfied: pytest-cov>=5.0 in .\.venv\Lib\site-packages (from -r requirements.txt (line 7)) (7.1.0)
+Requirement already satisfied: pytest-html>=4.1 in .\.venv\Lib\site-packages (from -r requirements.txt (line 8)) (4.2.0)
+Requirement already satisfied: pytest-timeout>=2.3 in .\.venv\Lib\site-packages (from -r requirements.txt (line 9)) (2.4.0)
+Requirement already satisfied: pytest-playwright>=0.5 in .\.venv\Lib\site-packages (from -r requirements.txt (line 12)) (0.10.0)
+Requirement already satisfied: hypothesis>=6.100 in .\.venv\Lib\site-packages (from -r requirements.txt (line 15)) (6.173.2)
+Requirement already satisfied: locust>=2.29 in .\.venv\Lib\site-packages (from -r requirements.txt (line 18)) (2.48.0)
+Requirement already satisfied: ruff>=0.5 in .\.venv\Lib\site-packages (from -r requirements.txt (line 21)) (0.17.7)
+Requirement already satisfied: blinker>=1.9.0 in .\.venv\Lib\site-packages (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in .\.venv\Lib\site-packages (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in .\.venv\Lib\site-packages (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in .\.venv\Lib\site-packages (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in .\.venv\Lib\site-packages (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in .\.venv\Lib\site-packages (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: colorama>=0.4 in .\.venv\Lib\site-packages (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2)) (0.4.6)
+Requirement already satisfied: iniconfig>=2 in .\.venv\Lib\site-packages (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2)) (2.3.1)
+Requirement already satisfied: packaging>=24 in .\.venv\Lib\site-packages (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2)) (26.4)
+Requirement already satisfied: pluggy<2,>=1.6 in .\.venv\Lib\site-packages (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2)) (1.7.0)
+Requirement already satisfied: pygments>=2.15 in .\.venv\Lib\site-packages (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2)) (2.21.0)
+Requirement already satisfied: coverage>=7.10.6 in .\.venv\Lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov>=5.0->-r requirements.txt (line 7)) (7.18.0)
+Requirement already satisfied: pytest-metadata>=2 in .\.venv\Lib\site-packages (from pytest-html>=4.1->-r requirements.txt (line 8)) (3.1.1)
+Requirement already satisfied: playwright>=1.18 in .\.venv\Lib\site-packages (from pytest-playwright>=0.5->-r requirements.txt (line 12)) (1.66.0)
+Requirement already satisfied: python-slugify<10.0.0,>=6.0.0 in .\.venv\Lib\site-packages (from pytest-playwright>=0.5->-r requirements.txt (line 12)) (9.2.1)
+Requirement already satisfied: text-unidecode>=1.3 in .\.venv\Lib\site-packages (from python-slugify<10.0.0,>=6.0.0->pytest-playwright>=0.5->-r requirements.txt (line 12)) (1.3)
+Requirement already satisfied: sortedcontainers<3.0.0,>=2.1.0 in .\.venv\Lib\site-packages (from hypothesis>=6.100->-r requirements.txt (line 15)) (2.4.0)
+Requirement already satisfied: certifi>=2026.10.19 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (2026.11.20)
+Requirement already satisfied: configargparse>=1.7.1 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (1.10.2)
+Requirement already satisfied: flask-cors>=3.0.10 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (6.0.5)
+Requirement already satisfied: flask-login>=0.6.3 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (0.6.3)
+Requirement already satisfied: gevent>=24.11.1 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (26.9.0)
+Requirement already satisfied: geventhttpclient>=2.5.1 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (2.6.2)
+Requirement already satisfied: msgpack>=1.0.0 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (1.2.4)
+Requirement already satisfied: psutil>=5.9.1 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (7.2.2)
+Requirement already satisfied: python-engineio>=4.12.2 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (4.15.3)
+Requirement already satisfied: python-socketio>=5.13.0 in .\.venv\Lib\site-packages (from python-socketio[client]>=5.13.0->locust>=2.29->-r requirements.txt (line 18)) (5.19.1)
+Requirement already satisfied: pywin32 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (312)
+Requirement already satisfied: pyzmq>=25.0.0 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (27.3.0)
+Requirement already satisfied: requests>=2.33.1 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (2.34.2)
+Requirement already satisfied: urllib3>=2.8.0 in .\.venv\Lib\site-packages (from locust>=2.29->-r requirements.txt (line 18)) (2.8.0)
+Requirement already satisfied: greenlet>=3.2.2 in .\.venv\Lib\site-packages (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 18)) (3.5.6)
+Requirement already satisfied: cffi>=2.1.1 in .\.venv\Lib\site-packages (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 18)) (2.1.1)
+Requirement already satisfied: zope.event in .\.venv\Lib\site-packages (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 18)) (6.2)
+Requirement already satisfied: zope.interface in .\.venv\Lib\site-packages (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 18)) (8.7)
+Requirement already satisfied: pycparser in .\.venv\Lib\site-packages (from cffi>=2.1.1->gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 18)) (3.12)
+Requirement already satisfied: brotli in .\.venv\Lib\site-packages (from geventhttpclient>=2.5.1->locust>=2.29->-r requirements.txt (line 18)) (1.2.1)
+Requirement already satisfied: simple-websocket>=0.10.0 in .\.venv\Lib\site-packages (from python-engineio>=4.12.2->locust>=2.29->-r requirements.txt (line 18)) (1.1.0)
+Requirement already satisfied: bidict>=0.21.0 in .\.venv\Lib\site-packages (from python-socketio>=5.13.0->python-socketio[client]>=5.13.0->locust>=2.29->-r requirements.txt (line 18)) (0.24.1)
+Requirement already satisfied: websocket-client>=0.54.0 in .\.venv\Lib\site-packages (from python-socketio[client]>=5.13.0->locust>=2.29->-r requirements.txt (line 18)) (1.9.2)
+Requirement already satisfied: charset_normalizer<4,>=2 in .\.venv\Lib\site-packages (from requests>=2.33.1->locust>=2.29->-r requirements.txt (line 18)) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in .\.venv\Lib\site-packages (from requests>=2.33.1->locust>=2.29->-r requirements.txt (line 18)) (3.22)
+Requirement already satisfied: wsproto in .\.venv\Lib\site-packages (from simple-websocket>=0.10.0->python-engineio>=4.12.2->locust>=2.29->-r requirements.txt (line 18)) (1.3.2)
+Requirement already satisfied: h11<1,>=0.16.0 in .\.venv\Lib\site-packages (from wsproto->simple-websocket>=0.10.0->python-engineio>=4.12.2->locust>=2.29->-r requirements.txt (line 18)) (0.16.0)
+
+==> Instalando el navegador Chromium de Playwright
+
+==> Comprobando el entorno
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\javie\PycharmProjects\DesarrolloTestsIA
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.173.2, locust-2.48.0, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.4.0
+timeout: 120.0s
+timeout method: thread
+timeout func_only: False
+collected 20 items
+
+tests\test_entorno.py ....................                               [100%]
+
+============================= 20 passed in 7.35s ==============================
+
+==> Entorno listo. Ejecuta las pruebas con:  .venv\Scripts\python.exe -m pytest

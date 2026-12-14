@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Administración{% endblock %}
+{% block contenido %}
+<section class="tarjeta estrecha">
+  <h1>Acceso de administración</h1>
+  <form method="post" class="formulario">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="siguiente" value="{{ siguiente }}">
+    <label>Contraseña
+      <input type="password" name="password" required autofocus autocomplete="current-password">
+    </label>
+    <button class="boton">Entrar</button>
+  </form>
+</section>
+{% endblock %}

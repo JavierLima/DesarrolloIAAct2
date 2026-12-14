@@ -1,0 +1,14 @@
+DETECTADO     | RN5 cancelar a 2 h exactas     | test_se_puede_cancelar_justo_2_horas_antes
+DETECTADO     | RN3 antelación de 14 días      | test_se_puede_reservar_justo_a_14_dias
+DETECTADO     | RN4 máximo de 2 por día        | test_un_email_no_puede_tener_tres_reservas_el_mismo_dia
+DETECTADO     | RN8 reservas seguidas          | test_se_permiten_reservas_seguidas_en_pistas_distintas
+DETECTADO     | RN7 cierre a las 22:00         | test_no_se_puede_terminar_despues_de_las_22[1260-90]
+DETECTADO     | RN2 franja ya empezada         | test_no_se_puede_reservar_una_franja_de_hoy_que_ya_ha_empezado[600]
+DETECTADO     | RN9 4 plazas                   | test_el_quinto_jugador_no_cabe
+DETECTADO     | RN10 solo partidos terminados  | test_un_partido_sin_terminar_no_da_puntos
+DETECTADO     | RN11 límite de 1000 puntos     | test_ajustes_en_los_limites_permitidos[1000]
+DETECTADO     | RN12 exigir la clave           | test_sin_clave_no_se_cancela
+DETECTADO     | RF10 fórmulas en el CSV        | test_csv_neutraliza_formulas[-Ana]
+DETECTADO     | RF9 comodines en la búsqueda   | test_los_comodines_se_buscan_como_texto[%]
+
+12 de 12 mutantes detectados

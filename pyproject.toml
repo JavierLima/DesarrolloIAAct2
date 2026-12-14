@@ -1,0 +1,45 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+# app/ contiene el paquete `reservas` (la aplicación bajo prueba); la raíz, el paquete `tests`
+pythonpath = ["app", "."]
+# importlib permite archivos con el mismo nombre en carpetas distintas (p. ej. tests/*/test_reservas.py)
+addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]
+timeout = 120
+markers = [
+    "entorno: comprobaciones de que el entorno de pruebas funciona",
+    "unitaria: funciones y servicios aislados",
+    "integracion: rutas HTTP completas con el cliente de pruebas de Flask",
+    "interfaz: recorridos en un navegador real con Playwright",
+    "propiedades: pruebas basadas en propiedades con Hypothesis",
+    "concurrencia: peticiones simultáneas contra la app",
+    "estres: carga con muchos usuarios (lentas)",
+]
+filterwarnings = [
+    # Aviso de pytest 9.2 sobre el código de pytest-playwright (su fixture base_url), no sobre nuestras pruebas.
+    # Visto en la instalación del prompt 2; por eso requirements.txt limita pytest a < 10.
+    "ignore:Session-scoped fixtures defined as instance methods:pytest.PytestRemovedIn10Warning",
+]
+
+[tool.coverage.run]
+source = ["app/reservas"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+[tool.coverage.html]
+directory = "htmlcov"
+title = "Cobertura de Club Pádel Ribera"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", "app"]   # el linter revisa solo el código de pruebas
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "PT"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["reservas", "tests"]

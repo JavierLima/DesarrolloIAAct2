@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.idea/
+# Base de datos, clave secreta y logs de la app
+instance/
+# Resultados de ejecución locales (las evidencias del informe se guardan en docs/evidencias/)
+.coverage
+htmlcov/
+test-results/
+# Enunciado de la asignatura: no se publica
+psuiadesoft02_act2.docx
+# Paquetes de entrega
+*.zip

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import insignia_nivel %}
+{% block titulo %}Partidos abiertos{% endblock %}
+{% block contenido %}
+<section class="titular">
+  <div>
+    <h1>Partidos abiertos</h1>
+    <p class="sutil">Partidos que buscan jugadores. El nivel es la media de los que ya están apuntados:
+      elige uno parecido al tuyo para que el partido esté equilibrado.</p>
+  </div>
+</section>
+
+<nav class="filtros" aria-label="Filtrar por nivel">
+  <a class="filtro{{ ' filtro--activo' if nivel is none }}" href="{{ url_for('publico.partidos') }}">Todos</a>
+  {% for numero, nombre, minimo in NIVELES %}
+    <a class="filtro{{ ' filtro--activo' if nivel == numero }}" href="{{ url_for('publico.partidos', nivel=numero) }}">{{ numero }} · {{ nombre }}</a>
+  {% endfor %}
+</nav>
+
+{% if partidos %}
+<ul class="lista-partidos">
+  {% for p in partidos %}
+  <li class="tarjeta partido">
+    <div class="partido__cuando">
+      <strong>{{ p.r.fecha | fecha_larga | capitalize }}</strong>
+      <span class="sutil">{{ p.r.inicio | franja(p.r.duracion) }} · {{ PISTAS[p.r.pista] }}</span>
+    </div>
+    <div class="partido__nivel">
+      {{ insignia_nivel(p.nivel) }}
+      <span class="sutil">media {{ p.puntos_medios }} pts</span>
+    </div>
+    <div class="partido__jugadores">
+      {% for j in p.jugadores %}<span class="jugador">{{ j.nombre.split(' ')[0] }} <small>N{{ j.nivel.numero }}</small></span>{% endfor %}
+      {% for _ in range(p.plazas) %}<span class="jugador jugador--libre">Libre</span>{% endfor %}
+    </div>
+    <a class="boton" href="{{ url_for('publico.unirse', codigo=p.r.codigo) }}">Apuntarme</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+  <p class="vacio">No hay partidos abiertos{% if nivel %} de nivel {{ NIVELES[nivel - 1][1] }}{% endif %} ahora mismo.
+    <br>Puedes crear uno: al reservar, marca «Partido abierto».</p>
+{% endif %}
+
+<details class="ver-tabla como-funciona">
+  <summary>¿Cómo se calculan los puntos y el nivel?</summary>
+  <p>Cada hora jugada suma 10 puntos (60 min = 10, 90 min = 15), tanto si reservaste la pista como si te apuntaste
+    al partido. Solo cuentan los partidos ya terminados y no cancelados. El club puede sumar puntos a mano,
+    por ejemplo a quien llega nuevo y ya juega bien.</p>
+  <p>{% for numero, nombre, minimo in NIVELES %}<strong>{{ nombre }}</strong>: desde {{ minimo }} puntos{{ '. ' if loop.last else ' · ' }}{% endfor %}</p>
+</details>
+{% endblock %}

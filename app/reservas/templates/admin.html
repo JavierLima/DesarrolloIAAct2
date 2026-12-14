@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block titulo %}Panel de administración{% endblock %}
+
+{% macro tabla_reservas(lista, con_fecha=false) %}
+<div class="tabla-scroll">
+  <table class="listado">
+    <thead>
+      <tr>
+        {% if con_fecha %}<th>Fecha</th>{% endif %}
+        <th>Horario</th><th>Pista</th><th>Nombre</th><th>Contacto</th><th>Código</th><th>Estado</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in lista %}
+      <tr class="{{ 'atenuada' if r.estado == 'cancelada' }}">
+        {% if con_fecha %}<td class="sin-salto"><a href="{{ url_for('admin.panel', fecha=r.fecha) }}">{{ r.fecha }}</a></td>{% endif %}
+        <td class="sin-salto">{{ r.inicio | franja(r.duracion) }} <span class="sutil">· {{ r.duracion }}′</span></td>
+        <td>{{ PISTAS[r.pista] }}{% if r.abierta %}<br><span class="etiqueta">Abierto · {{ r.apuntados + 1 }}/{{ PLAZAS_PARTIDO }}</span>{% endif %}</td>
+        <td>{{ r.nombre }}</td>
+        <td>{{ r.email }}<br><span class="sutil">{{ r.telefono }}</span></td>
+        <td class="mono">{{ r.codigo }}</td>
+        <td><span class="estado estado--{{ r.estado }}">{{ r.estado | capitalize }}</span></td>
+        <td>
+          {% if r.estado == 'activa' %}
+          <form method="post" action="{{ url_for('admin.cancelar_admin', codigo=r.codigo) }}"
+                data-confirmar="¿Cancelar la reserva {{ r.codigo }}?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="boton boton--peligro boton--pequeno">Cancelar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{% block contenido %}
+<section class="titular">
+  <div>
+    <h1>Panel de administración</h1>
+    <p class="sutil">{{ fecha | fecha_larga | capitalize }}{% if fecha == hoy %} · hoy{% endif %}</p>
+  </div>
+  <form class="selector-fecha" method="get">
+    <a class="boton boton--fantasma" href="{{ url_for('admin.panel', fecha=anterior.isoformat()) }}" aria-label="Día anterior">‹</a>
+    <input type="date" name="fecha" value="{{ fecha.isoformat() }}" data-autoenviar aria-label="Fecha">
+    <a class="boton boton--fantasma" href="{{ url_for('admin.panel', fecha=siguiente.isoformat()) }}" aria-label="Día siguiente">›</a>
+    {% if fecha != hoy %}<a class="boton boton--fantasma" href="{{ url_for('admin.panel') }}">Hoy</a>{% endif %}
+    <noscript><button class="boton">Ver</button></noscript>
+  </form>
+</section>
+
+<form class="buscador" method="get" role="search">
+  <input type="hidden" name="fecha" value="{{ fecha.isoformat() }}">
+  <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre o email en todas las fechas…" aria-label="Buscar reservas">
+  <button class="boton">Buscar</button>
+  {% if busqueda %}<a class="boton boton--fantasma" href="{{ url_for('admin.panel', fecha=fecha.isoformat()) }}">Quitar búsqueda</a>{% endif %}
+</form>
+
+{% if resultados is not none %}
+  <section class="bloque">
+    <h2>Resultados para «{{ busqueda }}» <span class="sutil">({{ resultados | length }}{% if resultados | length == 100 %}+, se muestran los 100 más recientes{% endif %})</span></h2>
+    {% if resultados %}{{ tabla_reservas(resultados, con_fecha=true) }}
+    {% else %}<p class="vacio">No hay reservas que coincidan con la búsqueda.</p>{% endif %}
+  </section>
+{% else %}
+
+<div class="kpis">
+  <div class="tarjeta kpi"><span class="kpi__valor">{{ stats.activas }}</span><span class="kpi__etiqueta">Reservas activas</span></div>
+  <div class="tarjeta kpi"><span class="kpi__valor">{{ stats.horas_reservadas | horas_es }}</span><span class="kpi__etiqueta">Horas reservadas</span></div>
+  <div class="tarjeta kpi"><span class="kpi__valor">{{ stats.canceladas }}</span><span class="kpi__etiqueta">Canceladas</span></div>
+  <div class="tarjeta kpi">
+    <span class="kpi__valor">{{ stats.ocupacion }}%</span><span class="kpi__etiqueta">Ocupación del día</span>
+    <span class="barra"><span style="width: {{ stats.ocupacion }}%"></span></span>
+  </div>
+</div>
+
+<section class="tarjeta grafico">
+  <div class="grafico__cabecera">
+    <div>
+      <h2>Ocupación semanal</h2>
+      <p class="sutil">
+        Semana {{ rango_semana(semana[0].fecha, semana[-1].fecha) }} · media {{ media_semana }}%
+        · porcentaje de horas reservadas sobre las disponibles (3 pistas × 13 h)
+      </p>
+    </div>
+    <div class="grafico__nav">
+      <a class="boton boton--fantasma boton--pequeno" href="{{ url_for('admin.panel', fecha=semana_anterior.isoformat()) }}">‹ Semana anterior</a>
+      <a class="boton boton--fantasma boton--pequeno" href="{{ url_for('admin.panel', fecha=semana_siguiente.isoformat()) }}">Semana siguiente ›</a>
+    </div>
+  </div>
+
+  <div class="columnas" role="img" aria-label="Gráfico de barras de la ocupación de cada día de la semana">
+    <div class="columnas__eje" aria-hidden="true">
+      {% for tick in (100, 75, 50, 25, 0) %}<span style="bottom: {{ tick }}%">{{ tick }}%</span>{% endfor %}
+    </div>
+    <div class="columnas__area">
+      {% for tick in (100, 75, 50, 25) %}<i class="columnas__guia" style="bottom: {{ tick }}%"></i>{% endfor %}
+      {% for d in semana %}
+      <a class="columna{{ ' columna--actual' if d.fecha == fecha }}" style="--h: {{ d.ocupacion }}%"
+         href="{{ url_for('admin.panel', fecha=d.fecha.isoformat()) }}"
+         aria-label="{{ d.fecha | fecha_larga }}: {{ d.ocupacion }}% de ocupación">
+        <span class="columna__barra" style="height: {{ d.ocupacion }}%">
+          {% if d.fecha == fecha %}<span class="columna__valor">{{ d.ocupacion }}%</span>{% endif %}
+        </span>
+        <span class="columna__tooltip" role="tooltip">
+          <strong>{{ d.fecha | fecha_larga | capitalize }}</strong>
+          <span class="tooltip__fila"><span>Ocupación</span><b>{{ d.ocupacion }}%</b></span>
+          <span class="tooltip__fila"><span>Reservas</span><b>{{ d.reservas }}</b></span>
+          <span class="tooltip__fila"><span>Horas</span><b>{{ d.horas | horas_es }}</b></span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="columnas__x" aria-hidden="true">
+      {% for d in semana %}<span class="{{ 'actual' if d.fecha == fecha }}">{{ d.fecha | dia_corto }} {{ d.fecha.day }}</span>{% endfor %}
+    </div>
+  </div>
+
+  <details class="ver-tabla">
+    <summary>Ver como tabla</summary>
+    <table class="listado">
+      <thead><tr><th>Día</th><th>Ocupación</th><th>Reservas</th><th>Horas</th></tr></thead>
+      <tbody>
+        {% for d in semana %}
+        <tr><td>{{ d.fecha | fecha_larga | capitalize }}</td><td>{{ d.ocupacion }}%</td><td>{{ d.reservas }}</td><td>{{ d.horas | horas_es }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<section class="bloque">
+  <div class="bloque__cabecera">
+    <h2>Reservas del día</h2>
+    {% if reservas %}
+      <a class="boton boton--fantasma" href="{{ url_for('admin.exportar', fecha=fecha.isoformat()) }}" download>⭳ Exportar CSV</a>
+    {% endif %}
+  </div>
+  {% if reservas %}{{ tabla_reservas(reservas) }}
+  {% else %}<p class="vacio">No hay reservas para este día.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

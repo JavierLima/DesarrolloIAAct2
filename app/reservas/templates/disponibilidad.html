@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Disponibilidad{% endblock %}
+{% block contenido %}
+<section class="titular">
+  <div>
+    <h1>Reserva tu pista</h1>
+    <p class="sutil">Elige una franja libre. {{ libres }} franja{{ 's' if libres != 1 }} libre{{ 's' if libres != 1 }} este día.</p>
+  </div>
+  <form class="selector-fecha" method="get" action="{{ url_for('publico.disponibilidad') }}">
+    {% if anterior %}
+      <a class="boton boton--fantasma" href="{{ url_for('publico.disponibilidad', fecha=anterior.isoformat()) }}" aria-label="Día anterior">‹</a>
+    {% else %}
+      <span class="boton boton--fantasma desactivado" aria-hidden="true">‹</span>
+    {% endif %}
+    <input type="date" name="fecha" value="{{ fecha.isoformat() }}"
+           min="{{ hoy.isoformat() }}" max="{{ maximo.isoformat() }}" data-autoenviar>
+    {% if siguiente %}
+      <a class="boton boton--fantasma" href="{{ url_for('publico.disponibilidad', fecha=siguiente.isoformat()) }}" aria-label="Día siguiente">›</a>
+    {% else %}
+      <span class="boton boton--fantasma desactivado" aria-hidden="true">›</span>
+    {% endif %}
+    <noscript><button class="boton">Ver</button></noscript>
+  </form>
+</section>
+
+<h2 class="fecha-grande">{{ fecha | fecha_larga | capitalize }}{% if fecha == hoy %} <span class="etiqueta">Hoy</span>{% endif %}</h2>
+
+<div class="leyenda">
+  <span><i class="punto punto--libre"></i>Libre: pulsa para reservar 60 o 90 min</span>
+  <span><i class="punto punto--ocupada"></i>Reservada</span>
+  <span><i class="punto punto--abierta"></i>Partido abierto: busca jugadores</span>
+  <span><i class="punto punto--no-disponible"></i>No disponible</span>
+</div>
+
+<div class="tabla-scroll">
+  <table class="cuadricula">
+    <thead>
+      <tr>
+        <th scope="col">Hora</th>
+        {% for num, nombre in PISTAS.items() %}<th scope="col">{{ nombre }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for minuto in inicios %}
+      <tr class="{{ 'en-punto' if minuto % 60 == 0 else 'y-media' }}">
+        <th scope="row">{{ minuto | hhmm }}</th>
+        {% for num in PISTAS %}
+          {% set c = celdas[(num, minuto)] %}
+          {% if c %}
+          <td class="celda celda--{{ c.estado }}"{% if c.filas %} rowspan="{{ c.filas }}"{% endif %}>
+            {% if c.estado == 'libre' %}
+              <a href="{{ url_for('publico.reservar', pista=num, fecha=fecha.isoformat(), inicio=minuto) }}"
+                 aria-label="Reservar {{ PISTAS[num] }} a las {{ minuto | hhmm }}">Reservar</a>
+            {% elif c.estado == 'ocupada' and c.plazas > 0 %}
+              <a class="celda__abierta" href="{{ url_for('publico.unirse', codigo=c.codigo) }}"
+                 aria-label="Partido abierto en {{ PISTAS[num] }}: {{ c.plazas }} plaza{{ 's' if c.plazas != 1 }} libre{{ 's' if c.plazas != 1 }}">
+                Busca {{ c.plazas }} jugador{{ 'es' if c.plazas != 1 }}<small>{{ c.inicio | franja(c.duracion) }}</small></a>
+            {% elif c.estado == 'ocupada' %}
+              <span>Reservada<small>{{ c.inicio | franja(c.duracion) }}</small></span>
+            {% else %}
+              <span>—</span>
+            {% endif %}
+          </td>
+          {% endif %}
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

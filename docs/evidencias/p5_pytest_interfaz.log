@@ -1,0 +1,60 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\javie\PycharmProjects\DesarrolloTestsIA\.venv\Scripts\python.exe
+hypothesis profile 'default'
+metadata: {'Python': '3.12.0', 'Platform': 'Windows-10-10.0.19045-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.173.2', 'locust': '2.48.0', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.4.0'}}
+rootdir: C:\Users\javie\PycharmProjects\DesarrolloTestsIA
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.173.2, locust-2.48.0, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.4.0
+timeout: 120.0s
+timeout method: thread
+timeout func_only: False
+collecting ... collected 555 items / 513 deselected / 42 selected
+
+tests/interfaz/test_accesibilidad_y_movil.py::test_en_movil_la_pagina_no_se_sale_de_la_pantalla[chromium-/] PASSED [  2%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_en_movil_la_pagina_no_se_sale_de_la_pantalla[chromium-/reservar?pista=1&fecha=2026-12-16&inicio=600] PASSED [  4%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_en_movil_la_pagina_no_se_sale_de_la_pantalla[chromium-/partidos] PASSED [  7%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_en_movil_la_pagina_no_se_sale_de_la_pantalla[chromium-/mis-reservas] PASSED [  9%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_en_movil_se_puede_reservar[chromium] PASSED [ 11%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_reservar_solo_con_el_teclado[chromium] PASSED [ 14%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/] XFAIL [ 16%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/reservar?pista=1&fecha=2026-12-16&inicio=600] PASSED [ 19%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/mis-reservas] PASSED [ 21%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/cancelar] PASSED [ 23%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/partidos] PASSED [ 26%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/admin/login] PASSED [ 28%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_del_panel_tienen_etiqueta[chromium] PASSED [ 30%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_la_pagina_declara_el_idioma_y_tiene_un_solo_h1[chromium] PASSED [ 33%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_sin_javascript_se_puede_reservar[chromium] PASSED [ 35%]
+tests/interfaz/test_accesibilidad_y_movil.py::test_capturas_de_las_pantallas_principales[chromium] PASSED [ 38%]
+tests/interfaz/test_recorridos_admin.py::test_login_incorrecto_y_luego_correcto[chromium] PASSED [ 40%]
+tests/interfaz/test_recorridos_admin.py::test_una_ruta_del_panel_lleva_al_login_y_vuelve[chromium] PASSED [ 42%]
+tests/interfaz/test_recorridos_admin.py::test_salir_cierra_la_sesion[chromium] PASSED [ 45%]
+tests/interfaz/test_recorridos_admin.py::test_el_panel_cambia_de_dia_con_el_calendario_y_las_flechas[chromium] PASSED [ 47%]
+tests/interfaz/test_recorridos_admin.py::test_cancelar_desde_el_panel_pide_confirmacion[chromium] PASSED [ 50%]
+tests/interfaz/test_recorridos_admin.py::test_buscar_una_reserva_por_nombre_sin_acentos[chromium] PASSED [ 52%]
+tests/interfaz/test_recorridos_admin.py::test_exportar_el_csv_del_dia[chromium] PASSED [ 54%]
+tests/interfaz/test_recorridos_admin.py::test_la_grafica_semanal_lleva_al_dia_pulsado[chromium] PASSED [ 57%]
+tests/interfaz/test_recorridos_admin.py::test_dar_puntos_a_un_jugador_nuevo_y_subirle_de_nivel[chromium] PASSED [ 59%]
+tests/interfaz/test_recorridos_admin.py::test_un_ajuste_fuera_de_rango_lo_frena_el_navegador[chromium] PASSED [ 61%]
+tests/interfaz/test_recorridos_jugador.py::test_la_portada_muestra_hoy_y_las_tres_pistas[chromium] PASSED [ 64%]
+tests/interfaz/test_recorridos_jugador.py::test_navegar_al_dia_siguiente_y_volver[chromium] PASSED [ 66%]
+tests/interfaz/test_recorridos_jugador.py::test_elegir_una_fecha_en_el_calendario_cambia_de_dia[chromium] PASSED [ 69%]
+tests/interfaz/test_recorridos_jugador.py::test_reservar_90_minutos_desde_la_cuadricula[chromium] PASSED [ 71%]
+tests/interfaz/test_recorridos_jugador.py::test_a_las_21_solo_se_puede_elegir_60_minutos[chromium] PASSED [ 73%]
+tests/interfaz/test_recorridos_jugador.py::test_los_errores_se_muestran_y_lo_escrito_se_conserva[chromium] PASSED [ 76%]
+tests/interfaz/test_recorridos_jugador.py::test_la_clave_solo_se_muestra_una_vez[chromium] PASSED [ 78%]
+tests/interfaz/test_recorridos_jugador.py::test_dos_pistas_a_la_vez_muestra_el_error[chromium] PASSED [ 80%]
+tests/interfaz/test_recorridos_jugador.py::test_mis_reservas_en_el_mismo_navegador[chromium] PASSED [ 83%]
+tests/interfaz/test_recorridos_jugador.py::test_mis_reservas_desde_otro_navegador_pide_la_clave[chromium] PASSED [ 85%]
+tests/interfaz/test_recorridos_jugador.py::test_cancelar_desde_mis_reservas_pide_confirmacion[chromium] PASSED [ 88%]
+tests/interfaz/test_recorridos_jugador.py::test_cancelar_desde_la_confirmacion_con_el_formulario[chromium] PASSED [ 90%]
+tests/interfaz/test_recorridos_jugador.py::test_olvidar_en_este_navegador[chromium] PASSED [ 92%]
+tests/interfaz/test_recorridos_jugador.py::test_apuntarse_a_un_partido_desde_la_cuadricula[chromium] PASSED [ 95%]
+tests/interfaz/test_recorridos_jugador.py::test_lista_de_partidos_y_filtro_por_nivel[chromium] PASSED [ 97%]
+tests/interfaz/test_recorridos_jugador.py::test_salir_de_un_partido_desde_mis_reservas[chromium] PASSED [100%]
+
+- Generated html report: file:///C:/Users/javie/PycharmProjects/DesarrolloTestsIA/docs/evidencias/p5_informe_interfaz.html -
+=========================== short test summary info ===========================
+XFAIL tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/] - FALLO-2 (docs/04): el selector de fecha de la portada no tiene etiqueta ni aria-label
+========== 41 passed, 513 deselected, 1 xfailed in 81.03s (0:01:21) ===========

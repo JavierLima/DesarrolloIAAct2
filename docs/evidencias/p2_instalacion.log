@@ -1,0 +1,256 @@
+
+==> Comprobando Python
+Python 3.12
+
+==> Instalando dependencias
+Collecting Flask<4,>=3.0 (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1))
+  Using cached flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting pytest>=8.0 (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2))
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting tzdata>=2024.1 (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 4))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting waitress>=3.0 (from -r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 6))
+  Using cached waitress-3.0.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting pytest-cov>=5.0 (from -r requirements.txt (line 5))
+  Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+Collecting pytest-html>=4.1 (from -r requirements.txt (line 6))
+  Downloading pytest_html-4.2.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting pytest-timeout>=2.3 (from -r requirements.txt (line 7))
+  Downloading pytest_timeout-2.4.0-py3-none-any.whl.metadata (20 kB)
+Collecting pytest-playwright>=0.5 (from -r requirements.txt (line 10))
+  Downloading pytest_playwright-0.10.0-py3-none-any.whl.metadata (14 kB)
+Collecting hypothesis>=6.100 (from -r requirements.txt (line 13))
+  Downloading hypothesis-6.173.2-cp312-cp312-win_amd64.whl.metadata (5.4 kB)
+Collecting locust>=2.29 (from -r requirements.txt (line 16))
+  Downloading locust-2.48.0-py3-none-any.whl.metadata (11 kB)
+Collecting ruff>=0.5 (from -r requirements.txt (line 19))
+  Using cached ruff-0.17.7-py3-none-win_amd64.whl.metadata (21 kB)
+Collecting blinker>=1.9.0 (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1))
+  Using cached blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click>=8.1.3 (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1))
+  Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1))
+  Using cached markupsafe-3.0.4-cp312-cp312-win_amd64.whl.metadata (2.8 kB)
+Collecting werkzeug>=3.1.0 (from Flask<4,>=3.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 1))
+  Using cached werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting colorama>=0.4 (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting iniconfig>=2 (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest>=8.0->-r C:\Users\javie\PycharmProjects\DesarrolloTestsIA\app\requirements.txt (line 2))
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov>=5.0->-r requirements.txt (line 5))
+  Downloading coverage-7.18.0-cp312-cp312-win_amd64.whl.metadata (8.5 kB)
+Collecting pytest-metadata>=2 (from pytest-html>=4.1->-r requirements.txt (line 6))
+  Downloading pytest_metadata-3.1.1-py3-none-any.whl.metadata (8.6 kB)
+Collecting playwright>=1.18 (from pytest-playwright>=0.5->-r requirements.txt (line 10))
+  Downloading playwright-1.66.0-py3-none-win_amd64.whl.metadata (3.9 kB)
+Collecting python-slugify<10.0.0,>=6.0.0 (from pytest-playwright>=0.5->-r requirements.txt (line 10))
+  Downloading python_slugify-9.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting text-unidecode>=1.3 (from python-slugify<10.0.0,>=6.0.0->pytest-playwright>=0.5->-r requirements.txt (line 10))
+  Downloading text_unidecode-1.3-py2.py3-none-any.whl.metadata (2.4 kB)
+Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis>=6.100->-r requirements.txt (line 13))
+  Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+Collecting certifi>=2026.10.19 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting configargparse>=1.7.1 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading configargparse-1.10.2-py3-none-any.whl.metadata (25 kB)
+Collecting flask-cors>=3.0.10 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading flask_cors-6.0.5-py3-none-any.whl.metadata (5.4 kB)
+Collecting flask-login>=0.6.3 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading Flask_Login-0.6.3-py3-none-any.whl.metadata (5.8 kB)
+Collecting gevent>=24.11.1 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading gevent-26.9.0-cp312-cp312-win_amd64.whl.metadata (14 kB)
+Collecting geventhttpclient>=2.5.1 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading geventhttpclient-2.6.2-cp312-cp312-win_amd64.whl.metadata (13 kB)
+Collecting msgpack>=1.0.0 (from locust>=2.29->-r requirements.txt (line 16))
+  Using cached msgpack-1.2.4-cp312-cp312-win_amd64.whl.metadata (8.5 kB)
+Collecting psutil>=5.9.1 (from locust>=2.29->-r requirements.txt (line 16))
+  Using cached psutil-7.2.2-cp37-abi3-win_amd64.whl.metadata (22 kB)
+Collecting python-engineio>=4.12.2 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading python_engineio-4.15.3-py3-none-any.whl.metadata (2.6 kB)
+Collecting python-socketio>=5.13.0 (from python-socketio[client]>=5.13.0->locust>=2.29->-r requirements.txt (line 16))
+  Downloading python_socketio-5.19.1-py3-none-any.whl.metadata (3.6 kB)
+Collecting pywin32 (from locust>=2.29->-r requirements.txt (line 16))
+  Using cached pywin32-312-cp312-cp312-win_amd64.whl.metadata (11 kB)
+Collecting pyzmq>=25.0.0 (from locust>=2.29->-r requirements.txt (line 16))
+  Downloading pyzmq-27.3.0-cp312-abi3-win_amd64.whl.metadata (3.8 kB)
+Collecting requests>=2.33.1 (from locust>=2.29->-r requirements.txt (line 16))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting urllib3>=2.8.0 (from locust>=2.29->-r requirements.txt (line 16))
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting greenlet>=3.2.2 (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 16))
+  Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+Collecting cffi>=2.1.1 (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 16))
+  Using cached cffi-2.1.1-cp312-cp312-win_amd64.whl.metadata (2.6 kB)
+Collecting zope.event (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 16))
+  Downloading zope_event-6.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting zope.interface (from gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 16))
+  Downloading zope_interface-8.7-cp312-cp312-win_amd64.whl.metadata (49 kB)
+Collecting pycparser (from cffi>=2.1.1->gevent>=24.11.1->locust>=2.29->-r requirements.txt (line 16))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting brotli (from geventhttpclient>=2.5.1->locust>=2.29->-r requirements.txt (line 16))
+  Using cached brotli-1.2.1-cp312-cp312-win_amd64.whl.metadata (6.3 kB)
+Collecting simple-websocket>=0.10.0 (from python-engineio>=4.12.2->locust>=2.29->-r requirements.txt (line 16))
+  Downloading simple_websocket-1.1.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting bidict>=0.21.0 (from python-socketio>=5.13.0->python-socketio[client]>=5.13.0->locust>=2.29->-r requirements.txt (line 16))
+  Downloading bidict-0.24.1-py3-none-any.whl.metadata (8.7 kB)
+Collecting websocket-client>=0.54.0 (from python-socketio[client]>=5.13.0->locust>=2.29->-r requirements.txt (line 16))
+  Downloading websocket_client-1.9.2-py3-none-any.whl.metadata (8.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.33.1->locust>=2.29->-r requirements.txt (line 16))
+  Downloading charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl.metadata (44 kB)
+Collecting idna<4,>=2.5 (from requests>=2.33.1->locust>=2.29->-r requirements.txt (line 16))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting wsproto (from simple-websocket>=0.10.0->python-engineio>=4.12.2->locust>=2.29->-r requirements.txt (line 16))
+  Downloading wsproto-1.3.2-py3-none-any.whl.metadata (5.2 kB)
+Collecting h11<1,>=0.16.0 (from wsproto->simple-websocket>=0.10.0->python-engineio>=4.12.2->locust>=2.29->-r requirements.txt (line 16))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Using cached flask-3.1.3-py3-none-any.whl (103 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached waitress-3.0.2-py3-none-any.whl (56 kB)
+Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+Downloading pytest_html-4.2.0-py3-none-any.whl (23 kB)
+Downloading pytest_timeout-2.4.0-py3-none-any.whl (14 kB)
+Downloading pytest_playwright-0.10.0-py3-none-any.whl (22 kB)
+Downloading python_slugify-9.2.1-py3-none-any.whl (17 kB)
+Downloading hypothesis-6.173.2-cp312-cp312-win_amd64.whl (1.0 MB)
+   ---------------------------------------- 1.0/1.0 MB 12.1 MB/s  0:00:00
+Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Downloading locust-2.48.0-py3-none-any.whl (1.5 MB)
+   ---------------------------------------- 1.5/1.5 MB 40.0 MB/s  0:00:00
+Using cached ruff-0.17.7-py3-none-win_amd64.whl (10.5 MB)
+Using cached blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading configargparse-1.10.2-py3-none-any.whl (49 kB)
+Downloading coverage-7.18.0-cp312-cp312-win_amd64.whl (233 kB)
+Downloading flask_cors-6.0.5-py3-none-any.whl (16 kB)
+Downloading Flask_Login-0.6.3-py3-none-any.whl (17 kB)
+Downloading gevent-26.9.0-cp312-cp312-win_amd64.whl (1.7 MB)
+   ---------------------------------------- 1.7/1.7 MB 47.2 MB/s  0:00:00
+Using cached cffi-2.1.1-cp312-cp312-win_amd64.whl (185 kB)
+Downloading geventhttpclient-2.6.2-cp312-cp312-win_amd64.whl (83 kB)
+Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl (324 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached markupsafe-3.0.4-cp312-cp312-win_amd64.whl (14 kB)
+Using cached msgpack-1.2.4-cp312-cp312-win_amd64.whl (77 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Downloading playwright-1.66.0-py3-none-win_amd64.whl (42.7 MB)
+   ---------------------------------------- 42.7/42.7 MB 42.5 MB/s  0:00:01
+Using cached psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Downloading pytest_metadata-3.1.1-py3-none-any.whl (11 kB)
+Downloading python_engineio-4.15.3-py3-none-any.whl (60 kB)
+Downloading python_socketio-5.19.1-py3-none-any.whl (83 kB)
+Downloading bidict-0.24.1-py3-none-any.whl (36 kB)
+Downloading pyzmq-27.3.0-cp312-abi3-win_amd64.whl (642 kB)
+   ---------------------------------------- 642.4/642.4 kB 25.3 MB/s  0:00:00
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl (214 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading simple_websocket-1.1.0-py3-none-any.whl (13 kB)
+Downloading text_unidecode-1.3-py2.py3-none-any.whl (78 kB)
+Downloading websocket_client-1.9.2-py3-none-any.whl (95 kB)
+Using cached werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Using cached brotli-1.2.1-cp312-cp312-win_amd64.whl (371 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached pywin32-312-cp312-cp312-win_amd64.whl (6.9 MB)
+Downloading wsproto-1.3.2-py3-none-any.whl (24 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading zope_event-6.2-py3-none-any.whl (6.5 kB)
+Downloading zope_interface-8.7-cp312-cp312-win_amd64.whl (220 kB)
+Installing collected packages: text-unidecode, sortedcontainers, brotli, zope.interface, zope.event, websocket-client, waitress, urllib3, tzdata, ruff, pyzmq, pywin32, python-slugify, pygments, pycparser, psutil, pluggy, packaging, msgpack, markupsafe, itsdangerous, iniconfig, idna, hypothesis, h11, greenlet, coverage, configargparse, colorama, click, charset_normalizer, certifi, blinker, bidict, wsproto, werkzeug, requests, pytest, playwright, jinja2, cffi, simple-websocket, pytest-timeout, pytest-playwright, pytest-metadata, pytest-cov, gevent, Flask, python-engineio, pytest-html, geventhttpclient, flask-login, flask-cors, python-socketio, locust
+
+Successfully installed Flask-3.1.3 bidict-0.24.1 blinker-1.9.0 brotli-1.2.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 colorama-0.4.6 configargparse-1.10.2 coverage-7.18.0 flask-cors-6.0.5 flask-login-0.6.3 gevent-26.9.0 geventhttpclient-2.6.2 greenlet-3.5.6 h11-0.16.0 hypothesis-6.173.2 idna-3.22 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 locust-2.48.0 markupsafe-3.0.4 msgpack-1.2.4 packaging-26.4 playwright-1.66.0 pluggy-1.7.0 psutil-7.2.2 pycparser-3.12 pygments-2.21.0 pytest-9.2.0 pytest-cov-7.1.0 pytest-html-4.2.0 pytest-metadata-3.1.1 pytest-playwright-0.10.0 pytest-timeout-2.4.0 python-engineio-4.15.3 python-slugify-9.2.1 python-socketio-5.19.1 pywin32-312 pyzmq-27.3.0 requests-2.34.2 ruff-0.17.7 simple-websocket-1.1.0 sortedcontainers-2.4.0 text-unidecode-1.3 tzdata-2026.6 urllib3-2.8.0 waitress-3.0.2 websocket-client-1.9.2 werkzeug-3.1.9 wsproto-1.3.2 zope.event-6.2 zope.interface-8.7
+
+==> Instalando el navegador Chromium de Playwright
+Downloading Chrome for Testing 160.0.8195.19 (playwright chromium v1259)[2m from https://cdn.playwright.dev/builds/cft/160.0.8195.19/win64/chrome-win64.zip[22m
+|                                                                                |   0% of 314 MiB
+|■■■■■■■■                                                                        |  10% of 314 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 314 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 314 MiB
+Chrome for Testing 160.0.8195.19 (playwright chromium v1259) downloaded to C:\Users\javie\AppData\Local\ms-playwright\chromium-1259
+Downloading FFmpeg (playwright ffmpeg v1013)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-win64.zip[22m
+|                                                                                |   0% of 1.6 MiB
+|■■■■■■■■                                                                        |  10% of 1.6 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.6 MiB
+FFmpeg (playwright ffmpeg v1013) downloaded to C:\Users\javie\AppData\Local\ms-playwright\ffmpeg-1013
+Downloading Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259)[2m from https://cdn.playwright.dev/builds/cft/160.0.8195.19/win64/chrome-headless-shell-win64.zip[22m
+|                                                                                |   0% of 126.1 MiB
+|■■■■■■■■                                                                        |  10% of 126.1 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 126.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 126.1 MiB
+Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to C:\Users\javie\AppData\Local\ms-playwright\chromium_headless_shell-1259
+Downloading Winldd (playwright winldd v1007)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/winldd/1007/winldd-win64.zip[22m
+|■■■■■■■■                                                                        |  12% of 0.1 MiB
+|■■■■■■■■■■■■■■■■                                                                |  25% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  38% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  51% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  89% of 0.1 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 0.1 MiB
+Winldd (playwright winldd v1007) downloaded to C:\Users\javie\AppData\Local\ms-playwright\winldd-1007
+
+==> Comprobando el entorno
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\javie\PycharmProjects\DesarrolloTestsIA
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.173.2, locust-2.48.0, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.4.0
+timeout: 120.0s
+timeout method: thread
+timeout func_only: False
+collected 20 items
+
+tests\test_entorno.py ....................                               [100%]
+
+============================== warnings summary ===============================
+tests/test_entorno.py::test_navegador_playwright[chromium]
+  C:\Users\javie\PycharmProjects\DesarrolloTestsIA\.venv\Lib\site-packages\_pytest\fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'base_url' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 20 passed, 1 warning in 9.25s ========================
+
+==> Entorno listo. Ejecuta las pruebas con:  .venv\Scripts\python.exe -m pytest
