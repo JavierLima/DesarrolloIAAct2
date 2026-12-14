@@ -1,0 +1,8 @@
+DETECTADO     | No pide confirmación al cancelar | test_capturas_de_las_pantallas_principales[chromium]
+DETECTADO     | El calendario ya no cambia de día | test_el_panel_cambia_de_dia_con_el_calendario_y_las_flechas[chromium]
+DETECTADO     | Script en línea (lo bloquea la CSP) | test_en_movil_la_pagina_no_se_sale_de_la_pantalla[chromium-/] (al cerrar la prueba)
+DETECTADO     | Error de JavaScript            | test_en_movil_la_pagina_no_se_sale_de_la_pantalla[chromium-/] (al cerrar la prueba)
+DETECTADO     | Campo del panel sin etiqueta   | test_los_campos_del_panel_tienen_etiqueta[chromium]
+DETECTADO     | La cuadrícula no se adapta al móvil | test_en_movil_la_pagina_no_se_sale_de_la_pantalla[chromium-/]
+
+6 de 6 mutantes detectados

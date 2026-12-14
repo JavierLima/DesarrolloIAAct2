@@ -1,6 +1,6 @@
 # Estado del proyecto (para reanudar)
 
-**Última actualización:** 14/12/2026, tras el prompt 15.
+**Última actualización:** 14/12/2026, tras el prompt 18.
 **Actividad:** *Actividad 2: Generación de entornos de pruebas y casos de test asistidos por IA*. El enunciado está en
 `psuiadesoft02_act2.docx`, que no se publica.
 **Repositorio:** https://github.com/JavierLima/DesarrolloIAAct2 (rama `main`).
@@ -15,7 +15,7 @@
    - responder en español.
 3. Comprueba que todo sigue en verde, desde la raíz del proyecto:
    ```
-   .venv\Scripts\python.exe -m pytest            # Windows: 621 superadas, ningún fallo conocido, unos 3 min
+   .venv\Scripts\python.exe -m pytest            # Windows: 644 superadas, ningún fallo conocido, unos 3 min
    .venv/bin/python -m pytest                    # Linux
    .venv\Scripts\ruff.exe check .                # sin avisos (Linux: .venv/bin/ruff check .)
    ```
@@ -43,7 +43,10 @@
 | 12 | Entorno reinstalado en Linux (L25). **40 pruebas de concurrencia** (`tests/concurrencia/`): 39 superadas y 1 `xfail`. Peticiones HTTP reales y simultáneas contra waitress: RN1, RN4, RN8, RN9, RN12, cancelar y salir a la vez, y RN13. La mutación detecta 4 de 5 (el de WAL no, L29). **FALLO-3** encontrado. |
 | 13 | **Corregidos FALLO-1, 2 y 3** en `app/` (permiso del alumno; D49–D51). El patrón de FALLO-3 estaba también en las claves (confirmado) y en el login de admin (no reproducido, L33); FALLO-1 también en «salir» (confirmado). 4 pruebas nuevas y 4 ajustadas (L30). **Estrés con Locust** (D11 confirmada): `tests/estres/` (prueba de carga, 30 usuarios) y `herramientas/estres.py` (escalonado). Degradaba a partir de unos 100 usuarios por el límite de 100 conexiones de waitress (L31). |
 | 14 | Consulta de lo pendiente; se marcaron 2 casillas de `docs/00` que ya estaban hechas. |
-| 15 | `connection_limit=1000` en `app/main.py` (D55); el estrés usa la misma configuración. Sin errores hasta 400 usuarios; degradada con 500 (por CPU). Commit y push de los prompts 12 a 15: **todo subido a GitHub**. |
+| 15 | `connection_limit=1000` en `app/main.py` (D55); el estrés usa la misma configuración. Sin errores hasta 400 usuarios; degradada con 500 (por CPU). Commit de los prompts 12 a 15 (`327e037`). |
+| 16 | El alumno hizo el push él mismo (en este Linux git no tiene credenciales de GitHub); comprobado: `main` = `origin/main` en `327e037`. Revisión de las pruebas que faltan. |
+| 17 | Pruebas que faltaban: +11 unitarias del limitador, +3 del arranque (`main.py`), +9 de concurrencia del panel (RN11). Mutaciones repetidas con la app corregida (15/15, 13/13, 6/6, 13/16, 4/5); la propiedad del CSV se dirigió a los caracteres peligrosos (L36). **644 superadas.** |
+| 18 | `ESTADO.md` al día y commit de los prompts 16 a 18 (sin push: en este Linux lo hace el alumno). |
 
 ### Estado de los objetivos (`docs/01`, apartado 4)
 
@@ -73,11 +76,13 @@ waitress, los usuarios que pasaban de 100 no eran atendidos.
 
 ## Qué falta (plan de `docs/01`, apartado 7)
 
+**Pruebas:** hechas todas las previstas (prompt 17). Firefox, WebKit y axe-core se descartaron (D59).
+
 1. **Iteración 7:** ejecución completa con informe HTML, cobertura final (la app ha cambiado: volver a medirla con
    `-m "unitaria or integracion" --cov`), y resumen de fallos.
 2. **Iteración 8:** rellenar `docs/05_informe_tecnico.md` (ahora es una plantilla), generar el PDF, revisar el README y
    preparar la entrega (repositorio o zip). El zip está en `.gitignore`.
-3. **Validación del alumno:** D5–D55 (salvo D11 y D54, ya resueltas) en `docs/03_decisiones.md` están marcadas «☐» (sin validar). En `docs/02`, las
+3. **Validación del alumno:** D5–D60 (salvo D11 y D54, ya resueltas) en `docs/03_decisiones.md` están marcadas «☐» (sin validar). En `docs/02`, las
    entradas tienen «Valoración del alumno: *(pendiente)*».
 
 ## Cómo está montado (lo que hace falta saber para seguir)
@@ -109,7 +114,7 @@ pytest-playwright con Chromium, Hypothesis, Locust, waitress y ruff. La configur
 **Prueba de mutación:** `herramientas/mutaciones/` contiene un motor común (`motor.py`) y cinco listas de fallos:
 `unitarias.py`, `integracion.py`, `interfaz.py`, `propiedades.py` y `concurrencia.py`. Se ejecutan sin argumentos, por ejemplo
 `.venv\Scripts\python.exe herramientas\mutaciones\unitarias.py`. Copian `app/` en una carpeta temporal, así que la app
-real no se toca. Resultados actuales: 12/12, 12/12, 6/6, 13/16 (ver L23) y 4/5 (ver L29). La de concurrencia prueba solo `test_peticiones_simultaneas.py` (L28). La de interfaz tarda unos 6 minutos; la de propiedades, unos 3.
+real no se toca. Resultados actuales (prompt 17, con la app corregida): 15/15, 13/13, 6/6, 13/16 (ver L23 y L36) y 4/5 (ver L29). La de concurrencia prueba `test_peticiones_simultaneas.py` y `test_panel_simultaneo.py`, no la de límites (L28). `unitarias.py` añade `MUTANTES_LIMITADOR` (no los usa `propiedades.py`). El motor acepta una ruta o una lista. La de interfaz tarda unos 6 minutos; la de propiedades, unos 3.
 
 **Evidencias:** `docs/evidencias/pN_*` (logs, informes HTML de pytest y logs de mutación) y `docs/capturas/` (las
 capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para regenerar la cobertura:
@@ -133,6 +138,8 @@ capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para 
 - En `herramientas/mutaciones/`, una prueba `xfail(strict=True)` en la carpeta probada puede dar un «detectado» falso (XPASS): excluirla (L28). El motor usa `-x`: solo muestra la primera prueba que detecta.
 - En concurrencia, no suponer un orden: si una salida compite con altas, las altas pueden llegar antes.
 - No usar `pkill -f` con un patrón que aparezca en la propia orden: se mata a sí misma.
+- Con Hypothesis, «semilla fija» no significa los mismos datos en otra versión de Python: lo que debe probarse siempre, en `@example` (L36).
+- Importar `app/main.py` crea la app real: en las pruebas, sustituir antes `reservas.create_app` (ver `test_infraestructura.py`).
 - Una prueba que comprueba la **clase** de una excepción no comprueba un requisito: usar `ErrorNegocio` y el mensaje (L30).
 - En estrés, Locust no cuenta las peticiones que nunca terminan: siempre con tiempo máximo, y comprobar que más
   usuarios dan más peticiones por segundo (L31).
@@ -141,13 +148,16 @@ capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para 
 
 ## Avisos
 
-- El repositorio local y GitHub están al día (prompt 15). El commit y el push se hacen solo cuando el alumno los pide.
+- Los prompts 16 a 18 tienen commit local (prompt 18) pero **falta el push**: en este Linux git no tiene credenciales de
+  GitHub y lo hace el alumno. Comprobarlo con `git fetch` y `git status -sb`. **En el Linux del alumno, git no tiene credenciales
+  de GitHub:** el push lo hace el alumno. El commit y el push se hacen solo cuando el alumno los pide.
 - Para seguir en otro ordenador: `git clone`, `.\instalar.ps1` y leer este archivo.
 - **Nunca subir** `instance/` (base de datos real y clave secreta), el enunciado `.docx` ni datos personales del
   alumno. Las capturas deben mostrar solo datos de prueba (`ana@example.com`, etc.).
 - **Haz capturas de la conversación sobre la marcha** (`docs/capturas/NN_prompt_respuesta.png`, numeradas en orden
-  de captura; `docs/capturas/LEEME.md` dice a qué prompt corresponde cada una). Hay de los prompts 1–5, 9, 12 y 13.
+  de captura; `docs/capturas/LEEME.md` dice a qué prompt corresponde cada una). Hay de los prompts 1–5, 9, 12, 13 y 17.
 - **Antes de cada commit, revisar toda imagen nueva** de `docs/capturas/`, aunque no se mencione: no debe mostrar
-  datos personales.
+  datos personales. Mirar `git status` en una orden aparte y leer su salida antes de hacer el commit: el alumno a veces
+  deja capturas ya preparadas para el commit (L37).
 - Ejecutar solo un tipo: `pytest -m unitaria` (o `integracion`, `interfaz`, `propiedades`, `concurrencia`, `estres`,
   `entorno`). Sin navegador: `-m "not interfaz"` (unos 2 min). Para ver el navegador: `-m interfaz --headed --slowmo 300`.

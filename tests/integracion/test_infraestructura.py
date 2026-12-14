@@ -246,3 +246,49 @@ def test_sin_hora_fijada_se_usa_la_hora_de_madrid(tmp_path):
     real = datetime.now(ZoneInfo("Europe/Madrid")).replace(tzinfo=None)
     assert abs((real - momento).total_seconds()) < 60
     assert momento.tzinfo is None
+
+
+# --------------------------------------------------------------------------- arranque (app/main.py, prompt 17)
+# Requisito: «en producción, `python main.py --produccion` (waitress)». Importar main.py crearía la app real en
+# app/instance/, así que se sustituye `create_app` por la app de pruebas y `waitress.serve` por una que solo anota.
+
+
+@pytest.fixture
+def arrancar(tmp_path, monkeypatch):
+    """Ejecuta main.main() con los argumentos dados y devuelve lo que recibió serve() o app.run()."""
+    import importlib
+    import sys
+
+    import waitress
+
+    import reservas
+
+    def ejecutar(*argumentos, **config):
+        llamadas = {}
+        app = crear_app(tmp_path, **config)
+        monkeypatch.setattr(reservas, "create_app", lambda *a, **k: app)
+        monkeypatch.setattr(waitress, "serve", lambda app, **opciones: llamadas.update(serve=opciones))
+        monkeypatch.setattr(app, "run", lambda **opciones: llamadas.update(run=opciones))
+        monkeypatch.setattr(sys, "argv", ["main.py", *argumentos])
+        monkeypatch.delitem(sys.modules, "main", raising=False)
+        importlib.import_module("main").main()
+        return llamadas
+    return ejecutar
+
+
+def test_en_produccion_se_sirve_con_waitress_8_hilos_y_1000_conexiones(arrancar, monkeypatch):
+    monkeypatch.setenv("PORT", "8123")
+    monkeypatch.delenv("HOST", raising=False)
+    llamadas = arrancar("--produccion")
+    assert llamadas == {"serve": {"host": "127.0.0.1", "port": 8123, "threads": 8, "connection_limit": 1000}}
+
+
+def test_en_produccion_no_arranca_con_la_contrasena_por_defecto(arrancar):
+    with pytest.raises(SystemExit, match="ADMIN_PASSWORD"):
+        arrancar("--produccion", ADMIN_PASSWORD="admin123")
+
+
+def test_sin_produccion_usa_el_servidor_de_desarrollo(arrancar, monkeypatch):
+    monkeypatch.setenv("PORT", "5050")
+    monkeypatch.delenv("FLASK_DEBUG", raising=False)
+    assert arrancar() == {"run": {"debug": False, "port": 5050}}

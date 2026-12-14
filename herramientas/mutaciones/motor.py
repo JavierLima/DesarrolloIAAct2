@@ -24,7 +24,8 @@ def _detecciones(salida: str) -> list[str]:
     return fallidas
 
 
-def ejecutar(mutantes: list[tuple[str, str, str, str]], carpeta_tests: str) -> int:
+def ejecutar(mutantes: list[tuple[str, str, str, str]], carpeta_tests: str | list[str]) -> int:
+    rutas = [carpeta_tests] if isinstance(carpeta_tests, str) else list(carpeta_tests)
     detectados = 0
     with tempfile.TemporaryDirectory() as trabajo:
         copia = Path(trabajo) / "app"
@@ -37,7 +38,7 @@ def ejecutar(mutantes: list[tuple[str, str, str, str]], carpeta_tests: str) -> i
                 print(f"{'NO APLICABLE':13} | {nombre:30} | el texto original no aparece exactamente una vez")
                 continue
             ruta.write_text(texto.replace(original, mutado), encoding="utf-8")
-            r = subprocess.run([sys.executable, "-m", "pytest", carpeta_tests, "-q", "-p", "no:cacheprovider", "-x",
+            r = subprocess.run([sys.executable, "-m", "pytest", *rutas, "-q", "-p", "no:cacheprovider", "-x",
                                 "-rfE", "-o", f"pythonpath={copia.as_posix()} ."],
                                cwd=PROYECTO, capture_output=True, text=True, encoding="utf-8", errors="replace")
             salida = r.stdout + r.stderr

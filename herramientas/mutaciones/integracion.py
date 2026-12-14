@@ -18,6 +18,8 @@ MUTANTES = [
     ("Olvidar no olvida", "seguridad.py", '    session.pop("jugadores", None)', "    pass"),
     ("Regenerar la demo borra reservas reales", "demo.py", "DELETE FROM reservas WHERE email LIKE ?", "DELETE FROM reservas WHERE email LIKE ? OR 1"),
     ("Migración v1 mal convertida", "db.py", "hora * 60", "hora * 30"),
+    # Prompt 17: arranque en producción (app/main.py, fuera de reservas/)
+    ("Producción con la contraseña por defecto", "../main.py", 'if app.config["PASSWORD_POR_DEFECTO"]:', "if False:"),
 ]
 
 if __name__ == "__main__":

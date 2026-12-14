@@ -6,11 +6,11 @@
 |---|---|---|
 | [01_analisis_y_plan_pruebas.md](01_analisis_y_plan_pruebas.md) | Análisis de la aplicación: funcionalidades críticas, alcance y objetivos | ✔ Redactado (prompt 1); prioridades y objetivos pendientes de validar |
 | [02_registro_interacciones_ia.md](02_registro_interacciones_ia.md) | Interacciones con la IA | ✔ Al día; se actualiza en cada prompt |
-| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 55 decisiones, 49 de la IA sin validar |
+| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 60 decisiones, 54 de la IA sin validar |
 | [04_limitaciones_y_analisis.md](04_limitaciones_y_analisis.md) | Limitaciones, fallos encontrados, análisis y conclusiones | ⏳ Se va rellenando |
 | [05_informe_tecnico.md](05_informe_tecnico.md) | Informe final (se exportará a PDF) | ⏳ Plantilla |
 | [evidencias/](evidencias/) | Logs de ejecución e informes de cobertura | ⏳ Entorno, todos los tipos de prueba, mutación, fallos antes y después de corregir, y estrés con Locust (prompts 2–13) |
-| [capturas/](capturas/) | Capturas de la ejecución y de la conversación | ⏳ 7 de informes y 8 de la conversación (prompts 1–5, 9, 12 y 13) |
+| [capturas/](capturas/) | Capturas de la ejecución y de la conversación | ⏳ 7 de informes y 9 de la conversación (prompts 1–5, 9, 12, 13 y 17) |
 
 Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la raíz del proyecto.
 
@@ -33,7 +33,7 @@ Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la r
 - [x] Pruebas de integración (165, prompt 4)
 - [x] Pruebas de interfaz (42 con Playwright, prompt 5)
 - [x] Pruebas basadas en propiedades (21 con Hypothesis, prompt 9)
-- [x] Pruebas de concurrencia (40 con peticiones HTTP simultáneas, prompt 12; FALLO-3)
+- [x] Pruebas de concurrencia (40 con peticiones HTTP simultáneas, prompt 12; FALLO-3; +9 del panel, prompt 17)
 - [x] Pruebas de estrés (Locust: prueba de carga y carga escalonada hasta 400 usuarios, prompt 13)
 - [ ] Informe de cobertura y objetivos O1–O7 comprobados
 

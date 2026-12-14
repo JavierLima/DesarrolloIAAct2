@@ -98,7 +98,7 @@ Archivos de `tests/interfaz/`: **jug-ui** = `test_recorridos_jugador`, **adm-ui*
 `test_accesibilidad_y_movil` (móvil, teclado, sin JavaScript, etiquetas).
 Archivos de `tests/propiedades/`: **reglas** = `test_reglas_de_reserva` (máquina de estados con oráculo), **val** =
 `test_validacion_y_utilidades`, **http** = `test_http_sin_errores` (ningún dato provoca un error 500).
-Archivos de `tests/concurrencia/`: **simul** = `test_peticiones_simultaneas` (peticiones HTTP reales a la vez contra waitress), **lim-c** = `test_limites_simultaneos`.
+Archivos de `tests/concurrencia/`: **simul** = `test_peticiones_simultaneas` (peticiones HTTP reales a la vez contra waitress), **lim-c** = `test_limites_simultaneos`, **panel** = `test_panel_simultaneo` (prompt 17).
 Estrés (`tests/estres/`, Locust): no se asigna a un requisito concreto sino al objetivo O6; **test_carga** comprueba además, tras la carga, los invariantes de RN1, RN4, RN8 y RN9.
 
 | Requisito | Unitarias | Integración | Interfaz | Propiedades | Concurrencia |
@@ -109,7 +109,7 @@ Estrés (`tests/estres/`, Locust): no se asigna a un requisito concreto sino al 
 | RF4 Código único | crear, util | reservar | jug-ui | | |
 | RF5 Mis reservas | inf | jugador | jug-ui | | |
 | RF6 Cancelar | cancelar | jugador | jug-ui | | simul |
-| RF7 Panel y estadísticas | inf | admin | adm-ui | | |
+| RF7 Panel y estadísticas | inf | admin | adm-ui | | panel (cancelar mientras se apuntan) |
 | RF8 Persistencia SQLite | todas (base de datos real) | infra | | | |
 | RF9 Buscador sin tildes | inf, jug | admin | adm-ui | val | |
 | RF10 CSV | inf | admin | adm-ui | val | |
@@ -131,9 +131,9 @@ Estrés (`tests/estres/`, Locust): no se asigna a un requisito concreto sino al 
 | RN8 Una pista a la vez | crear, part | reservar, jugador, infra | jug-ui | reglas | simul |
 | RN9 4 jugadores por partido | part, conf | jugador, infra | | reglas | simul |
 | RN10 Puntos de partidos terminados; salir hasta 2 h antes | jug, part | jugador | jug-ui | reglas (salir) | simul (salir) |
-| RN11 Ajustes de 1 a 1000 | jug, conf | admin | adm-ui | | |
+| RN11 Ajustes de 1 a 1000 | jug, conf | admin | adm-ui | | panel (restas y altas simultáneas) |
 | RN12 Identidad con clave | crear, cancelar, part, jug | reservar, jugador, infra | jug-ui | | simul |
-| RN13 Límites de intentos | lim (mecanismo) | seguridad, admin, jugador (FALLO-1) | | | lim-c (FALLO-3, también claves y admin) |
+| RN13 Límites de intentos | lim (mecanismo; desde el prompt 17 también `apartar`, `devolver` e `intento`) | seguridad, admin, jugador (FALLO-1) | | | lim-c (FALLO-3, también claves y admin) |
 
 ## 7. Plan de iteraciones (prompts previstos)
 
@@ -163,3 +163,4 @@ Cada iteración corresponde a una o varias tareas del enunciado.
 | Corrección de FALLO-1, 2 y 3 (prompt 13) | 620 superadas, 0 fallos conocidos. 4 pruebas nuevas (salir de un partido, claves y contraseñas simultáneas, reservas simultáneas justo en el límite). Las pruebas de los fallos fallan con la app original y pasan con la corregida; mutación de integración 12 de 12 | — |
 | Pruebas de estrés con Locust (prompt 13) | 1 prueba de carga (30 usuarios, 30 s: 0 errores, mediana de 9 ms, P95 de 21 ms) + carga escalonada de 10 a 400 usuarios | **O6 cumplido**: bien hasta unos 90–100 usuarios; a partir de ahí, los que pasan de las 100 conexiones de waitress esperan más de 10 s (1,6 % de errores con 110 usuarios, 31 % con 400). Con 1000 conexiones, bien hasta 300 usuarios (145 pet./s) y degradada con 400 (P95 de 1,4 s). Nunca hubo errores 500 ni 503 ni se rompió una regla |
 | Límite de conexiones subido a 1000 en `app/main.py` (prompt 15) | 621 superadas; carga escalonada repetida con la configuración de producción | Sin errores hasta 400 usuarios (162 pet./s, P95 de 830 ms); degradada con 500 (P95 de 2,1 s) por CPU, sin errores ni reglas rotas |
+| Pruebas pendientes (prompt 17) | **644 superadas**: +11 unitarias del limitador nuevo (`apartar`, `devolver`, `intento`), +3 del arranque (`app/main.py`), +9 de concurrencia en el panel (RN11 y cancelar mientras se apuntan). Mutación repetida con la app corregida: unitarias 15/15, integración 13/13, interfaz 6/6, propiedades 13/16 (tras dirigir la propiedad del CSV, L36), concurrencia 4/5; exploración de Hypothesis con 2000 ejemplos sin fallos | Ningún fallo nuevo de la app |

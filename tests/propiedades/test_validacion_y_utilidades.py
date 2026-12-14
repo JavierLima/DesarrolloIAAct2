@@ -93,14 +93,31 @@ def test_la_busqueda_encuentra_exactamente_lo_que_contiene_el_texto(buscado, ant
 # --------------------------------------------------------------------------- CSV sin fórmulas (RF10)
 
 
+# Caracteres con los que una hoja de cálculo empieza una fórmula. Un texto al azar casi nunca empieza por ellos: con la
+# semilla fija, que se probara o no cada uno dependía de la versión de Python (prompt 17, L36). Por eso se generan a
+# propósito y, además, hay un ejemplo fijo para cada uno.
+PELIGROSOS = ("=", "+", "-", "@", "\t", "\r")
+celda = st.one_of(texto, st.builds(lambda inicio, resto: inicio + resto, st.sampled_from(PELIGROSOS), texto))
+
 fila_csv = st.fixed_dictionaries({
-    "codigo": texto, "fecha": texto, "inicio": st.sampled_from(range(540, 1320, 30)),
+    "codigo": celda, "fecha": celda, "inicio": st.sampled_from(range(540, 1320, 30)),
     "duracion": st.sampled_from([60, 90]),
-    "pista": st.integers(0, 5), "nombre": texto, "email": texto, "telefono": texto, "estado": texto,
+    "pista": st.integers(0, 5), "nombre": celda, "email": celda, "telefono": celda, "estado": celda,
 })
 
 
+def _fila_con(inicio: str) -> dict:
+    return {"codigo": "PR-ABC234", "fecha": "2026-12-16", "inicio": 600, "duracion": 60, "pista": 1,
+            "nombre": f"{inicio}Ana", "email": "ana@example.com", "telefono": "600111222", "estado": "activa"}
+
+
 @given(st.lists(fila_csv, max_size=5))
+@example([_fila_con("=")])
+@example([_fila_con("+")])
+@example([_fila_con("-")])
+@example([_fila_con("@")])
+@example([_fila_con("\t")])
+@example([_fila_con("\r")])
 def test_ninguna_celda_del_csv_empieza_por_una_formula(filas):
     """Lo que escriba un usuario no puede ejecutarse como fórmula al abrir el CSV en una hoja de cálculo, y quitando
     la comilla de protección se recupera el texto original."""

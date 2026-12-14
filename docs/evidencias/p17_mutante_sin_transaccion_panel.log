@@ -1,0 +1,29 @@
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+ERROR    waitress:channel.py:437 Exception while serving /admin/jugadores/puntos
+sqlite3.IntegrityError: UNIQUE constraint failed: jugadores.email
+FAILED tests/concurrencia/test_panel_simultaneo.py::test_rn11_10_restas_simultaneas_no_dejan_al_jugador_en_negativo[0]
+FAILED tests/concurrencia/test_panel_simultaneo.py::test_rn11_5_altas_simultaneas_del_mismo_jugador_crean_un_solo_jugador[0]
+FAILED tests/concurrencia/test_panel_simultaneo.py::test_rn11_5_altas_simultaneas_del_mismo_jugador_crean_un_solo_jugador[1]
+FAILED tests/concurrencia/test_panel_simultaneo.py::test_rn11_5_altas_simultaneas_del_mismo_jugador_crean_un_solo_jugador[2]
+FAILED tests/concurrencia/test_panel_simultaneo.py::test_el_admin_cancela_un_partido_mientras_5_personas_se_apuntan[0]
+FAILED tests/concurrencia/test_panel_simultaneo.py::test_el_admin_cancela_un_partido_mientras_5_personas_se_apuntan[1]
+FAILED tests/concurrencia/test_panel_simultaneo.py::test_el_admin_cancela_un_partido_mientras_5_personas_se_apuntan[2]
+ERROR tests/concurrencia/test_panel_simultaneo.py::test_el_admin_cancela_un_partido_mientras_5_personas_se_apuntan[0]
+ERROR tests/concurrencia/test_panel_simultaneo.py::test_el_admin_cancela_un_partido_mientras_5_personas_se_apuntan[1]
+ERROR tests/concurrencia/test_panel_simultaneo.py::test_el_admin_cancela_un_partido_mientras_5_personas_se_apuntan[2]
+7 failed, 2 passed, 3 errors in 37.81s

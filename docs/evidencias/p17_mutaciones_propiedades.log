@@ -1,0 +1,18 @@
+DETECTADO     | RN5 cancelar a 2 h exactas     | test_reglas_del_club::runTest
+DETECTADO     | RN3 antelación de 14 días      | test_en_un_club_vacio_se_acepta_exactamente_lo_que_permiten_rn2_rn3_y_rn7
+DETECTADO     | RN4 máximo de 2 por día        | test_reglas_del_club::runTest
+DETECTADO     | RN8 reservas seguidas          | test_reglas_del_club::runTest
+DETECTADO     | RN7 cierre a las 22:00         | test_reglas_del_club::runTest
+DETECTADO     | RN2 franja ya empezada         | test_reglas_del_club::runTest
+DETECTADO     | RN9 4 plazas                   | test_reglas_del_club::runTest
+NO DETECTADO  | RN10 solo partidos terminados  | 21 passed in 8.10s
+NO DETECTADO  | RN11 límite de 1000 puntos     | 21 passed in 7.99s
+NO DETECTADO  | RN12 exigir la clave           | 21 passed in 8.01s
+DETECTADO     | RF10 fórmulas en el CSV        | test_ninguna_celda_del_csv_empieza_por_una_formula
+DETECTADO     | RF9 comodines en la búsqueda   | test_la_busqueda_encuentra_exactamente_lo_que_contiene_el_texto
+DETECTADO     | Cancelar no libera las franjas | test_reglas_del_club::runTest
+DETECTADO     | Salir de un partido sin plazo  | test_reglas_del_club::runTest
+DETECTADO     | El _ actúa como comodín        | test_la_busqueda_encuentra_exactamente_lo_que_contiene_el_texto
+DETECTADO     | Un número mal escrito da error 500 | test_la_validacion_de_un_formulario_cualquiera_solo_falla_con_un_error_de_negocio
+
+13 de 16 mutantes detectados

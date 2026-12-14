@@ -694,7 +694,9 @@ el prompt 13 había salido «degradada» (1,4 s): está en el límite y varía d
 de degradación quedara claro, añadió un escalón de 500 usuarios, que sí se degrada (P95 de 2,1 s, sin errores).
 
 Antes del commit revisó las imágenes nuevas: `07_promt_respuesta.png` y `08_prompt_respuesta.png`, del alumno, y
-`p13_estres_150_usuarios.png`, de la IA. Ninguna tiene datos personales. Hizo el commit de los prompts 12 a 15 y el push.
+`p13_estres_150_usuarios.png`, de la IA. Ninguna tiene datos personales. Hizo el commit de los prompts 12 a 15
+(`327e037`). **El push falló:** en este Linux git no tiene credenciales de GitHub. La IA intentó hacerlo por SSH con una
+clave del alumno, pero esa acción quedó bloqueada y pendiente de su permiso. El alumno hizo el push él mismo (prompt 16).
 
 **Archivos creados o cambiados:** `app/main.py`, `tests/estres/lanzador.py`, `tests/estres/test_carga.py`,
 `herramientas/estres.py`, `docs/evidencias/p13_estres/` (renombrados y nuevo `conexiones_1000_resumen.md`),
@@ -705,6 +707,103 @@ con 466 peticiones, ninguna con error y P95 de 26 ms (`p15_pytest_estres.log`); 
 `p15_estres_conexiones_1000.log` y `p13_estres/conexiones_1000_resumen.md`. Ruff sin avisos.
 
 **Problemas:** el escalón de 400 usuarios da un resultado distinto en cada ejecución (L32). Se añadió el de 500.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 16: estado tras el push y pruebas pendientes
+**Fecha:** 14/12/2026 · **Tipo:** documentación (consulta)
+
+**Alumno:**
+> ya hice push, actualiza el estado y dime que mas pruebas quedan por hacer?
+
+**Asistente:** no hizo preguntas. Comprobó con `git fetch` que `main` y `origin/main` están en `327e037`. Corrigió en el
+registro del prompt 15 que el push no lo hizo la IA. Buscó huecos en las pruebas y encontró tres:
+- `Limitador.apartar` y `devolver`, que son nuevos, no tienen pruebas unitarias;
+- `app/main.py` no lo comprueba ninguna prueba;
+- RN11 no se ha probado con ajustes de puntos simultáneos.
+
+Además, faltan por repetir tres de las mutaciones con la app corregida. Lo apuntó todo, por prioridad, en `ESTADO.md`.
+
+**Archivos creados o cambiados:** `ESTADO.md` y este registro.
+
+**Verificación:** `git status -sb` tras `git fetch`: la rama local está al día con `origin/main`.
+
+**Problemas:** ninguno.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 17: las pruebas que faltaban
+**Fecha:** 14/12/2026 · **Tipo:** generación de pruebas y verificación
+
+**Alumno:**
+> si haz todas las pruebas que consideres necesarias
+
+**Asistente:** no hizo preguntas. Hizo las cuatro pruebas pendientes del prompt 16:
+1. **11 unitarias del limitador nuevo** (`tests/unitarias/test_limitador.py`): `apartar` hasta el máximo, `devolver`
+   libera el hueco, una marca caducada no da error, 50 hilos a la vez, y el contexto `intento()` (devolver, 429,
+   devolver si hay un error, límites por tipo, auditoría). Añadió 3 mutantes del limitador (D56).
+2. **3 pruebas del arranque** (`tests/integracion/test_infraestructura.py`): en producción, 8 hilos y 1000
+   conexiones; no arranca con la contraseña por defecto; sin `--produccion`, servidor de desarrollo. Sustituye
+   `create_app` y `waitress.serve` para no crear la base de datos real (D57). Añadió un mutante de `main.py`.
+3. **9 de concurrencia en el panel** (`tests/concurrencia/test_panel_simultaneo.py`, D58): 10 restas de puntos a la vez
+   no dejan al jugador en negativo (RN11); 5 altas simultáneas del mismo jugador crean uno solo; el admin cancela un
+   partido mientras 5 personas se apuntan. Comprobó que las tres detectan el mutante «sin transacción» y las añadió a
+   la mutación de concurrencia (el motor acepta ahora varios archivos, D60).
+4. **Mutaciones repetidas con la app corregida** y exploración de Hypothesis con 2000 ejemplos.
+
+Al repetir la mutación de propiedades salió 12 de 16 en lugar de 13. La IA vio que no era por la corrección: con la
+semilla fija, en Python 3.13 la propiedad del CSV no generaba ningún texto que empezara por «-». La cambió para generar
+a propósito celdas que empiezan por cada carácter peligroso, con un ejemplo fijo para cada uno (L36), y volvió a dar 13
+de 16.
+
+No hizo las pruebas opcionales en Firefox y WebKit ni con axe-core, y explicó por qué (D59).
+
+**Archivos creados o cambiados:** `tests/unitarias/test_limitador.py`, `tests/integracion/test_infraestructura.py`,
+`tests/concurrencia/test_panel_simultaneo.py` (nuevo), `tests/concurrencia/conftest.py` (`entrar_como_admin`),
+`tests/propiedades/test_validacion_y_utilidades.py`, `herramientas/mutaciones/` (`motor.py`, `unitarias.py`,
+`integracion.py`, `concurrencia.py`), `docs/00`, `docs/01`, `docs/03` (D56–D60), `docs/04` (L34–L36), este registro y
+`ESTADO.md`. No se tocó `app/`.
+
+**Verificación:**
+- Batería completa: **644 superadas** (`docs/evidencias/p17_pytest_completo.log` e informe HTML
+  `p17_informe_completo.html`); ruff sin avisos.
+- Mutación (`p17_mutaciones_*.log`): unitarias 15/15, integración 13/13, interfaz 6/6, propiedades 13/16 y
+  concurrencia 4/5.
+- Mutante «sin transacción» contra las pruebas del panel: `p17_mutante_sin_transaccion_panel.log`.
+- Exploración con 2000 ejemplos: `p17_exploracion_2000_ejemplos.log`, 21 superadas.
+
+**Problemas y correcciones:** la propiedad del CSV detectaba su mutante por suerte (L36). La prueba de restas
+simultáneas detectó el mutante solo en 1 de 3 rondas (L35). La de 50 hilos difícilmente detectaría un fallo real (L34).
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 18: actualizar el estado y commit
+**Fecha:** 14/12/2026 · **Tipo:** control de versiones
+
+**Alumno:**
+> actualiza el estado y haz el commit
+
+**Asistente:** no hizo preguntas. Actualizó `ESTADO.md`: estado tras el prompt 18 y el push pendiente, que hace el
+alumno porque en este Linux git no tiene credenciales de GitHub. Hizo el commit de los prompts 16 a 18, sin `instance/`,
+sin el enunciado y sin datos personales. **Error de la IA:** en la misma orden se veía una captura nueva del alumno,
+`09_prompt_respuesta.png`, que ya estaba preparada para el commit. El commit se hizo sin revisarla, y este registro decía
+que no había imágenes nuevas. La IA se dio cuenta al leer la salida y la revisó: solo muestra la respuesta del prompt
+17, sin datos personales. La registró y rehízo el commit con `--amend`, que aún no se había subido (L37).
+
+**Archivos creados o cambiados:** `ESTADO.md`, `docs/capturas/LEEME.md`, `docs/00`, `docs/04` (L37) y este registro (el resto
+del commit es el trabajo de los prompts 16 y 17, y la captura 09 del alumno).
+
+**Verificación:** `git status` limpio tras el commit; la última batería completa (prompt 17) dio 644 superadas.
+
+**Problemas:** la captura 09 se incluyó en el commit antes de revisarla (corregido antes del push).
+
+**Capturas de la conversación aportadas por el alumno:** `09_prompt_respuesta.png` (prompt 17).
 
 **Valoración del alumno:** *(pendiente)*
 

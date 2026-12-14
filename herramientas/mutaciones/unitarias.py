@@ -20,5 +20,13 @@ MUTANTES = [
     ("RF9 comodines en la búsqueda", "servicios/comun.py", '.replace("%", "\\\\%")', ''),
 ]
 
+# Prompt 17: el limitador nuevo de la corrección de FALLO-3 (seguridad.py). Van aparte porque `propiedades.py` reutiliza
+# MUTANTES y las propiedades no prueban el limitador.
+MUTANTES_LIMITADOR = [
+    ("Apartar sin comprobar el máximo", "seguridad.py", "            if len(eventos) >= maximo:\n                return None", "            if False:\n                return None"),
+    ("Devolver no libera el hueco", "seguridad.py", "                self._eventos[clave].remove(marca)", "                pass"),
+    ("Un error gasta el intento", "seguridad.py", "    try:\n        yield resultado\n    finally:", "    yield resultado\n    if True:"),
+]
+
 if __name__ == "__main__":
-    ejecutar(MUTANTES, "tests/unitarias")
+    ejecutar(MUTANTES + MUTANTES_LIMITADOR, "tests/unitarias")

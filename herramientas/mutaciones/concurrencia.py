@@ -25,4 +25,5 @@ MUTANTES = [
 if __name__ == "__main__":
     # Solo las pruebas de reglas: `test_limites_simultaneos.py` tiene la prueba `xfail` de FALLO-3, y un mutante que
     # provoque errores 503 la haría pasar (XPASS), lo que contaría como «detectado» por un motivo equivocado (L28).
-    ejecutar(MUTANTES, "tests/concurrencia/test_peticiones_simultaneas.py")
+    ejecutar(MUTANTES, ["tests/concurrencia/test_peticiones_simultaneas.py",
+                        "tests/concurrencia/test_panel_simultaneo.py"])  # prompt 17

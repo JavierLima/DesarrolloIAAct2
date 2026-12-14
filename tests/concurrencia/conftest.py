@@ -41,6 +41,12 @@ class Persona:
         return self.sesion.post(self.url + ruta, data={**datos, "csrf_token": self.token},
                                 allow_redirects=False, timeout=ESPERA_MAXIMA)
 
+    def entrar_como_admin(self) -> "Persona":
+        assert self.post("/admin/login", {"password": "admin-pruebas"}).status_code == 302
+        # Al iniciar sesión la app vacía la sesión: el token CSRF cambia.
+        self.token = _RE_TOKEN.search(self.get("/cancelar").text).group(1)
+        return self
+
     def reservar(self, **cambios) -> requests.Response:
         return self.post("/reservar", formulario(**cambios))
 
