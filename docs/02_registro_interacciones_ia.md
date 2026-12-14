@@ -390,6 +390,95 @@ cambios estaban sin subir, registró este prompt y subió también esa correcci�
 
 ---
 
+## Prompt 9: pruebas basadas en propiedades
+**Fecha:** 14/12/2026 · **Tipo:** generación de pruebas
+
+**Alumno:**
+> genera las pruebas basadas en propiedades y actualiza el estado
+
+**Asistente:** no hizo preguntas. La pregunta pendiente sobre el FALLO-1 y el FALLO-2 sigue sin respuesta, así que no
+tocó la app. Leyó las funciones de la lógica de negocio, midió cuánto tarda crear una base de datos (13 ms, una por
+ejemplo) y generó **21 propiedades con Hypothesis** en `tests/propiedades/`:
+- **Reglas de reserva (máquina de estados):** genera secuencias aleatorias de reservar, cancelar, apuntarse, salir y
+  hacer pasar el tiempo. Tras cada paso comprueba los invariantes RN1, RN4, RN7, RN8 y RN9, y que las franjas
+  ocupadas sean exactamente las de las reservas activas. Además, compara cada operación con un **oráculo** escrito a
+  partir de los requisitos: una consulta independiente decide si debía rechazarse. La app debe aceptar exactamente lo
+  que el oráculo acepta, así que se detecta tanto lo que se cuela como lo que se rechaza sin motivo.
+- **Oráculo de una reserva aislada:** en un club vacío, se acepta si y solo si cumple RN2, RN3 y RN7.
+- **Validación y utilidades (10):**
+  - cualquier formulario se acepta o se rechaza con un mensaje, nunca con una excepción, y lo aceptado cumple RN6;
+  - la búsqueda equivale a «contiene» con cualquier texto, sin que `%`, `_` o `\` actúen como comodines (RF9);
+  - ninguna celda del CSV empieza por una fórmula (RF10);
+  - los niveles son monótonos y coherentes;
+  - la clave se acepta en minúsculas y con o sin guion;
+  - el email oculto conserva el dominio;
+  - la fecha máxima está siempre a 14 días.
+- **HTTP (9):** ningún dato en los formularios ni en la dirección provoca un error 500, en todas las rutas.
+
+Dos perfiles: `defecto` (100 ejemplos y semilla fija, reproducible) y `exploracion` (2000 ejemplos y semilla
+aleatoria). Con `event()`, la IA comprobó que las secuencias provocan de verdad cada tipo de rechazo: todos aparecen
+en al menos el 8 % de ellas.
+
+**Archivos creados o cambiados:** `tests/propiedades/` (`conftest.py` y 3 archivos),
+`herramientas/mutaciones/propiedades.py`, `docs/evidencias/p9_*`, la documentación y `ESTADO.md`.
+
+**Verificación:**
+- **21 superadas** en unos 11 s (`docs/evidencias/p9_pytest_propiedades.log` y `p9_informe_propiedades.html`, con
+  las estadísticas de Hypothesis).
+- Perfil de exploración: las 21 se cumplen con 2000 ejemplos cada una, más de 40 000 casos en 4,5 minutos
+  (`p9_exploracion_2000_ejemplos.log`).
+- Mutación: **13 de 16** detectados (`p9_mutaciones_propiedades.log`). Se reutilizaron los 12 mutantes de la lógica de
+  negocio y se añadieron 4 propios. Los 3 no detectados tratan de puntos y de la clave (RN10 en su parte de puntos,
+  RN11 y RN12), que las propiedades no cubren; los detectan las unitarias.
+- Total: **574 superadas y 2 fallos conocidos**. `ruff check .`: sin avisos.
+
+**Problemas y correcciones:**
+- **La mutación demostró que una propiedad no podía fallar.** Con solo 4 emails, el titular y 3 apuntados agotaban
+  todos los jugadores, y nadie podía intentar entrar en un partido completo. Por eso el mutante de RN9 no se
+  detectaba, aunque había una comprobación para RN9. Se añadió un quinto email.
+- **Un «detectado» era suerte.** Al añadir el quinto email, el mutante de RN5 (cancelar a 2 h exactas) dejó de
+  detectarse. Las secuencias aleatorias habían caído antes en el minuto exacto del límite por casualidad, y al cambiar
+  los datos cambiaron las secuencias. Se añadieron operaciones que llevan el reloj justo al límite antes de cancelar o
+  de salir de un partido.
+- **Una prueba pasaba sin probar nada.** La IA escribió mal la ruta del CSV (`/admin/exportar` en vez de
+  `/admin/exportar.csv`): la petición daba 404 y la propiedad «nunca un 500» se cumplía sin llegar a exportar. Lo vio
+  al revisar las rutas.
+- **Hypothesis encontró un contraejemplo de una prueba mal escrita:** con el email `0@A.ae` (usuario de una letra) la
+  prueba comparaba dos caracteres. Se miraron los requisitos: no dicen nada de enmascarar el email, así que no es un
+  fallo de la app (sigue como observación en `docs/04`).
+- Antes de la primera ejecución, la IA revisó lo que había escrito y quitó o corrigió cuatro cosas:
+  - una aserción enrevesada que no comprobaba nada claro;
+  - una prueba que usaba Hypothesis solo de adorno;
+  - un parámetro sin usar;
+  - una línea que no hacía nada.
+- El linter avisó de aserciones dentro de `except`. Se reorganizó el código con una función `intentar()` que deja las
+  comprobaciones fuera.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 10: commit y push
+**Fecha:** 14/12/2026 · **Tipo:** control de versiones
+
+**Alumno:**
+> commit y push
+
+**Asistente:** no hizo preguntas. Para no repetir lo del prompt 8, cuando `ESTADO.md` quedó diciendo «sin subir»
+tras el push, actualizó `ESTADO.md` y este registro **antes** del commit. Así todo fue en un solo commit. Antes de
+hacerlo comprobó que no se subían el email del alumno, la reserva real ni `instance/`. Después hizo el commit de los
+cambios del prompt 9 y lo subió.
+
+**Archivos creados o cambiados:** `ESTADO.md` y este registro.
+
+**Verificación:** `git status` muestra la rama local igual que `origin/main`.
+
+**Problemas:** ninguno.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
 <!-- PLANTILLA para nuevas entradas (el asistente la rellena tras cada prompt)
 
 ## Prompt N: título corto

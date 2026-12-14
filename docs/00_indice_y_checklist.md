@@ -6,10 +6,10 @@
 |---|---|---|
 | [01_analisis_y_plan_pruebas.md](01_analisis_y_plan_pruebas.md) | Análisis de la aplicación: funcionalidades críticas, alcance y objetivos | ✔ Redactado (prompt 1); prioridades y objetivos pendientes de validar |
 | [02_registro_interacciones_ia.md](02_registro_interacciones_ia.md) | Interacciones con la IA | ✔ Al día; se actualiza en cada prompt |
-| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 37 decisiones, 33 de la IA sin validar |
+| [03_decisiones.md](03_decisiones.md) | Decisiones tomadas | ⏳ 43 decisiones, 39 de la IA sin validar |
 | [04_limitaciones_y_analisis.md](04_limitaciones_y_analisis.md) | Limitaciones, fallos encontrados, análisis y conclusiones | ⏳ Se va rellenando |
 | [05_informe_tecnico.md](05_informe_tecnico.md) | Informe final (se exportará a PDF) | ⏳ Plantilla |
-| [evidencias/](evidencias/) | Logs de ejecución e informes de cobertura | ⏳ Entorno, unitarias, integración e interfaz, con pruebas de mutación (prompts 2–5) |
+| [evidencias/](evidencias/) | Logs de ejecución e informes de cobertura | ⏳ Entorno, unitarias, integración, interfaz y propiedades, con pruebas de mutación (prompts 2–9) |
 | [capturas/](capturas/) | Capturas de la ejecución y de la conversación | ⏳ 6 de informes y 3 de la conversación |
 
 Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la raíz del proyecto.
@@ -32,7 +32,7 @@ Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la r
 - [x] Pruebas unitarias (328, prompt 3)
 - [x] Pruebas de integración (165, prompt 4)
 - [x] Pruebas de interfaz (42 con Playwright, prompt 5)
-- [ ] Pruebas basadas en propiedades (Hypothesis)
+- [x] Pruebas basadas en propiedades (21 con Hypothesis, prompt 9)
 - [ ] Pruebas de concurrencia
 - [ ] Pruebas de estrés
 - [ ] Informe de cobertura y objetivos O1–O7 comprobados

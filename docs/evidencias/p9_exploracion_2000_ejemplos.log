@@ -1,0 +1,216 @@
+.....................                                                    [100%]
+============================ Hypothesis Statistics ============================
+tests/propiedades/test_http_sin_errores.py::test_reservar_con_cualquier_formulario:
+
+  - during generate phase (3.23 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 154 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_abrir_el_formulario_con_cualquier_franja:
+
+  - during generate phase (2.50 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 251 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_la_cuadricula_con_cualquier_fecha:
+
+  - during generate phase (8.04 seconds):
+    - Typical runtimes: ~ 3-4 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_los_partidos_con_cualquier_nivel:
+
+  - during generate phase (4.21 seconds):
+    - Typical runtimes: ~ 1-2 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_cancelar_y_mis_reservas_con_cualquier_dato:
+
+  - during generate phase (7.15 seconds):
+    - Typical runtimes: ~ 0-3 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 322 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_partidos_con_cualquier_codigo_y_formulario:
+
+  - during generate phase (13.56 seconds):
+    - Typical runtimes: ~ 0-7 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 137 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_el_panel_con_cualquier_busqueda_y_fecha:
+
+  - during generate phase (12.87 seconds):
+    - Typical runtimes: ~ 5-6 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_ajustar_puntos_con_cualquier_formulario:
+
+  - during generate phase (98.17 seconds):
+    - Typical runtimes: ~ 0-98 ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 493 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_http_sin_errores.py::test_el_login_con_cualquier_destino:
+
+  - during generate phase (3.18 seconds):
+    - Typical runtimes: ~ 1ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_reglas_de_reserva.py::test_reglas_del_club::runTest:
+
+  - during generate phase (85.16 seconds):
+    - Typical runtimes: ~ 15-56 ms, of which ~ 0-8 ms in data generation
+    - 2000 passing, 0 failing, and 196 invalid test cases
+    - Events:
+      * 99.23%, Retried draw from sampled_from([Rule(function=apuntar_a_todos, arguments={'codigo': Bundle(name='reservas')}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas')}), Rule(function=cancelar_en_el_ultimo_momento, arguments={'codigo': Bundle(name='reservas')}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas')}), Rule(function=pasar_el_tiempo, arguments={'minutos': sampled_from([30, 90, 120, 240])}, arguments_strategies={'minutos': sampled_from([30, 90, 120, 240])}), Rule(function=apuntarse, arguments={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}), Rule(function=cancelar, arguments={'codigo': Bundle(name='reservas'), 'admin': booleans()}, bundles=(Bundle(name='reservas'),), arguments_strategies={'admin': booleans(), 'codigo': Bundle(name='reservas')}), Rule(function=salir, arguments={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}), Rule(function=salir_en_el_ultimo_momento, arguments={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}), Rule(targets=('reservas',), function=reservar, arguments={'pista': sampled_from([1, 2]), 'fecha': sampled_from([datetime.date(2026, 12, 15), datetime.date(2026, 12, 16)]), 'inicio': sampled_from([540, 570, 600, 630, 660, 690, 720, 750, 780, 810, 840, 870, 900, 930, 960, 990, 1020, 1050, 1080, 1110, 1140, 1170, 1200, 1230, 1260, 1290]), 'duracion': sampled_from([60, 90]), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com']), 'abierta': booleans()}, arguments_strategies={'abierta': booleans(), 'duracion': sampled_from([60, 90]), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com']), 'fecha': sampled_from([datetime.date(2026, 12, 15), datetime.date(2026, 12, 16)]), 'inicio': sampled_from([540, 570, 600, 630, 660, 690, 720, 750, 780, 810, 840, 870, 900, 930, 960, 990, 1020, 1050, 1080, 1110, 1140, 1170, 1200, 1230, 1260, 1290]), 'pista': sampled_from([1, 2])})]).filter(RuleStrategy(machine=ReglasDelClub({...}))._rule_is_enabled) to satisfy filter
+      * 64.16%, reservar: aceptada
+      * 61.20%, reservar: RN2: ya ha empezado
+      * 50.68%, apuntarse: ya juega en este partido
+      * 50.64%, salir: no está apuntado
+      * 48.50%, cancelar: aceptada
+      * 46.86%, salir: RN10: menos de 2 h antes
+      * 46.36%, cancelar: ya cancelada
+      * 43.49%, apuntarse: ya ha empezado
+      * 42.58%, cancelar: RN5: menos de 2 h antes
+      * 42.44%, apuntarse: partido cancelado
+      * 39.62%, apuntarse: RF13: no es un partido abierto
+      * 38.16%, apuntarse: RN8: ya juega a esa hora
+      * 29.60%, apuntarse: aceptada
+      * 24.64%, reservar: RN1: pista ocupada
+      * 23.13%, reservar: RN7: termina después del cierre
+      * 20.49%, apuntarse: RN9: partido completo
+      * 18.35%, reservar: RN8: ya juega a esa hora
+      * 10.02%, reservar: RN4: ya tiene 2 reservas ese día
+      * 9.38%, salir: aceptada
+      * 6.83%, gave up because: Aborted test because unable to satisfy sampled_from([Rule(function=apuntar_a_todos, arguments={'codigo': Bundle(name='reservas')}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas')}), Rule(function=cancelar_en_el_ultimo_momento, arguments={'codigo': Bundle(name='reservas')}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas')}), Rule(function=pasar_el_tiempo, arguments={'minutos': sampled_from([30, 90, 120, 240])}, arguments_strategies={'minutos': sampled_from([30, 90, 120, 240])}), Rule(function=apuntarse, arguments={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}), Rule(function=cancelar, arguments={'codigo': Bundle(name='reservas'), 'admin': booleans()}, bundles=(Bundle(name='reservas'),), arguments_strategies={'admin': booleans(), 'codigo': Bundle(name='reservas')}), Rule(function=salir, arguments={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}), Rule(function=salir_en_el_ultimo_momento, arguments={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}, bundles=(Bundle(name='reservas'),), arguments_strategies={'codigo': Bundle(name='reservas'), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com'])}), Rule(targets=('reservas',), function=reservar, arguments={'pista': sampled_from([1, 2]), 'fecha': sampled_from([datetime.date(2026, 12, 15), datetime.date(2026, 12, 16)]), 'inicio': sampled_from([540, 570, 600, 630, 660, 690, 720, 750, 780, 810, 840, 870, 900, 930, 960, 990, 1020, 1050, 1080, 1110, 1140, 1170, 1200, 1230, 1260, 1290]), 'duracion': sampled_from([60, 90]), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com']), 'abierta': booleans()}, arguments_strategies={'abierta': booleans(), 'duracion': sampled_from([60, 90]), 'email': sampled_from(['ana@example.com', 'luis@example.com', 'eva@example.com', 'pau@example.com', 'teo@example.com']), 'fecha': sampled_from([datetime.date(2026, 12, 15), datetime.date(2026, 12, 16)]), 'inicio': sampled_from([540, 570, 600, 630, 660, 690, 720, 750, 780, 810, 840, 870, 900, 930, 960, 990, 1020, 1050, 1080, 1110, 1140, 1170, 1200, 1230, 1260, 1290]), 'pista': sampled_from([1, 2])})]).filter(RuleStrategy(machine=ReglasDelClub({...}))._rule_is_enabled)
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_reglas_de_reserva.py::test_en_un_club_vacio_se_acepta_exactamente_lo_que_permiten_rn2_rn3_y_rn7:
+
+  - during generate phase (17.45 seconds):
+    - Typical runtimes: ~ 14-19 ms, of which < 1ms in data generation
+    - 988 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_la_validacion_de_un_formulario_cualquiera_solo_falla_con_un_error_de_negocio:
+
+  - during generate phase (2.23 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 199 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_lo_que_se_acepta_cumple_rn6:
+
+  - during generate phase (4.35 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which ~ 0-2 ms in data generation
+    - 2000 passing, 0 failing, and 256 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_normalizar_es_idempotente_y_quita_tildes:
+
+  - during generate phase (0.53 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_la_busqueda_encuentra_exactamente_lo_que_contiene_el_texto:
+
+  - during generate phase (1.31 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 252 invalid test cases
+    - Events:
+      * 11.19%, gave up because: failed to satisfy assume() in test_la_busqueda_encuentra_exactamente_lo_que_contiene_el_texto (line 85)
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_ninguna_celda_del_csv_empieza_por_una_formula:
+
+  - during generate phase (3.66 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which ~ 0-2 ms in data generation
+    - 2000 passing, 0 failing, and 116 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_mas_puntos_nunca_bajan_de_nivel:
+
+  - during generate phase (0.79 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_el_nivel_es_coherente:
+
+  - during generate phase (0.51 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_la_clave_se_acepta_en_minusculas_y_con_o_sin_guion:
+
+  - during generate phase (0.00 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 10 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_ocultar_email_conserva_el_dominio_y_oculta_el_usuario:
+
+  - during generate phase (3.61 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which ~ 0-2 ms in data generation
+    - 2000 passing, 0 failing, and 157 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+tests/propiedades/test_validacion_y_utilidades.py::test_la_fecha_maxima_es_siempre_14_dias_despues:
+
+  - during generate phase (0.77 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 2000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=2000
+
+
+21 passed in 273.65s (0:04:33)

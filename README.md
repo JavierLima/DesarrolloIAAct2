@@ -45,8 +45,9 @@ Con el entorno activado (`.venv\Scripts\activate`):
 | Con cobertura | `python -m pytest --cov --cov-report=term --cov-report=html` → informe en `htmlcov/index.html` |
 | Informe HTML de la ejecución | `python -m pytest --html=informe.html --self-contained-html` |
 | Ver el navegador mientras se prueba | `python -m pytest -m interfaz --headed --slowmo 300` |
+| Propiedades a fondo (2000 ejemplos, semilla aleatoria) | `HYPOTHESIS_PROFILE=exploracion python -m pytest -m propiedades` (unos 5 min) |
 | Linter del código de pruebas | `ruff check .` |
-| Prueba de mutación (¿detectan fallos las pruebas?) | `python herramientas/mutaciones/unitarias.py` (o `integracion.py`, `interfaz.py`) |
+| Prueba de mutación (¿detectan fallos las pruebas?) | `python herramientas/mutaciones/unitarias.py` (o `integracion.py`, `interfaz.py`, `propiedades.py`) |
 
 ## Estructura
 
@@ -60,6 +61,7 @@ tests/
   unitarias/         Lógica de negocio con una base de datos temporal (328 pruebas)
   integracion/       Peticiones HTTP completas, con CSRF, sesiones y base de datos (165 pruebas)
   interfaz/          Chromium real con Playwright: recorridos, móvil, teclado y accesibilidad (42 pruebas)
+  propiedades/       Hypothesis: reglas con secuencias aleatorias y oráculo, validación y robustez HTTP (21 propiedades)
 docs/                Documentación del proceso: análisis, registro de prompts, decisiones, limitaciones, informe
   evidencias/        Logs e informes de ejecución
   capturas/          Capturas para el informe

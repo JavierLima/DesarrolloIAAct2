@@ -96,6 +96,8 @@ Archivos de `tests/integracion/`: **reservar** = `test_reservar_web`, **jugador*
 `test_admin_web`, **seguridad** = `test_seguridad_web`, **infra** = `test_infraestructura`.
 Archivos de `tests/interfaz/`: **jug-ui** = `test_recorridos_jugador`, **adm-ui** = `test_recorridos_admin`, **acc** =
 `test_accesibilidad_y_movil` (móvil, teclado, sin JavaScript, etiquetas).
+Archivos de `tests/propiedades/`: **reglas** = `test_reglas_de_reserva` (máquina de estados con oráculo), **val** =
+`test_validacion_y_utilidades`, **http** = `test_http_sin_errores` (ningún dato provoca un error 500).
 
 | Requisito | Unitarias | Integración | Interfaz | Propiedades | Concurrencia |
 |---|---|---|---|---|---|
@@ -107,26 +109,26 @@ Archivos de `tests/interfaz/`: **jug-ui** = `test_recorridos_jugador`, **adm-ui*
 | RF6 Cancelar | cancelar | jugador | jug-ui | | |
 | RF7 Panel y estadísticas | inf | admin | adm-ui | | |
 | RF8 Persistencia SQLite | todas (base de datos real) | infra | | | |
-| RF9 Buscador sin tildes | inf, jug | admin | adm-ui | | |
-| RF10 CSV | inf | admin | adm-ui | | |
+| RF9 Buscador sin tildes | inf, jug | admin | adm-ui | val | |
+| RF10 CSV | inf | admin | adm-ui | val | |
 | RF11 Ocupación semanal | inf | admin | adm-ui | | |
 | RF12 Datos de demo | — | infra | | | |
-| RF13 Partidos abiertos | part, val | reservar, jugador | jug-ui | | |
-| RF14 Puntos y niveles | jug, conf | jugador, admin | jug-ui, adm-ui | | |
+| RF13 Partidos abiertos | part, val | reservar, jugador | jug-ui | reglas | |
+| RF14 Puntos y niveles | jug, conf | jugador, admin | jug-ui, adm-ui | val | |
 | RF15 Filtro por nivel | part | jugador | jug-ui | | |
 | RF16 Página de jugadores | jug | admin | adm-ui | | |
-| RF17 Clave de jugador | crear, jug | reservar, jugador, admin | jug-ui, adm-ui, acc | | |
+| RF17 Clave de jugador | crear, jug | reservar, jugador, admin | jug-ui, adm-ui, acc | val, reglas | |
 | RF18 Registro de actividad | — | seguridad, infra | | | |
-| RN1 Sin solapes en una pista | crear | reservar, infra | jug-ui | | |
-| RN2 Nada en el pasado | crear, util | reservar | jug-ui | | |
-| RN3 14 días | crear, util, conf | reservar | | | |
-| RN4 2 reservas por día | crear, conf | reservar, infra | | | |
-| RN5 Cancelar hasta 2 h antes | cancelar, conf | jugador, admin | | | |
-| RN6 Datos válidos | val, part | reservar | jug-ui | | |
-| RN7 Nada tras el cierre | crear | reservar, infra | jug-ui | | |
-| RN8 Una pista a la vez | crear, part | reservar, jugador, infra | jug-ui | | |
-| RN9 4 jugadores por partido | part, conf | jugador, infra | | | |
-| RN10 Puntos de partidos terminados; salir hasta 2 h antes | jug, part | jugador | jug-ui | | |
+| RN1 Sin solapes en una pista | crear | reservar, infra | jug-ui | reglas | |
+| RN2 Nada en el pasado | crear, util | reservar | jug-ui | reglas | |
+| RN3 14 días | crear, util, conf | reservar | | reglas | |
+| RN4 2 reservas por día | crear, conf | reservar, infra | | reglas | |
+| RN5 Cancelar hasta 2 h antes | cancelar, conf | jugador, admin | | reglas | |
+| RN6 Datos válidos | val, part | reservar | jug-ui | val, http | |
+| RN7 Nada tras el cierre | crear | reservar, infra | jug-ui | reglas | |
+| RN8 Una pista a la vez | crear, part | reservar, jugador, infra | jug-ui | reglas | |
+| RN9 4 jugadores por partido | part, conf | jugador, infra | | reglas | |
+| RN10 Puntos de partidos terminados; salir hasta 2 h antes | jug, part | jugador | jug-ui | reglas (salir) | |
 | RN11 Ajustes de 1 a 1000 | jug, conf | admin | adm-ui | | |
 | RN12 Identidad con clave | crear, cancelar, part, jug | reservar, jugador, infra | jug-ui | | |
 | RN13 Límites de intentos | lim (mecanismo) | seguridad, admin | | | |
@@ -142,7 +144,7 @@ Cada iteración corresponde a una o varias tareas del enunciado.
 | 3 | Pruebas unitarias ✔ | Generación de casos |
 | 4 | Pruebas de integración ✔ | Generación de casos |
 | 5 | Pruebas de interfaz con Playwright ✔ | Generación de casos |
-| 6 | Propiedades, concurrencia y estrés | Generación de casos |
+| 6 | Propiedades ✔, concurrencia y estrés | Generación de casos |
 | 7 | Ejecución completa, cobertura, fallos encontrados y correcciones o mejoras | Ejecución y verificación |
 | 8 | Informe final, README y entrega | Documentación |
 
@@ -154,3 +156,4 @@ Cada iteración corresponde a una o varias tareas del enunciado.
 | Pruebas unitarias (prompt 3) | 328 unitarias, todas superadas; 12 de 12 mutantes detectados | 64 % total; lógica de negocio (`servicios/`) entre el 99 y el 100 % |
 | Pruebas de integración (prompt 4) | 164 de integración superadas + 1 fallo conocido (FALLO-1); 12 de 12 mutantes de la capa web detectados | **99 %** (líneas 99,9 %, ramas 97,8 %): objetivo O3 cumplido; O2 cumplido (18 de 18 rutas) |
 | Pruebas de interfaz (prompt 5) | 41 de interfaz superadas + 1 fallo conocido (FALLO-2, accesibilidad); 6 de 6 mutantes de interfaz detectados | No se mide: el servidor corre en otro hilo con waitress (L17). **O4 cumplido**: los 5 recorridos del objetivo pasan en Chromium |
+| Pruebas basadas en propiedades (prompt 9) | 21 propiedades superadas (100 ejemplos fijos cada una; también con 2000 aleatorios); 13 de 16 mutantes detectados (los 3 restantes, de puntos y clave, fuera de su alcance) | Ningún fallo nuevo de la app. O5 cumplido en su parte secuencial; falta la concurrente |
