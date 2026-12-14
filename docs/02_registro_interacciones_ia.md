@@ -479,6 +479,35 @@ cambios del prompt 9 y lo subió.
 
 ---
 
+## Prompt 11: subir una captura nueva
+**Fecha:** 14/12/2026 · **Tipo:** control de versiones
+
+**Alumno:**
+> vuelve a hacer commit y push de los cambios meti una imagen nueva en capturas
+
+**Asistente:** no hizo preguntas. Revisó la captura nueva, `06_prompt_respuesta.png`, y, al listar la carpeta, vio
+que `04_prompt_respuesta.png` y `05_prompt_respuesta.png` se habían subido en el primer commit (prompt 6) sin que nadie
+las revisara. Revisó las tres: solo muestran las respuestas de la IA, sin el email del alumno ni otros datos
+personales. Por su contenido, corresponden a los prompts 4, 5 y 9.
+
+Las registró en `docs/capturas/LEEME.md`, donde aclaró que el número de la captura no es el del prompt, y en
+`docs/00`. Actualizó `ESTADO.md` y este registro antes del commit, e hizo el commit y el push.
+
+**Archivos creados o cambiados:** `docs/capturas/06_prompt_respuesta.png` (del alumno), `docs/capturas/LEEME.md`,
+`docs/00`, este registro y `ESTADO.md`.
+
+**Verificación:** las tres capturas, revisadas a ojo; `git status` muestra la rama local igual que `origin/main`.
+
+**Problemas:** las capturas 04 y 05 llevaban subidas a GitHub desde el prompt 6 sin revisar. No tenían datos
+personales, pero desde ahora la IA revisa toda imagen antes de cada commit, no solo las que se le mencionan.
+
+**Capturas de la conversación aportadas por el alumno:** `04_prompt_respuesta.png` (prompt 4),
+`05_prompt_respuesta.png` (prompt 5) y `06_prompt_respuesta.png` (prompt 9).
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
 <!-- PLANTILLA para nuevas entradas (el asistente la rellena tras cada prompt)
 
 ## Prompt N: título corto

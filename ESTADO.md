@@ -1,6 +1,6 @@
 # Estado del proyecto (para reanudar)
 
-**Última actualización:** 14/12/2026, tras el prompt 10.
+**Última actualización:** 14/12/2026, tras el prompt 11.
 **Actividad:** *Actividad 2: Generación de entornos de pruebas y casos de test asistidos por IA*. El enunciado está en
 `psuiadesoft02_act2.docx`, que no se publica.
 **Repositorio:** https://github.com/JavierLima/DesarrolloIAAct2 (rama `main`).
@@ -34,7 +34,8 @@
 | 7 | Este `ESTADO.md`, reescrito para reanudar otro día. Los scripts de mutación se pasaron de la carpeta temporal al proyecto (`herramientas/mutaciones/`). |
 | 8 | Commit y push de lo anterior. |
 | 9 | **21 pruebas basadas en propiedades** con Hypothesis (`tests/propiedades/`): máquina de estados con oráculo, validación y utilidades, y robustez HTTP. Superadas también con 2000 ejemplos aleatorios. La mutación detecta 13 de 16 (los 3 restantes, de puntos y clave, fuera de su alcance). Ningún fallo nuevo de la app. |
-| 10 | Commit y push del prompt 9. **Todo el trabajo está subido a GitHub.** |
+| 10 | Commit y push del prompt 9. |
+| 11 | Commit y push de la captura nueva del alumno (`06_prompt_respuesta.png`). Se revisaron también las 04 y 05, que se habían subido sin revisar. **Todo el trabajo está subido a GitHub.** |
 
 ### Estado de los objetivos (`docs/01`, apartado 4)
 
@@ -136,7 +137,9 @@ capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para 
 - Para seguir en otro ordenador: `git clone`, `.\instalar.ps1` y leer este archivo.
 - **Nunca subir** `instance/` (base de datos real y clave secreta), el enunciado `.docx` ni datos personales del
   alumno. Las capturas deben mostrar solo datos de prueba (`ana@example.com`, etc.).
-- **Haz capturas de la conversación sobre la marcha** (`docs/capturas/0N_prompt_respuesta.png`). Hay del prompt 1 al
-  3; faltan las de los prompts 4 en adelante.
+- **Haz capturas de la conversación sobre la marcha** (`docs/capturas/NN_prompt_respuesta.png`, numeradas en orden
+  de captura; `docs/capturas/LEEME.md` dice a qué prompt corresponde cada una). Hay de los prompts 1–5 y 9.
+- **Antes de cada commit, revisar toda imagen nueva** de `docs/capturas/`, aunque no se mencione: no debe mostrar
+  datos personales.
 - Ejecutar solo un tipo: `pytest -m unitaria` (o `integracion`, `interfaz`, `propiedades`, `entorno`…). Sin
   navegador: `-m "not interfaz"` (unos 30 s). Para ver el navegador: `-m interfaz --headed --slowmo 300`.

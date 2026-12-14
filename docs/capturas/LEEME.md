@@ -4,7 +4,8 @@ Capturas para el informe: ejecución de las pruebas, navegador de Playwright, in
 momentos clave de la conversación con la IA.
 
 **Esta vez, haz las capturas de la conversación sobre la marcha.** En la actividad 1 se perdieron porque la
-conversación se hizo en varias sesiones. Nómbralas `conv_NN_tema.png`, por ejemplo `conv_01_preguntas_iniciales.png`.
+conversación se hizo en varias sesiones. El alumno las nombra `NN_prompt_respuesta.png`, numeradas en orden de captura (no coincide con el número del
+prompt: la tabla indica a qué prompt corresponde cada una).
 
 ## Capturas hechas
 | Archivo | Contenido |
@@ -12,6 +13,9 @@ conversación se hizo en varias sesiones. Nómbralas `conv_NN_tema.png`, por eje
 | `01_prompt_respuesta.png` | Respuesta al prompt 1 (análisis) — del alumno |
 | `02_prompt_respuesta.png` | Respuesta al prompt 2 (entorno) — del alumno |
 | `03_prompt_respuesta.png` | Respuesta al prompt 3 (unitarias) — del alumno |
+| `04_prompt_respuesta.png` | Respuesta al prompt 4 (integración) — del alumno |
+| `05_prompt_respuesta.png` | Respuesta al prompt 5 (interfaz) — del alumno |
+| `06_prompt_respuesta.png` | Respuesta al prompt 9 (propiedades) — del alumno. El número es el de la captura, no el del prompt |
 | `p5_portada.png` | Portada con un partido abierto, tomada por las pruebas de interfaz |
 | `p5_movil_confirmacion.png` | Confirmación de reserva en un móvil de 390 px (datos de prueba) |
 | `p4_cobertura_unitarias_integracion.png` | Cobertura con unitarias e integración (99 %) |

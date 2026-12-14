@@ -10,7 +10,7 @@
 | [04_limitaciones_y_analisis.md](04_limitaciones_y_analisis.md) | Limitaciones, fallos encontrados, análisis y conclusiones | ⏳ Se va rellenando |
 | [05_informe_tecnico.md](05_informe_tecnico.md) | Informe final (se exportará a PDF) | ⏳ Plantilla |
 | [evidencias/](evidencias/) | Logs de ejecución e informes de cobertura | ⏳ Entorno, unitarias, integración, interfaz y propiedades, con pruebas de mutación (prompts 2–9) |
-| [capturas/](capturas/) | Capturas de la ejecución y de la conversación | ⏳ 6 de informes y 3 de la conversación |
+| [capturas/](capturas/) | Capturas de la ejecución y de la conversación | ⏳ 6 de informes y 6 de la conversación (prompts 1–5 y 9) |
 
 Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la raíz del proyecto.
 
