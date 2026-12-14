@@ -1,0 +1,14 @@
+.x...................................................................... [ 11%]
+......................................x................................. [ 23%]
+...................................................................x.... [ 35%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+........................................................................ [ 70%]
+........................................................................ [ 81%]
+........................................................................ [ 93%]
+........................................                                 [100%]
+=========================== short test summary info ============================
+XFAIL tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_reservas_simultaneas_de_la_misma_ip_no_superan_el_limite - FALLO-3 (docs/04): el límite se comprueba al empezar la petición y se cuenta al terminar; las peticiones simultáneas pasan todas la comprobación
+XFAIL tests/integracion/test_jugador_web.py::test_el_limite_de_intentos_no_revela_si_la_reserva_existe - FALLO-1 (docs/04): el límite de intentos solo cuenta las claves incorrectas de reservas que existen, así que el 429 delata que existen
+XFAIL tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/] - FALLO-2 (docs/04): el selector de fecha de la portada no tiene etiqueta ni aria-label
+613 passed, 3 xfailed in 145.22s (0:02:25)

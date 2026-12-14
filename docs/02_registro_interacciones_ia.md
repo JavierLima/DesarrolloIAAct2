@@ -508,6 +508,208 @@ personales, pero desde ahora la IA revisa toda imagen antes de cada commit, no s
 
 ---
 
+## Prompt 12: pruebas de concurrencia
+**Fecha:** 14/12/2026 · **Tipo:** entorno, generación de pruebas y depuración
+
+**Alumno:**
+> lee el estado y continua con los tests de concurrencia
+
+*(El alumno envió el mismo texto dos veces seguidas; se trata como un solo prompt.)*
+
+**Asistente:** no hizo preguntas. Leyó `ESTADO.md` y vio que el proyecto estaba ahora en un equipo con Linux sin
+`.venv`. Al instalarlo con `instalar.sh` encontró cuatro problemas del equipo (L25) y los resolvió sin cambiar el
+script: Python 3.13 en lugar de 3.10, PyPI público solo para esa orden y Chromium sin `sudo`. Comprobó que la batería
+seguía igual que en Windows (574 superadas y 2 `xfail`).
+
+Leyó en la app cómo se protegen las reglas frente a peticiones simultáneas (transacciones `BEGIN IMMEDIATE`, tabla
+`ocupaciones` con clave primaria, espera de 10 s y 503 si SQLite sigue bloqueada) y cómo funciona el límite por IP.
+Generó **40 pruebas de concurrencia** en `tests/concurrencia/` con peticiones HTTP reales (`requests`) contra waitress
+con 16 hilos, el CSRF activado y una barrera que suelta todas las peticiones a la vez (D44–D48):
+- RN1: 20 personas reservan la misma franja (gana exactamente 1); 8 franjas que se solapan en parte (cada rechazo
+  debe tener motivo); 18 franjas libres distintas a la vez (se aceptan todas).
+- RN4: una persona pide 6 reservas del mismo día desde 6 dispositivos (consigue exactamente 2).
+- RN8: 3 pistas a la misma hora; 3 partidos a la misma hora; reservar y apuntarse a la vez (solo sale uno).
+- RN9: 10 personas se apuntan a un partido con 3 plazas (entran exactamente 3); alguien sale de un partido completo
+  mientras otros 5 intentan entrar (entra como mucho 1).
+- RN12: un email nuevo desde 5 navegadores a la vez (solo uno recibe clave).
+- Cancelar la misma reserva 5 veces a la vez; cancelar y reservar la misma franja a la vez.
+- RN13: el límite de altas por IP, una a una y a la vez.
+
+Al terminar cada prueba se comprueban en SQL propio los invariantes de RN1, RN4, RN8, RN9 y las franjas ocupadas.
+
+**Fallo encontrado (FALLO-3):** con un límite de 5 altas por IP, 15 reservas simultáneas de la misma IP se aceptan
+**todas** (5 de 5 ejecuciones). La app comprueba el límite al empezar la petición y lo cuenta al terminar. Se marcó
+la prueba como `xfail(strict=True)` y se documentó en `docs/04`. **No se ha tocado `app/`**: el alumno decide si se
+corrige.
+
+**Archivos creados o cambiados:** `tests/concurrencia/conftest.py`, `tests/concurrencia/test_peticiones_simultaneas.py`,
+`tests/concurrencia/test_limites_simultaneos.py`, `herramientas/mutaciones/concurrencia.py`, `requirements.txt`
+(se declara `requests`), `docs/00`, `docs/01` (matriz y resultados), `docs/03` (D44–D48), `docs/04` (FALLO-3 y
+L25–L29), este registro y `ESTADO.md`.
+
+**Verificación:**
+- Concurrencia: 39 superadas y 1 `xfail` (FALLO-3) en unos 26 s; repetida 5 veces con el mismo resultado
+  (`docs/evidencias/p12_pytest_concurrencia.log` y `p12_informe_concurrencia.html`).
+- Batería completa: **613 superadas y 3 `xfail`** en 145 s (`p12_pytest_completo.log`); ruff sin avisos.
+- Mutación: **4 de 5** (`p12_mutaciones_concurrencia.log`): sin transacción, `BEGIN` diferido, sin espera ante
+  bloqueo y sin comprobar la franja, detectados; sin WAL, no (L29). El mutante «sin transacción» lo detectan también,
+  cada una por su cuenta, las pruebas de RN4, RN8, RN9 y de cancelar (`p12_mutante_sin_transaccion_resto.log`).
+
+**Problemas y correcciones:**
+- La primera mutación contó como detectado un mutante por un motivo equivocado: hacía pasar la prueba `xfail` de
+  FALLO-3. Y un mutante estaba mal escrito (texto repetido en el archivo). Se corrigieron ambos (L28).
+- Una prueba exigía que, si alguien sale de un partido completo mientras otros entran, entrara exactamente uno. La IA
+  vio antes de ejecutarla que era un supuesto falso (si las altas llegan antes que la salida, no entra nadie) y la
+  cambió a «como mucho uno».
+- Al parar una ejecución propia con `pkill`, el patrón coincidió con la propia orden y se cerró ella misma; se
+  relanzó sin `pkill`.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 13: corregir los fallos y pruebas de estrés con Locust
+**Fecha:** 14/12/2026 · **Tipo:** depuración (corrección de la app) y generación de pruebas
+
+**Alumno:**
+> corrije los fallos y una vez estén corregidos pasa con las pruebas de estress usando Locust
+
+**Asistente:** no hizo preguntas. El alumno autorizó tocar `app/` para corregir FALLO-1, 2 y 3 y confirmó Locust
+(D11).
+
+*Corrección de los fallos.* Antes de tocar la app, la IA vio en el código que el patrón de FALLO-3 («comprobar al
+empezar y contar al terminar») también estaba en el límite de claves de jugador y en el de contraseñas de admin, y que
+FALLO-1 estaba también en «salir de un partido». Escribió primero las pruebas que lo demostraban y las ejecutó con la
+app sin corregir:
+- claves de jugador: con un límite de 5, entraban 10 intentos fallidos simultáneos: **confirmado**;
+- salir de un partido: el 429 delataba quién está apuntado: **confirmado**;
+- contraseñas de admin: **no se reprodujo** (L33).
+
+Después corrigió:
+- **FALLO-3** (D49): `Limitador.apartar` comprueba y apunta en un solo paso con el cerrojo, y el contexto `intento()`
+  devuelve el hueco si la operación no debe contar. Se aplica a los tres límites en `routes.py`.
+- **FALLO-1** (D50): «no existe esa reserva» y «no estás apuntado» lanzan el mismo tipo de error que una clave
+  incorrecta, así que cuentan igual para el límite.
+- **FALLO-2**: `aria-label="Fecha"` en el selector de fecha de la portada.
+
+Al ejecutar la batería sin el navegador fallaron 10 pruebas. La IA las revisó una a una:
+- 2 eran las pruebas `xfail` estrictas de FALLO-1 y FALLO-3, que ya pasaban (XPASS). Les quitó la marca, y también a la
+  de FALLO-2, que es de interfaz.
+- 3 unitarias y la de propiedades esperaban la **clase** de la excepción, que no es un requisito. Las cambió para que
+  comprueben el rechazo y el mensaje exacto (D51, L30).
+- 4 de concurrencia daban 429: con la corrección, cada petición en curso ocupa un hueco del límite, y 20 peticiones
+  simultáneas desde 127.0.0.1 agotaban el de claves (10). Subió ese límite en la app de esas pruebas, igual que ya se
+  hacía con el de altas. Anotó la contrapartida en D49.
+
+Además, añadió una prueba que comprueba que la corrección no rechaza de más: 5 reservas a la vez con un límite de 5
+entran todas.
+
+*Estrés con Locust.* Escribió `tests/estres/locustfile.py` con tres perfiles (visitante, jugador y administrador),
+`tests/estres/test_carga.py` (30 usuarios durante 30 s: ningún error, P95 por debajo de 1 s y las reglas intactas
+después) y `herramientas/estres.py` (carga escalonada). La primera carga escalonada parecía ir bien hasta 800 usuarios,
+pero las cifras no cuadraban. La IA encontró la causa: waitress solo acepta 100 conexiones, y Locust no contaba las
+peticiones que nunca terminaban (L31). Añadió un tiempo máximo de 10 s por petición y lo confirmó repitiendo con 1000
+conexiones. También midió el efecto del modo WAL, pendiente de L29: no hubo diferencia apreciable.
+
+**Archivos creados o cambiados:**
+- **App** (con permiso del alumno): `app/reservas/seguridad.py`, `app/reservas/routes.py`,
+  `app/reservas/servicios/reservas.py`, `app/reservas/servicios/partidos.py` y
+  `app/reservas/templates/disponibilidad.html`.
+- **Pruebas:** `tests/estres/` (`locustfile.py`, `lanzador.py` y `test_carga.py`), `tests/ayudas.py` (invariantes
+  compartidos y opciones de waitress), `tests/concurrencia/` (4 pruebas nuevas y límites de la app),
+  `tests/integracion/test_jugador_web.py` (prueba de salir y quitar el `xfail`),
+  `tests/interfaz/test_accesibilidad_y_movil.py` (quitar el `xfail`), `tests/unitarias/test_cancelar_reserva.py`,
+  `tests/unitarias/test_partidos.py` y `tests/propiedades/test_reglas_de_reserva.py` (D51).
+- **Herramientas:** `herramientas/estres.py` y `herramientas/mutaciones/integracion.py` (el mutante del login, adaptado
+  al código nuevo).
+- **Documentación:** `README.md`, `docs/00`–`04`, `docs/capturas/LEEME.md` y `ESTADO.md`.
+
+**Verificación:**
+- Batería completa: **621 superadas, 0 fallos conocidos** (`docs/evidencias/p13_pytest_completo.log`); ruff sin avisos.
+- Fallos antes y después: 5 pruebas fallan con la app del commit `7292bc8` y todas pasan con la corregida
+  (`p13_fallos_antes_y_despues.log`).
+- Mutación tras la corrección: integración 12 de 12 y concurrencia 4 de 5, igual que antes
+  (`p13_mutaciones_*.log`).
+- Estrés: `p13_pytest_estres.log` (459 peticiones, ninguna con error, mediana de 9 ms y P95 de 21 ms);
+  `p13_estres/resumen.md` (de 10 a 400 usuarios; desde el prompt 15 se llama `conexiones_100_resumen.md`), `p13_estres/conexiones_1000_resumen.md`, `p13_estres/sin_wal.md`, informes
+  HTML de Locust y la captura `docs/capturas/p13_estres_150_usuarios.png`.
+- Resultado (O6): bien hasta unos 90–100 usuarios; a partir de ahí, los que pasan de 100 conexiones no son atendidos.
+  Con 1000 conexiones, bien hasta 300 usuarios. Nunca hubo errores 500 ni 503, y las reglas se cumplieron siempre. El
+  límite de conexiones no se ha cambiado en `app/main.py` (D54).
+
+**Problemas y correcciones:**
+- 4 pruebas acopladas a la clase de la excepción (L30).
+- La primera carga escalonada daba resultados falsos (L31).
+- La carrera en el login de admin no se pudo reproducir (L33).
+
+**Capturas de la conversación aportadas por el alumno:** `07_promt_respuesta.png` (prompt 12), revisada: sin datos
+personales.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 14: qué queda por hacer
+**Fecha:** 14/12/2026 · **Tipo:** documentación (consulta del estado)
+
+**Alumno:**
+> que queda por hacer?
+
+**Asistente:** no hizo preguntas ni cambió código. Resumió lo pendiente a partir de `ESTADO.md`, `docs/00` y
+`docs/05`:
+- la decisión que quedó abierta en el prompt 13: subir o no el límite de conexiones de waitress (D54), y el commit y
+  el push de los prompts 12 y 13;
+- la iteración 7: ejecución completa con informe y cobertura final de la app corregida;
+- la iteración 8: el informe técnico (`docs/05`, aún es una plantilla), el PDF y la entrega;
+- la validación del alumno: decisiones D5–D54 sin validar, valoraciones de `docs/02` y capturas de la conversación
+  de los prompts 13 y 14.
+
+Al revisar el checklist de `docs/00` vio dos casillas sin marcar que ya estaban hechas (los prompts de generación de
+pruebas y las iteraciones de depuración) y las marcó.
+
+**Archivos creados o cambiados:** `docs/00` (2 casillas) y este registro.
+
+**Verificación:** no se ejecutaron pruebas (no hubo cambios de código).
+
+**Problemas:** ninguno.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
+## Prompt 15: subir el límite de conexiones, commit y push
+**Fecha:** 14/12/2026 · **Tipo:** corrección de la app, ejecución y control de versiones
+
+**Alumno:**
+> sube el límite de conexiones y haz commit y push
+
+**Asistente:** no hizo preguntas. Añadió `connection_limit=1000` a `serve()` en `app/main.py`; el valor lo eligió la IA
+(D55). Hizo que las pruebas de estrés usen la misma configuración que producción (`CONEXIONES_PRODUCCION` en
+`tests/estres/lanzador.py`; `herramientas/estres.py` la usa por defecto) y renombró los resultados anteriores a
+`conexiones_100_*` para conservarlos como el «antes».
+
+Comprobó que la app arranca con `main.py --produccion` y responde 200, y que `serve()` recibe `connection_limit=1000`.
+Repitió la carga escalonada: no hubo errores hasta 400 usuarios. Con 400 salió ahora «bien» (P95 de 830 ms), aunque en
+el prompt 13 había salido «degradada» (1,4 s): está en el límite y varía de una ejecución a otra (L32). Para que el punto
+de degradación quedara claro, añadió un escalón de 500 usuarios, que sí se degrada (P95 de 2,1 s, sin errores).
+
+Antes del commit revisó las imágenes nuevas: `07_promt_respuesta.png` y `08_prompt_respuesta.png`, del alumno, y
+`p13_estres_150_usuarios.png`, de la IA. Ninguna tiene datos personales. Hizo el commit de los prompts 12 a 15 y el push.
+
+**Archivos creados o cambiados:** `app/main.py`, `tests/estres/lanzador.py`, `tests/estres/test_carga.py`,
+`herramientas/estres.py`, `docs/evidencias/p13_estres/` (renombrados y nuevo `conexiones_1000_resumen.md`),
+`README.md`, `docs/01`–`04`, este registro y `ESTADO.md`.
+
+**Verificación:** batería completa con **621 superadas** (`docs/evidencias/p15_pytest_completo.log`); prueba de carga
+con 466 peticiones, ninguna con error y P95 de 26 ms (`p15_pytest_estres.log`); carga escalonada en
+`p15_estres_conexiones_1000.log` y `p13_estres/conexiones_1000_resumen.md`. Ruff sin avisos.
+
+**Problemas:** el escalón de 400 usuarios da un resultado distinto en cada ejecución (L32). Se añadió el de 500.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
 <!-- PLANTILLA para nuevas entradas (el asistente la rellena tras cada prompt)
 
 ## Prompt N: título corto

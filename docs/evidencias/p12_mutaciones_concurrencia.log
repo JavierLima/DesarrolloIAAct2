@@ -1,0 +1,7 @@
+DETECTADO     | Sin transacción                | test_rn1_de_20_personas_que_reservan_la_misma_franja_a_la_vez_solo_gana_una[0]
+DETECTADO     | BEGIN diferido                 | test_rn1_de_20_personas_que_reservan_la_misma_franja_a_la_vez_solo_gana_una[0]
+DETECTADO     | Sin espera ante bloqueo        | test_rn1_de_20_personas_que_reservan_la_misma_franja_a_la_vez_solo_gana_una[0]
+NO DETECTADO  | Sin modo WAL                   | 38 passed in 22.71s
+DETECTADO     | Sin comprobar franja ocupada   | test_rn1_de_20_personas_que_reservan_la_misma_franja_a_la_vez_solo_gana_una[0]
+
+4 de 5 mutantes detectados

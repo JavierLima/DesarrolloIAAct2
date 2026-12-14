@@ -10,7 +10,7 @@ MUTANTES = [
     ("Sin cabecera X-Frame-Options", "seguridad.py", 'respuesta.headers.setdefault("X-Frame-Options", "DENY")', 'respuesta.headers.setdefault("X-Frame", "DENY")'),
     ("Redirección abierta tras login", "routes.py", 'not destino.startswith("//") and ', ""),
     ("La sesión de admin no caduca", "seguridad.py", 'session.get("admin_hasta", 0) < time.time()', 'session.get("admin_hasta", 0) < 0'),
-    ("Sin límite de logins fallidos", "routes.py", '        contar("login")\n', "\n"),
+    ("Sin límite de logins fallidos", "routes.py", '            fallo.contar()\n', "\n"),
     ("Mis reservas sin clave", "routes.py", "        if not identificado(email):", "        if False:"),
     ("Nombre sin escapar (XSS)", "templates/confirmacion.html", "<dd>{{ r.nombre }}</dd>", "<dd>{{ r.nombre | safe }}</dd>"),
     ("La clave se muestra más de una vez", "routes.py", 'session.pop("clave_nueva", None)', 'session.get("clave_nueva")'),

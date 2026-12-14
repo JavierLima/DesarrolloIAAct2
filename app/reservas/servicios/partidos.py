@@ -139,7 +139,8 @@ def salir_partido(db: sqlite3.Connection, codigo: str, email: str, ahora: dateti
         reserva = obtener_reserva(db, codigo)
         if reserva is None or not db.execute(
                 "SELECT 1 FROM participantes WHERE reserva_id = ? AND email = ?", (reserva["id"], email)).fetchone():
-            raise PartidoError(no_apuntado)
+            # Mismo tipo que una clave incorrecta: cuenta igual para el límite y no revela quién está apuntado (FALLO-1).
+            raise IdentidadError(no_apuntado)
         try:
             comprobar_identidad(db, email, clave, identificado)
         except IdentidadError:

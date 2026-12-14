@@ -1,0 +1,8 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/reservar [enviar],CatchResponseError('código 0'),7,2026-12-14T10:45:42Z,2026-12-14T10:45:45Z
+POST,/admin/login,CatchResponseError('código 0'),3,2026-12-14T10:45:43Z,2026-12-14T10:45:43Z
+POST,/mis-reservas,CatchResponseError('código 0'),4,2026-12-14T10:45:42Z,2026-12-14T10:45:43Z
+GET,/?fecha=[día],"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='127.0.0.1', port=44089): Read timed out. (read timeout=10)""))",39,2026-12-14T10:45:32Z,2026-12-14T10:45:46Z
+GET,/reservar [formulario],CatchResponseError('código 0'),20,2026-12-14T10:45:32Z,2026-12-14T10:45:45Z
+GET,/cancelar,CatchResponseError('sin token CSRF'),18,2026-12-14T10:45:32Z,2026-12-14T10:45:53Z
+GET,/partidos,"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='127.0.0.1', port=44089): Read timed out. (read timeout=10)""))",15,2026-12-14T10:45:32Z,2026-12-14T10:45:46Z

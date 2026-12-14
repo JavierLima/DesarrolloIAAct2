@@ -231,7 +231,9 @@ def cancelar_reserva(db: sqlite3.Connection, codigo: str, email: str | None, aho
     with transaccion(db):
         reserva = obtener_reserva(db, codigo)
         if reserva is None or (not admin and reserva["email"] != normalizar_email(email)):
-            raise ReservaError(no_existe)
+            # Para un jugador es un intento fallido igual que una clave incorrecta (mismo mensaje y mismo tipo):
+            # cuenta igual para el límite de intentos y el 429 no revela qué reservas existen (FALLO-1).
+            raise (ReservaError if admin else IdentidadError)(no_existe)
         if not admin:
             try:
                 comprobar_identidad(db, reserva["email"], clave, identificado)

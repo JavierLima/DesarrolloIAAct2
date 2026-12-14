@@ -4,6 +4,8 @@ import secrets
 import threading
 import time
 from collections import defaultdict, deque
+from collections.abc import Iterator
+from contextlib import contextmanager
 from functools import wraps
 
 from flask import Flask, abort, current_app, flash, redirect, request, session, url_for
@@ -61,6 +63,28 @@ class Limitador:
         with self._cerrojo:
             self._eventos.pop(clave, None)
 
+    def apartar(self, clave: str, maximo: int, ventana: float) -> float | None:
+        """Comprueba el límite y apunta el evento en un solo paso (con el cerrojo).
+
+        Devuelve la marca del evento apuntado, o None si el límite ya está agotado. Así, las peticiones
+        simultáneas no pueden pasar todas la comprobación antes de que se cuente ninguna.
+        """
+        with self._cerrojo:
+            ahora = time.monotonic()
+            eventos = self._limpiar(clave, ventana, ahora)
+            if len(eventos) >= maximo:
+                return None
+            eventos.append(ahora)
+            return ahora
+
+    def devolver(self, clave: str, marca: float) -> None:
+        """Quita un evento apartado con `apartar` que al final no debe contar."""
+        with self._cerrojo:
+            try:
+                self._eventos[clave].remove(marca)
+            except ValueError:
+                pass  # ya había salido de la ventana
+
 
 def _limitador() -> Limitador:
     return current_app.extensions["limitador"]
@@ -86,6 +110,38 @@ def contar(tipo: str) -> None:
 def exigir_limite(tipo: str) -> None:
     if limite_superado(tipo):
         abort(429)
+
+
+class Intento:
+    """Un intento apartado en el límite de esta IP. Al terminar se devuelve, salvo que se haya llamado a `contar()`."""
+
+    def __init__(self):
+        self.cuenta = False
+
+    def contar(self) -> None:
+        self.cuenta = True
+
+
+@contextmanager
+def intento(tipo: str) -> Iterator[Intento]:
+    """Aparta un intento en el límite `tipo` antes de la operación (429 si no queda ninguno) y lo devuelve al
+    terminar, salvo que la operación diga que cuenta (`intento.contar()`): una reserva creada, una clave incorrecta...
+
+    Sustituye a «comprobar al empezar y contar al terminar», que las peticiones simultáneas se saltaban (FALLO-3).
+    """
+    maximo, ventana = current_app.config[f"LIMITE_{tipo.upper()}"]
+    clave = _clave_limite(tipo)
+    marca = _limitador().apartar(clave, maximo, ventana)
+    if marca is None:
+        abort(429)
+    resultado = Intento()
+    try:
+        yield resultado
+    finally:
+        if not resultado.cuenta:
+            _limitador().devolver(clave, marca)
+        elif limite_superado(tipo):
+            auditar("limite_alcanzado", tipo=tipo)
 
 
 # --------------------------------------------------------------------------- administración

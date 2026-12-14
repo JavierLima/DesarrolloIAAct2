@@ -13,7 +13,7 @@
       <span class="boton boton--fantasma desactivado" aria-hidden="true">‹</span>
     {% endif %}
     <input type="date" name="fecha" value="{{ fecha.isoformat() }}"
-           min="{{ hoy.isoformat() }}" max="{{ maximo.isoformat() }}" data-autoenviar>
+           min="{{ hoy.isoformat() }}" max="{{ maximo.isoformat() }}" data-autoenviar aria-label="Fecha">
     {% if siguiente %}
       <a class="boton boton--fantasma" href="{{ url_for('publico.disponibilidad', fecha=siguiente.isoformat()) }}" aria-label="Día siguiente">›</a>
     {% else %}

@@ -7,11 +7,11 @@ from . import servicios as sv
 from .db import get_db
 from .registro import auditar
 from .seguridad import (
+    Intento,
     admin_requerido,
-    contar,
-    exigir_limite,
     identificado,
     iniciar_sesion_admin,
+    intento,
     olvidar_jugadores,
     password_correcta,
     recordar_jugador,
@@ -22,10 +22,10 @@ bp = Blueprint("publico", __name__)
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
 
-def _fallo_de_identidad(exc: sv.ErrorNegocio) -> None:
+def _fallo_de_identidad(exc: sv.ErrorNegocio, fallo_clave: Intento) -> None:
     """Las claves de jugador fallidas cuentan para el límite por IP (contra quien prueba claves)."""
     if isinstance(exc, sv.IdentidadError):
-        contar("clave")
+        fallo_clave.contar()
         auditar("clave_incorrecta")
 
 
@@ -94,17 +94,16 @@ def reservar():
                 "preseleccion": next((d for d, libre in duraciones.items() if libre), None)}
 
     if request.method == "POST":
-        exigir_limite("altas")
-        exigir_limite("clave")
-        try:
-            datos = sv.validar_datos(request.form)
-            codigo, clave = sv.crear_reserva(db, datos, momento, request.form.get("clave"),
-                                             identificado(datos.email))
-        except sv.ErrorNegocio as exc:
-            _fallo_de_identidad(exc)
-            flash(str(exc), "error")
-            return render_template("reservar.html", valores=request.form, **contexto), 422
-        contar("altas")
+        with intento("altas") as alta, intento("clave") as fallo_clave:
+            try:
+                datos = sv.validar_datos(request.form)
+                codigo, clave = sv.crear_reserva(db, datos, momento, request.form.get("clave"),
+                                                 identificado(datos.email))
+            except sv.ErrorNegocio as exc:
+                _fallo_de_identidad(exc, fallo_clave)
+                flash(str(exc), "error")
+                return render_template("reservar.html", valores=request.form, **contexto), 422
+            alta.contar()
         auditar("reserva_creada", codigo=codigo, email=datos.email, jugador_nuevo=bool(clave))
         _clave_nueva(clave, datos.email)
         session["ultima_reserva"] = codigo
@@ -145,14 +144,14 @@ def mis_reservas():
             return render_template("mis_reservas.html", reservas=None, partidos=[], jugador=None, email=email,
                                    NIVELES=sv.NIVELES), 422
         if not identificado(email):
-            exigir_limite("clave")
-            # Mismo mensaje si el email no existe o la clave no es correcta: no revela quién es jugador.
-            if not sv.verificar_clave(db, email, request.form.get("clave")):
-                contar("clave")
-                auditar("clave_incorrecta", pagina="mis_reservas")
-                flash("El email o la clave de jugador no son correctos.", "error")
-                return render_template("mis_reservas.html", reservas=None, partidos=[], jugador=None,
-                                       email=email, NIVELES=sv.NIVELES), 401
+            with intento("clave") as fallo_clave:
+                # Mismo mensaje si el email no existe o la clave no es correcta: no revela quién es jugador.
+                if not sv.verificar_clave(db, email, request.form.get("clave")):
+                    fallo_clave.contar()
+                    auditar("clave_incorrecta", pagina="mis_reservas")
+                    flash("El email o la clave de jugador no son correctos.", "error")
+                    return render_template("mis_reservas.html", reservas=None, partidos=[], jugador=None,
+                                           email=email, NIVELES=sv.NIVELES), 401
             recordar_jugador(email)
         reservas = sv.reservas_futuras_por_email(db, email, momento)
         partidos = sv.participaciones_futuras_por_email(db, email, momento)
@@ -172,16 +171,16 @@ def olvidar():
 @bp.route("/cancelar", methods=["GET", "POST"])
 def cancelar():
     if request.method == "POST":
-        exigir_limite("clave")
         codigo = request.form.get("codigo", "")
         email = sv.normalizar_email(request.form.get("email"))
-        try:
-            r = sv.cancelar_reserva(get_db(), codigo, email, ahora(), clave=request.form.get("clave"),
-                                    identificado=identificado(email))
-        except sv.ErrorNegocio as exc:
-            _fallo_de_identidad(exc)
-            flash(str(exc), "error")
-            return render_template("cancelar.html", codigo=codigo, email=email), 422
+        with intento("clave") as fallo_clave:
+            try:
+                r = sv.cancelar_reserva(get_db(), codigo, email, ahora(), clave=request.form.get("clave"),
+                                        identificado=identificado(email))
+            except sv.ErrorNegocio as exc:
+                _fallo_de_identidad(exc, fallo_clave)
+                flash(str(exc), "error")
+                return render_template("cancelar.html", codigo=codigo, email=email), 422
         auditar("reserva_cancelada", codigo=r["codigo"], email=email, por="jugador")
         flash(f"Reserva {r['codigo']} cancelada. La franja vuelve a estar libre.", "ok")
         return redirect(url_for("publico.disponibilidad", fecha=r["fecha"]))
@@ -212,17 +211,16 @@ def unirse(codigo):
     if reserva is None or not reserva["abierta"]:
         abort(404)
     if request.method == "POST":
-        exigir_limite("altas")
-        exigir_limite("clave")
         email = sv.normalizar_email(request.form.get("email"))
-        try:
-            _, clave = sv.unirse_partido(db, codigo, request.form, momento, identificado(email))
-        except sv.ErrorNegocio as exc:
-            _fallo_de_identidad(exc)
-            flash(str(exc), "error")
-            return render_template("unirse.html", partido=sv.detalle_partido(db, reserva, momento),
-                                   valores=request.form), 422
-        contar("altas")
+        with intento("altas") as alta, intento("clave") as fallo_clave:
+            try:
+                _, clave = sv.unirse_partido(db, codigo, request.form, momento, identificado(email))
+            except sv.ErrorNegocio as exc:
+                _fallo_de_identidad(exc, fallo_clave)
+                flash(str(exc), "error")
+                return render_template("unirse.html", partido=sv.detalle_partido(db, reserva, momento),
+                                       valores=request.form), 422
+            alta.contar()
         auditar("partido_unirse", codigo=reserva["codigo"], email=email, jugador_nuevo=bool(clave))
         recordar_jugador(email)
         if clave:
@@ -235,17 +233,17 @@ def unirse(codigo):
 
 @bp.post("/partidos/<codigo>/salir")
 def salir(codigo):
-    exigir_limite("clave")
     email = sv.normalizar_email(request.form.get("email"))
-    try:
-        sv.salir_partido(get_db(), codigo, email, ahora(), clave=request.form.get("clave"),
-                         identificado=identificado(email))
-    except sv.ErrorNegocio as exc:
-        _fallo_de_identidad(exc)
-        flash(str(exc), "error")
-    else:
-        auditar("partido_salir", codigo=codigo, email=email)
-        flash("Has salido del partido. Tu plaza vuelve a estar libre.", "ok")
+    with intento("clave") as fallo_clave:
+        try:
+            sv.salir_partido(get_db(), codigo, email, ahora(), clave=request.form.get("clave"),
+                             identificado=identificado(email))
+        except sv.ErrorNegocio as exc:
+            _fallo_de_identidad(exc, fallo_clave)
+            flash(str(exc), "error")
+            return redirect(url_for("publico.partidos"))
+    auditar("partido_salir", codigo=codigo, email=email)
+    flash("Has salido del partido. Tu plaza vuelve a estar libre.", "ok")
     return redirect(url_for("publico.partidos"))
 
 
@@ -260,13 +258,13 @@ def _destino_seguro(destino: str | None) -> str:
 @admin_bp.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        exigir_limite("login")
-        if password_correcta(request.form.get("password", "")):
-            iniciar_sesion_admin()
-            auditar("admin_login")
-            flash("Sesión de administrador iniciada.", "ok")
-            return redirect(_destino_seguro(request.form.get("siguiente")))
-        contar("login")
+        with intento("login") as fallo:
+            if password_correcta(request.form.get("password", "")):
+                iniciar_sesion_admin()
+                auditar("admin_login")
+                flash("Sesión de administrador iniciada.", "ok")
+                return redirect(_destino_seguro(request.form.get("siguiente")))
+            fallo.contar()
         auditar("admin_login_fallido")
         flash("Contraseña incorrecta.", "error")
         return render_template("admin_login.html", siguiente=request.form.get("siguiente", "")), 401

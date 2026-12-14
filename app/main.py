@@ -24,7 +24,9 @@ def main() -> None:
 
         anfitrion = os.environ.get("HOST", "127.0.0.1")
         print(f"Sirviendo en http://{anfitrion}:{puerto} con waitress")
-        serve(app, host=anfitrion, port=puerto, threads=8)
+        # connection_limit: waitress acepta 100 conexiones por defecto; con más usuarios, los que no caben esperan sin
+        # respuesta. Con 1000, la prueba de estrés aguanta 300 usuarios simultáneos (docs/04, prompt 13).
+        serve(app, host=anfitrion, port=puerto, threads=8, connection_limit=1000)
     else:
         app.run(debug=os.environ.get("FLASK_DEBUG") == "1", port=puerto)
 

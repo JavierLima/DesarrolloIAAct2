@@ -1,4 +1,5 @@
 """Utilidades compartidas por todas las pruebas: configuración aislada de la app y servidor real."""
+import sqlite3
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -68,12 +69,13 @@ def crear_app(directorio: Path, **cambios) -> Flask:
 
 
 @contextmanager
-def servidor_real(app: Flask, hilos: int = 8) -> Iterator[str]:
+def servidor_real(app: Flask, hilos: int = 8, **opciones) -> Iterator[str]:
     """Sirve la app con waitress (el servidor de producción) en un puerto libre y devuelve su URL.
 
     Lo usan las pruebas de interfaz, de concurrencia y de estrés, que necesitan peticiones HTTP de verdad.
+    `opciones` pasa otros ajustes a waitress (p. ej. `connection_limit`, en el estrés).
     """
-    servidor = create_server(app, host="127.0.0.1", port=0, threads=hilos)
+    servidor = create_server(app, host="127.0.0.1", port=0, threads=hilos, **opciones)
     hilo = threading.Thread(target=servidor.run, daemon=True)
     hilo.start()
     try:
@@ -81,3 +83,42 @@ def servidor_real(app: Flask, hilos: int = 8) -> Iterator[str]:
     finally:
         servidor.close()
         hilo.join(timeout=5)
+
+
+# --------------------------------------------------------------------------- invariantes en SQL
+
+
+def se_solapan(a_inicio: int, a_duracion: int, b_inicio: int, b_duracion: int) -> bool:
+    return a_inicio < b_inicio + b_duracion and b_inicio < a_inicio + a_duracion
+
+
+def comprobar_invariantes(db: sqlite3.Connection) -> None:
+    """Lo que debe cumplirse siempre, pase lo que pase con las peticiones simultáneas o la carga (RN1, RN4, RN8,
+    RN9 y franjas ocupadas). SQL propio, independiente del código de la app."""
+    activas = db.execute("SELECT * FROM reservas WHERE estado = 'activa'").fetchall()
+    for i, a in enumerate(activas):
+        for b in activas[i + 1:]:
+            if a["pista"] == b["pista"] and a["fecha"] == b["fecha"]:
+                assert not se_solapan(a["inicio"], a["duracion"], b["inicio"], b["duracion"]), ("RN1", dict(a), dict(b))
+
+    maximo = db.execute("SELECT MAX(n) FROM (SELECT COUNT(*) n FROM reservas WHERE estado = 'activa' "
+                        "GROUP BY email, fecha)").fetchone()[0]
+    assert (maximo or 0) <= 2, "RN4"
+
+    # RN8: las reservas y los partidos de cada email no coinciden en el tiempo
+    compromisos = db.execute(
+        "SELECT email, fecha, inicio, duracion FROM reservas WHERE estado = 'activa' "
+        "UNION ALL SELECT p.email, r.fecha, r.inicio, r.duracion FROM participantes p "
+        "JOIN reservas r ON r.id = p.reserva_id WHERE r.estado = 'activa'").fetchall()
+    for i, a in enumerate(compromisos):
+        for b in compromisos[i + 1:]:
+            if a["email"] == b["email"] and a["fecha"] == b["fecha"]:
+                assert not se_solapan(a["inicio"], a["duracion"], b["inicio"], b["duracion"]), ("RN8", dict(a), dict(b))
+
+    maximo = db.execute("SELECT MAX(n) FROM (SELECT COUNT(*) n FROM participantes GROUP BY reserva_id)").fetchone()[0]
+    assert (maximo or 0) <= 3, "RN9: el titular más 3 apuntados"
+
+    esperadas = {(r["pista"], r["fecha"], m)
+                 for r in activas for m in range(r["inicio"], r["inicio"] + r["duracion"], 30)}
+    reales = {tuple(f) for f in db.execute("SELECT pista, fecha, minuto FROM ocupaciones")}
+    assert reales == esperadas, "las franjas ocupadas no son las de las reservas activas"

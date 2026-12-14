@@ -16,6 +16,9 @@ prompt: la tabla indica a qué prompt corresponde cada una).
 | `04_prompt_respuesta.png` | Respuesta al prompt 4 (integración) — del alumno |
 | `05_prompt_respuesta.png` | Respuesta al prompt 5 (interfaz) — del alumno |
 | `06_prompt_respuesta.png` | Respuesta al prompt 9 (propiedades) — del alumno. El número es el de la captura, no el del prompt |
+| `07_promt_respuesta.png` | Respuesta al prompt 12 (concurrencia) — del alumno. Revisada en el prompt 13: sin datos personales |
+| `08_prompt_respuesta.png` | Respuesta al prompt 13 (corrección de fallos y estrés) — del alumno. Revisada en el prompt 15: sin datos personales |
+| `p13_estres_150_usuarios.png` | Informe de Locust con 150 usuarios y 100 conexiones: errores por tiempo de espera (L31) |
 | `p5_portada.png` | Portada con un partido abierto, tomada por las pruebas de interfaz |
 | `p5_movil_confirmacion.png` | Confirmación de reserva en un móvil de 390 px (datos de prueba) |
 | `p4_cobertura_unitarias_integracion.png` | Cobertura con unitarias e integración (99 %) |

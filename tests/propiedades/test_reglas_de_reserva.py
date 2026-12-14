@@ -191,7 +191,7 @@ class ReglasDelClub(RuleBasedStateMachine):
         if empieza(date.fromisoformat(r["fecha"]), r["inicio"]) - self.ahora < timedelta(hours=2):
             motivos.append("RN10: menos de 2 h antes")
         registrar("salir", motivos)
-        _, rechazo = intentar(sv.PartidoError, sv.salir_partido, self.db, codigo, email, self.ahora,
+        _, rechazo = intentar(sv.ErrorNegocio, sv.salir_partido, self.db, codigo, email, self.ahora,
                               identificado=True)
         comprobar_con_el_oraculo(motivos, rechazo)
 

@@ -47,7 +47,8 @@ Con el entorno activado (`.venv\Scripts\activate`):
 | Ver el navegador mientras se prueba | `python -m pytest -m interfaz --headed --slowmo 300` |
 | Propiedades a fondo (2000 ejemplos, semilla aleatoria) | `HYPOTHESIS_PROFILE=exploracion python -m pytest -m propiedades` (unos 5 min) |
 | Linter del código de pruebas | `ruff check .` |
-| Prueba de mutación (¿detectan fallos las pruebas?) | `python herramientas/mutaciones/unitarias.py` (o `integracion.py`, `interfaz.py`, `propiedades.py`) |
+| Prueba de mutación (¿detectan fallos las pruebas?) | `python herramientas/mutaciones/unitarias.py` (o `integracion.py`, `interfaz.py`, `propiedades.py`, `concurrencia.py`) |
+| Estrés escalonado con Locust (¿a partir de cuántos usuarios se degrada?) | `python herramientas/estres.py` (unos 4 min; `--conexiones 100` para compararlo con waitress sin configurar) → `docs/evidencias/p13_estres/conexiones_1000_resumen.md` e informes HTML |
 
 ## Estructura
 

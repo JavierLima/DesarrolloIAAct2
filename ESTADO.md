@@ -1,6 +1,6 @@
 # Estado del proyecto (para reanudar)
 
-**Última actualización:** 14/12/2026, tras el prompt 11.
+**Última actualización:** 14/12/2026, tras el prompt 15.
 **Actividad:** *Actividad 2: Generación de entornos de pruebas y casos de test asistidos por IA*. El enunciado está en
 `psuiadesoft02_act2.docx`, que no se publica.
 **Repositorio:** https://github.com/JavierLima/DesarrolloIAAct2 (rama `main`).
@@ -15,11 +15,15 @@
    - responder en español.
 3. Comprueba que todo sigue en verde, desde la raíz del proyecto:
    ```
-   .venv\Scripts\python.exe -m pytest            # 574 superadas y 2 fallos conocidos (xfail), unos 110 s
-   .venv\Scripts\ruff.exe check .                # sin avisos
+   .venv\Scripts\python.exe -m pytest            # Windows: 621 superadas, ningún fallo conocido, unos 3 min
+   .venv/bin/python -m pytest                    # Linux
+   .venv\Scripts\ruff.exe check .                # sin avisos (Linux: .venv/bin/ruff check .)
    ```
-   Si el `.venv` no existe (por ejemplo, en otro ordenador), créalo con `.\instalar.ps1`.
-4. El siguiente prompt previsto es **«genera las pruebas de concurrencia»**. Ver «Qué falta».
+   Si el `.venv` no existe (por ejemplo, en otro ordenador), créalo con `.\instalar.ps1` o `sh instalar.sh`.
+   En el Linux del alumno hizo falta (L25): `PIP_INDEX_URL=https://pypi.org/simple PYTHON=python3.13 sh instalar.sh`
+   y, como `playwright install --with-deps` pide `sudo`, después `.venv/bin/python -m playwright install chromium`.
+4. La iteración 6 (todos los tipos de prueba) está terminada y los fallos, corregidos. Lo siguiente es la **iteración 7**
+   (ejecución completa y cobertura final) y la **8** (informe). Ver «Qué falta».
 
 ## Qué está hecho
 
@@ -35,7 +39,11 @@
 | 8 | Commit y push de lo anterior. |
 | 9 | **21 pruebas basadas en propiedades** con Hypothesis (`tests/propiedades/`): máquina de estados con oráculo, validación y utilidades, y robustez HTTP. Superadas también con 2000 ejemplos aleatorios. La mutación detecta 13 de 16 (los 3 restantes, de puntos y clave, fuera de su alcance). Ningún fallo nuevo de la app. |
 | 10 | Commit y push del prompt 9. |
-| 11 | Commit y push de la captura nueva del alumno (`06_prompt_respuesta.png`). Se revisaron también las 04 y 05, que se habían subido sin revisar. **Todo el trabajo está subido a GitHub.** |
+| 11 | Commit y push de la captura nueva del alumno (`06_prompt_respuesta.png`). Se revisaron también las 04 y 05, que se habían subido sin revisar. |
+| 12 | Entorno reinstalado en Linux (L25). **40 pruebas de concurrencia** (`tests/concurrencia/`): 39 superadas y 1 `xfail`. Peticiones HTTP reales y simultáneas contra waitress: RN1, RN4, RN8, RN9, RN12, cancelar y salir a la vez, y RN13. La mutación detecta 4 de 5 (el de WAL no, L29). **FALLO-3** encontrado. |
+| 13 | **Corregidos FALLO-1, 2 y 3** en `app/` (permiso del alumno; D49–D51). El patrón de FALLO-3 estaba también en las claves (confirmado) y en el login de admin (no reproducido, L33); FALLO-1 también en «salir» (confirmado). 4 pruebas nuevas y 4 ajustadas (L30). **Estrés con Locust** (D11 confirmada): `tests/estres/` (prueba de carga, 30 usuarios) y `herramientas/estres.py` (escalonado). Degradaba a partir de unos 100 usuarios por el límite de 100 conexiones de waitress (L31). |
+| 14 | Consulta de lo pendiente; se marcaron 2 casillas de `docs/00` que ya estaban hechas. |
+| 15 | `connection_limit=1000` en `app/main.py` (D55); el estrés usa la misma configuración. Sin errores hasta 400 usuarios; degradada con 500 (por CPU). Commit y push de los prompts 12 a 15: **todo subido a GitHub**. |
 
 ### Estado de los objetivos (`docs/01`, apartado 4)
 
@@ -45,47 +53,36 @@
 | O2: cada ruta, con prueba de integración | ✔ 18 de 18 |
 | O3: cobertura de líneas ≥ 90 % y de ramas ≥ 80 % | ✔ líneas 99,9 % y ramas 97,8 % (unitarias + integración) |
 | O4: recorridos principales en un navegador | ✔ |
-| O5: nunca dos reservas solapadas, ni con peticiones simultáneas | ◐ secuencial ✔ (propiedades: ninguna secuencia de operaciones produce solapes); falta la **concurrencia** |
-| O6: comportamiento con carga | ⏳ falta: **estrés** |
+| O5: nunca dos reservas solapadas, ni con peticiones simultáneas | ✔ secuencial (propiedades) y concurrente (20 peticiones a la vez; también RN4, RN8 y RN9) |
+| O6: comportamiento con carga | ✔ con 1000 conexiones (producción desde el prompt 15): sin errores hasta 400 usuarios (~160 pet./s); degradada con 500 (P95 de 2,1 s). Nunca 500/503 ni reglas rotas |
 | O7: pruebas reproducibles | ✔ hora fija, base de datos temporal por prueba, orden indiferente y semilla fija de Hypothesis |
 
-### Fallos de la app encontrados (`docs/04`, apartado 2)
+### Fallos de la app encontrados (`docs/04`, apartado 2): todos corregidos en el prompt 13
 
-Ninguno de los dos se ha corregido, porque `app/` no se toca sin permiso. **El alumno aún no ha respondido** si se
-corrigen.
-
-| Fallo | Qué pasa | Dónde se corregiría | Prueba `xfail(strict=True)` |
+| Fallo | Qué pasaba | Corrección | Pruebas (fallan con la app original, pasan con la corregida: `p13_fallos_antes_y_despues.log`) |
 |---|---|---|---|
-| FALLO-1 | Al cancelar, solo las claves incorrectas de reservas **existentes** cuentan para el límite de intentos. Tras 10 intentos, el 429 delata que la reserva existe. Lo mismo ocurre en «salir de un partido». | `app/reservas/routes.py` (`_fallo_de_identidad`) | `tests/integracion/test_jugador_web.py::test_el_limite_de_intentos_no_revela_si_la_reserva_existe` |
-| FALLO-2 | El selector de fecha de la portada no tiene `<label>` ni `aria-label`, aunque el del panel sí. | `app/reservas/templates/disponibilidad.html` (línea 15) | `tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/]` |
+| FALLO-1 | Al cancelar o salir de un partido, solo contaban para el límite las claves incorrectas de reservas o apuntados **existentes**: el 429 delataba qué existe. | D50: `servicios/reservas.py` y `servicios/partidos.py` lanzan `IdentidadError` también para «no existe» / «no estás apuntado» | `integracion/test_jugador_web.py`: `test_el_limite_de_intentos_no_revela_si_la_reserva_existe` y `..._al_salir_no_revela_quien_esta_apuntado` |
+| FALLO-2 | El selector de fecha de la portada no tenía etiqueta accesible. | `aria-label="Fecha"` en `templates/disponibilidad.html` | `interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/]` |
+| FALLO-3 | Los límites por IP se comprobaban al empezar y se contaban al terminar: con peticiones simultáneas se saltaban (altas y claves). | D49: `Limitador.apartar`/`devolver` y el contexto `intento(tipo)` en `seguridad.py`, usado en `routes.py` | `concurrencia/test_limites_simultaneos.py` |
 
-Si se corrigen, sus pruebas darán **XPASS (strict)**, que pytest cuenta como fallo. Hay que quitarles la marca
-`xfail` y anotarlo en `docs/02`, `docs/04` y `docs/03`.
+**Contrapartida de D49:** una petición en curso ocupa un hueco del límite. Si una IP lanza a la vez más peticiones que
+su límite, alguna recibe 429. Por eso las apps de concurrencia y de estrés suben los límites.
+
+**Límite de conexiones (D55, prompt 15):** `app/main.py` sirve con `connection_limit=1000`; antes, con las 100 de
+waitress, los usuarios que pasaban de 100 no eran atendidos.
 
 ## Qué falta (plan de `docs/01`, apartado 7)
 
-1. **Iteración 6: concurrencia y estrés** (carpetas `tests/concurrencia/` y `tests/estres/`, que aún no existen;
-   el marcador se asigna solo por el nombre de la carpeta). Las propiedades ya están (prompt 9).
-   - *Concurrencia (siguiente):* muchos hilos reservando la misma franja a la vez contra
-     `servidor_real(app, hilos=8)`: solo una reserva debe ganar (RN1). Probar también RN4 (dos reservas del mismo
-     email en el mismo día, a la vez), RN8 y RN9 (varias personas apuntándose a la última plaza). Las peticiones
-     reales necesitan el token CSRF: leerlo del formulario, como hace el `Navegador` de integración, o crear la app
-     con `CSRF_ENABLED=False`. La app devuelve 503 si SQLite responde «database is locked»: decidir si cuenta como
-     resultado aceptable. Los invariantes en SQL de `tests/propiedades/test_reglas_de_reserva.py` se pueden
-     reutilizar para comprobar la base de datos después.
-   - *Estrés (Locust):* la decisión **D11 sigue como propuesta**; hay que confirmarla al empezar. Usar datos de demo
-     (`DATOS_DEMO=True`) y medir la mediana, el percentil 95, los errores y el número de usuarios a partir del cual se
-     degrada (O6). Se puede lanzar Locust sin interfaz (`--headless`) desde una prueba o como script aparte.
-2. **Iteración 7:** ejecución completa, cobertura final, resumen de fallos y, si el alumno lo pide, corrección de
-   FALLO-1 y FALLO-2.
-3. **Iteración 8:** rellenar `docs/05_informe_tecnico.md` (ahora es una plantilla), generar el PDF, revisar el README y
+1. **Iteración 7:** ejecución completa con informe HTML, cobertura final (la app ha cambiado: volver a medirla con
+   `-m "unitaria or integracion" --cov`), y resumen de fallos.
+2. **Iteración 8:** rellenar `docs/05_informe_tecnico.md` (ahora es una plantilla), generar el PDF, revisar el README y
    preparar la entrega (repositorio o zip). El zip está en `.gitignore`.
-4. **Validación del alumno:** D5–D43 en `docs/03_decisiones.md` están marcadas «☐» (sin validar). En `docs/02`, las
+3. **Validación del alumno:** D5–D55 (salvo D11 y D54, ya resueltas) en `docs/03_decisiones.md` están marcadas «☐» (sin validar). En `docs/02`, las
    entradas tienen «Valoración del alumno: *(pendiente)*».
 
 ## Cómo está montado (lo que hace falta saber para seguir)
 
-**Entorno:** Python 3.12 en `.venv`, con pytest 9 (limitado a `<10`, L3), pytest-cov, pytest-html, pytest-timeout,
+**Entorno:** Python 3.12 en `.venv` (3.13 en el Linux del alumno), con pytest 9 (limitado a `<10`, L3), pytest-cov, pytest-html, pytest-timeout,
 pytest-playwright con Chromium, Hypothesis, Locust, waitress y ruff. La configuración está en `pyproject.toml`:
 - `pythonpath = ["app", "."]` e `--import-mode=importlib`;
 - marcadores estrictos y tiempo máximo de 120 s por prueba;
@@ -103,12 +100,16 @@ pytest-playwright con Chromium, Hypothesis, Locust, waitress y ruff. La configur
 | `integracion/conftest.py` | `Navegador(app, ip)`: cliente HTTP con sesión propia y **CSRF activado**, con los métodos `token()`, `post()`, `reservar()`, `reservar_ok()` (devuelve el código y la clave) y `login_admin()`. Fixtures `nav`, `otro`, `admin` y `db`; funciones `texto`, `avisos` y `clave_en_avisos` |
 | `propiedades/conftest.py` | Perfiles de Hypothesis (`defecto`: 100 ejemplos y semilla fija; `exploracion`: 2000 aleatorios, con `HYPOTHESIS_PROFILE=exploracion`) y `base_de_datos_nueva()`, una base de datos por ejemplo (no usar fixtures de pytest por prueba con `@given`) |
 | `propiedades/test_reglas_de_reserva.py` | Máquina de estados `ReglasDelClub`: operaciones, oráculo (`motivos` y `comprobar_con_el_oraculo`), invariantes en SQL, reloj propio (`self.ahora`) y `registrar()` para contar los rechazos (`--hypothesis-show-statistics`) |
+| `concurrencia/conftest.py` | `Persona(url)`: sesión de `requests` con su token CSRF (`reservar`, `reservar_ok`, `post`); `a_la_vez(peticiones)` (barrera: las suelta juntas); `codigos()`; `comprobar_invariantes(db)` en SQL, que el fixture `db` ejecuta al terminar cada prueba; app con `LIMITE_ALTAS` y `LIMITE_CLAVE` altos y waitress con 16 hilos. Los invariantes (`comprobar_invariantes`, `se_solapan`) están en `ayudas.py` |
+| `estres/` | `locustfile.py` (lo ejecuta Locust en otro proceso, no pytest: perfiles `Visitante`, `Jugador` y `Administrador`; 10 s máximo por petición), `lanzador.py` (`app_de_estres`, con demo y sin límites; `ejecutar_locust()` → `Resultado` con mediana, P95, errores…) y `test_carga.py` (30 usuarios, 30 s) |
 | `interfaz/conftest.py` | Vigilancia de la consola (falla ante errores de JS o de la CSP; ignora los 4xx), navegador en español (`locale` + `--lang=es-ES`), fixture `otra_pagina` y funciones `reservar(page, servidor)`, `entrar_como_admin` y `aviso` |
 
-**Prueba de mutación:** `herramientas/mutaciones/` contiene un motor común (`motor.py`) y cuatro listas de fallos:
-`unitarias.py`, `integracion.py`, `interfaz.py` y `propiedades.py`. Se ejecutan sin argumentos, por ejemplo
+**Estrés escalonado:** `herramientas/estres.py [usuarios...] [--segundos N] [--conexiones N]` (por defecto, 1000 como producción) → `docs/evidencias/p13_estres/conexiones_N_resumen.md`.
+
+**Prueba de mutación:** `herramientas/mutaciones/` contiene un motor común (`motor.py`) y cinco listas de fallos:
+`unitarias.py`, `integracion.py`, `interfaz.py`, `propiedades.py` y `concurrencia.py`. Se ejecutan sin argumentos, por ejemplo
 `.venv\Scripts\python.exe herramientas\mutaciones\unitarias.py`. Copian `app/` en una carpeta temporal, así que la app
-real no se toca. Resultados actuales: 12/12, 12/12, 6/6 y 13/16 (ver L23). La de interfaz tarda unos 6 minutos; la de propiedades, unos 3.
+real no se toca. Resultados actuales: 12/12, 12/12, 6/6, 13/16 (ver L23) y 4/5 (ver L29). La de concurrencia prueba solo `test_peticiones_simultaneas.py` (L28). La de interfaz tarda unos 6 minutos; la de propiedades, unos 3.
 
 **Evidencias:** `docs/evidencias/pN_*` (logs, informes HTML de pytest y logs de mutación) y `docs/capturas/` (las
 capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para regenerar la cobertura:
@@ -129,17 +130,24 @@ capturas `pN_*` son de la IA y las `0N_prompt_respuesta.png`, del alumno). Para 
   operaciones dirigidas a ellos (L22).
 - En `herramientas/mutaciones/`, un mutante tiene que ser un texto que aparezca **exactamente una vez** en su archivo;
   si no, el motor lo marca como «NO APLICABLE».
+- En `herramientas/mutaciones/`, una prueba `xfail(strict=True)` en la carpeta probada puede dar un «detectado» falso (XPASS): excluirla (L28). El motor usa `-x`: solo muestra la primera prueba que detecta.
+- En concurrencia, no suponer un orden: si una salida compite con altas, las altas pueden llegar antes.
+- No usar `pkill -f` con un patrón que aparezca en la propia orden: se mata a sí misma.
+- Una prueba que comprueba la **clase** de una excepción no comprueba un requisito: usar `ErrorNegocio` y el mensaje (L30).
+- En estrés, Locust no cuenta las peticiones que nunca terminan: siempre con tiempo máximo, y comprobar que más
+  usuarios dan más peticiones por segundo (L31).
+- En el Linux del alumno, `pip` tiene configurado un índice privado: usar `PIP_INDEX_URL=https://pypi.org/simple` (L25).
 - Cada ejecución de la app crea `app/instance/`. Está en `.gitignore`, pero conviene borrarla al acabar.
 
 ## Avisos
 
-- El repositorio local y GitHub están al día. El commit y el push se hacen solo cuando el alumno los pide.
+- El repositorio local y GitHub están al día (prompt 15). El commit y el push se hacen solo cuando el alumno los pide.
 - Para seguir en otro ordenador: `git clone`, `.\instalar.ps1` y leer este archivo.
 - **Nunca subir** `instance/` (base de datos real y clave secreta), el enunciado `.docx` ni datos personales del
   alumno. Las capturas deben mostrar solo datos de prueba (`ana@example.com`, etc.).
 - **Haz capturas de la conversación sobre la marcha** (`docs/capturas/NN_prompt_respuesta.png`, numeradas en orden
-  de captura; `docs/capturas/LEEME.md` dice a qué prompt corresponde cada una). Hay de los prompts 1–5 y 9.
+  de captura; `docs/capturas/LEEME.md` dice a qué prompt corresponde cada una). Hay de los prompts 1–5, 9, 12 y 13.
 - **Antes de cada commit, revisar toda imagen nueva** de `docs/capturas/`, aunque no se mencione: no debe mostrar
   datos personales.
-- Ejecutar solo un tipo: `pytest -m unitaria` (o `integracion`, `interfaz`, `propiedades`, `entorno`…). Sin
-  navegador: `-m "not interfaz"` (unos 30 s). Para ver el navegador: `-m interfaz --headed --slowmo 300`.
+- Ejecutar solo un tipo: `pytest -m unitaria` (o `integracion`, `interfaz`, `propiedades`, `concurrencia`, `estres`,
+  `entorno`). Sin navegador: `-m "not interfaz"` (unos 2 min). Para ver el navegador: `-m interfaz --headed --slowmo 300`.

@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/javi/PycharmProjects/DesarrolloIAAct2/.venv/bin/python
+hypothesis profile 'default'
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.8.0-149-generic-x86_64-with-glibc2.35', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.173.3', 'timeout': '2.4.0', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'locust': '2.48.0', 'playwright': '0.10.0'}}
+rootdir: /home/javi/PycharmProjects/DesarrolloIAAct2
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.173.3, timeout-2.4.0, cov-7.1.0, html-4.2.0, metadata-3.1.1, locust-2.48.0, playwright-0.10.0
+timeout: 120.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 616 items / 576 deselected / 40 selected
+
+tests/concurrencia/test_limites_simultaneos.py::test_rn13_secuencial_la_sexta_reserva_de_la_misma_ip_se_rechaza PASSED [  2%]
+tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_reservas_simultaneas_de_la_misma_ip_no_superan_el_limite XFAIL [  5%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn1_de_20_personas_que_reservan_la_misma_franja_a_la_vez_solo_gana_una[0] PASSED [  7%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn1_de_20_personas_que_reservan_la_misma_franja_a_la_vez_solo_gana_una[1] PASSED [ 10%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn1_de_20_personas_que_reservan_la_misma_franja_a_la_vez_solo_gana_una[2] PASSED [ 12%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn1_de_reservas_que_se_solapan_en_parte_solo_se_aceptan_las_compatibles[0] PASSED [ 15%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn1_de_reservas_que_se_solapan_en_parte_solo_se_aceptan_las_compatibles[1] PASSED [ 17%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn1_de_reservas_que_se_solapan_en_parte_solo_se_aceptan_las_compatibles[2] PASSED [ 20%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_reservas_simultaneas_de_franjas_libres_distintas_se_aceptan_todas PASSED [ 22%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn4_una_persona_que_pide_6_reservas_del_mismo_dia_a_la_vez_solo_consigue_2[0] PASSED [ 25%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn4_una_persona_que_pide_6_reservas_del_mismo_dia_a_la_vez_solo_consigue_2[1] PASSED [ 27%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn4_una_persona_que_pide_6_reservas_del_mismo_dia_a_la_vez_solo_consigue_2[2] PASSED [ 30%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_una_persona_que_reserva_3_pistas_a_la_misma_hora_a_la_vez_solo_consigue_una[0] PASSED [ 32%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_una_persona_que_reserva_3_pistas_a_la_misma_hora_a_la_vez_solo_consigue_una[1] PASSED [ 35%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_una_persona_que_reserva_3_pistas_a_la_misma_hora_a_la_vez_solo_consigue_una[2] PASSED [ 37%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn12_un_email_nuevo_desde_5_navegadores_a_la_vez_solo_recibe_una_clave[0] PASSED [ 40%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn12_un_email_nuevo_desde_5_navegadores_a_la_vez_solo_recibe_una_clave[1] PASSED [ 42%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn12_un_email_nuevo_desde_5_navegadores_a_la_vez_solo_recibe_una_clave[2] PASSED [ 45%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn9_de_10_personas_que_se_apuntan_a_la_vez_solo_entran_3[0] PASSED [ 47%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn9_de_10_personas_que_se_apuntan_a_la_vez_solo_entran_3[1] PASSED [ 50%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn9_de_10_personas_que_se_apuntan_a_la_vez_solo_entran_3[2] PASSED [ 52%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_una_persona_que_se_apunta_a_3_partidos_a_la_misma_hora_solo_entra_en_uno[0] PASSED [ 55%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_una_persona_que_se_apunta_a_3_partidos_a_la_misma_hora_solo_entra_en_uno[1] PASSED [ 57%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_una_persona_que_se_apunta_a_3_partidos_a_la_misma_hora_solo_entra_en_uno[2] PASSED [ 60%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_reservar_una_pista_y_apuntarse_a_un_partido_a_la_misma_hora_a_la_vez_solo_sale_uno[0] PASSED [ 62%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_reservar_una_pista_y_apuntarse_a_un_partido_a_la_misma_hora_a_la_vez_solo_sale_uno[1] PASSED [ 65%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_reservar_una_pista_y_apuntarse_a_un_partido_a_la_misma_hora_a_la_vez_solo_sale_uno[2] PASSED [ 67%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_reservar_una_pista_y_apuntarse_a_un_partido_a_la_misma_hora_a_la_vez_solo_sale_uno[3] PASSED [ 70%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_rn8_reservar_una_pista_y_apuntarse_a_un_partido_a_la_misma_hora_a_la_vez_solo_sale_uno[4] PASSED [ 72%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_una_reserva_cancelada_5_veces_a_la_vez_se_cancela_una_sola_vez[0] PASSED [ 75%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_una_reserva_cancelada_5_veces_a_la_vez_se_cancela_una_sola_vez[1] PASSED [ 77%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_una_reserva_cancelada_5_veces_a_la_vez_se_cancela_una_sola_vez[2] PASSED [ 80%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_cancelar_y_reservar_la_misma_franja_a_la_vez_deja_la_base_de_datos_coherente[0] PASSED [ 82%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_cancelar_y_reservar_la_misma_franja_a_la_vez_deja_la_base_de_datos_coherente[1] PASSED [ 85%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_cancelar_y_reservar_la_misma_franja_a_la_vez_deja_la_base_de_datos_coherente[2] PASSED [ 87%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_cancelar_y_reservar_la_misma_franja_a_la_vez_deja_la_base_de_datos_coherente[3] PASSED [ 90%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_cancelar_y_reservar_la_misma_franja_a_la_vez_deja_la_base_de_datos_coherente[4] PASSED [ 92%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_si_alguien_sale_de_un_partido_completo_mientras_5_intentan_entrar_entra_como_mucho_uno[0] PASSED [ 95%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_si_alguien_sale_de_un_partido_completo_mientras_5_intentan_entrar_entra_como_mucho_uno[1] PASSED [ 97%]
+tests/concurrencia/test_peticiones_simultaneas.py::test_si_alguien_sale_de_un_partido_completo_mientras_5_intentan_entrar_entra_como_mucho_uno[2] PASSED [100%]
+
+- Generated html report: file:///home/javi/PycharmProjects/DesarrolloIAAct2/docs/evidencias/p12_informe_concurrencia.html -
+=========================== short test summary info ============================
+XFAIL tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_reservas_simultaneas_de_la_misma_ip_no_superan_el_limite - FALLO-3 (docs/04): el límite se comprueba al empezar la petición y se cuenta al terminar; las peticiones simultáneas pasan todas la comprobación
+================ 39 passed, 576 deselected, 1 xfailed in 26.21s ================

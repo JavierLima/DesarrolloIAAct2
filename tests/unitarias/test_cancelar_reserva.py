@@ -40,7 +40,8 @@ def test_el_email_se_acepta_con_mayusculas(db, reserva):
 
 def test_con_otro_email_no_se_cancela(db, reserva):
     codigo, clave = reserva
-    with pytest.raises(sv.ReservaError):
+    # La clase del error no es un requisito (prompt 13: cambió al corregir FALLO-1); el rechazo y el mensaje, sí.
+    with pytest.raises(sv.ErrorNegocio, match="No existe ninguna reserva con ese código, email y clave"):
         sv.cancelar_reserva(db, codigo, "otra@example.com", AHORA, clave=clave)
     assert sv.obtener_reserva(db, codigo)["estado"] == "activa"
 
@@ -77,7 +78,7 @@ def test_el_error_de_clave_no_revela_que_el_codigo_y_el_email_existen(db, reserv
 
 
 def test_un_codigo_inexistente_da_error(db):
-    with pytest.raises(sv.ReservaError):
+    with pytest.raises(sv.ErrorNegocio, match="No existe ninguna reserva con ese código, email y clave"):
         sv.cancelar_reserva(db, "PR-ZZZZZZ", "ana@example.com", AHORA)
 
 

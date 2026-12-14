@@ -1,0 +1,23 @@
+=== Pruebas de FALLO-1, FALLO-2 y FALLO-3 contra la app ORIGINAL (commit 7292bc8, antes de corregir) ===
+FAILED tests/integracion/test_jugador_web.py::test_el_limite_de_intentos_no_revela_si_la_reserva_existe
+FAILED tests/integracion/test_jugador_web.py::test_el_limite_de_intentos_al_salir_no_revela_quien_esta_apuntado
+FAILED tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_reservas_simultaneas_de_la_misma_ip_no_superan_el_limite
+FAILED tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_intentos_fallidos_simultaneos_de_la_misma_ip_no_superan_el_limite[clave de jugador]
+FAILED tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/]
+5 failed, 8 passed in 42.20s
+
+=== Las mismas pruebas contra la app CORREGIDA (prompt 13) ===
+PASSED tests/integracion/test_jugador_web.py::test_el_limite_de_intentos_no_revela_si_la_reserva_existe
+PASSED tests/integracion/test_jugador_web.py::test_el_limite_de_intentos_al_salir_no_revela_quien_esta_apuntado
+PASSED tests/concurrencia/test_limites_simultaneos.py::test_rn13_tantas_reservas_simultaneas_como_el_limite_se_aceptan_todas
+PASSED tests/concurrencia/test_limites_simultaneos.py::test_rn13_secuencial_la_sexta_reserva_de_la_misma_ip_se_rechaza
+PASSED tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_reservas_simultaneas_de_la_misma_ip_no_superan_el_limite
+PASSED tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_intentos_fallidos_simultaneos_de_la_misma_ip_no_superan_el_limite[clave de jugador]
+PASSED tests/concurrencia/test_limites_simultaneos.py::test_rn13_15_intentos_fallidos_simultaneos_de_la_misma_ip_no_superan_el_limite[contrase\xf1a de admin]
+PASSED tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/]
+PASSED tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/reservar?pista=1&fecha=2026-12-16&inicio=600]
+PASSED tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/mis-reservas]
+PASSED tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/cancelar]
+PASSED tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/partidos]
+PASSED tests/interfaz/test_accesibilidad_y_movil.py::test_los_campos_tienen_etiqueta[chromium-/admin/login]
+13 passed in 34.04s

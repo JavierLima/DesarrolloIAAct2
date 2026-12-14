@@ -53,8 +53,7 @@ def test_reservar_solo_con_el_teclado(page, servidor):
 
 
 @pytest.mark.parametrize("ruta", [
-    pytest.param("/", marks=pytest.mark.xfail(strict=True, reason="FALLO-2 (docs/04): el selector de fecha de la "
-                                                                   "portada no tiene etiqueta ni aria-label")),
+    "/",    # FALLO-2 (docs/04): el selector de fecha de la portada no tenía etiqueta; corregido en el prompt 13
     f"/reservar?pista=1&fecha={MANANA}&inicio=600", "/mis-reservas", "/cancelar", "/partidos", "/admin/login",
 ])
 def test_los_campos_tienen_etiqueta(page, servidor, ruta):

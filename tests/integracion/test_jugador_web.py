@@ -111,10 +111,9 @@ def test_una_clave_incorrecta_y_un_codigo_inexistente_responden_igual(nav, otro)
     assert avisos(clave_mal) == avisos(no_existe)
 
 
-@pytest.mark.xfail(strict=True, reason="FALLO-1 (docs/04): el límite de intentos solo cuenta las claves "
-                                       "incorrectas de reservas que existen, así que el 429 delata que existen")
 def test_el_limite_de_intentos_no_revela_si_la_reserva_existe(app, nav):
-    """Tras 10 intentos fallidos, la respuesta debe ser la misma exista o no la reserva."""
+    """Tras 10 intentos fallidos, la respuesta debe ser la misma exista o no la reserva (FALLO-1, corregido en el
+    prompt 13)."""
     from tests.integracion.conftest import Navegador
 
     codigo, _ = nav.reservar_ok()
@@ -191,6 +190,21 @@ def test_una_reserva_que_no_es_partido_da_404(nav):
     codigo, _ = nav.reservar_ok()
     assert nav.get(f"/partidos/{codigo}").status_code == 404
     assert nav.post(f"/partidos/{codigo}", jugador(1)).status_code == 404
+
+
+def test_el_limite_de_intentos_al_salir_no_revela_quien_esta_apuntado(app, partido):
+    """FALLO-1, en «salir de un partido» (prompt 13): tras 10 intentos con una clave incorrecta, la respuesta debe
+    ser la misma tanto si el email está apuntado al partido como si no."""
+    from tests.integracion.conftest import Navegador
+
+    assert Navegador(app).post(f"/partidos/{partido}", jugador(1)).status_code == 302
+    respuestas = {}
+    casos = [("apuntado", "j1@example.com", "198.51.100.3"), ("no", "nadie@example.com", "198.51.100.4")]
+    for caso, email, ip in casos:
+        atacante = Navegador(app, ip=ip)
+        respuestas[caso] = [atacante.post(f"/partidos/{partido}/salir", {"email": email, "clave": "AAAA-BBBB"})
+                            .status_code for _ in range(12)]
+    assert respuestas["apuntado"] == respuestas["no"]
 
 
 def test_el_partido_aparece_en_mis_reservas_de_quien_se_apunta(otro, partido):

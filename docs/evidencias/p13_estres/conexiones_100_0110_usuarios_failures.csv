@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/partidos,"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='127.0.0.1', port=39381): Read timed out. (read timeout=10)""))",3,2026-12-14T10:44:57Z,2026-12-14T10:45:08Z
+GET,/?fecha=[día],"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='127.0.0.1', port=39381): Read timed out. (read timeout=10)""))",17,2026-12-14T10:44:57Z,2026-12-14T10:45:10Z
+GET,/reservar [formulario],CatchResponseError('código 0'),4,2026-12-14T10:44:57Z,2026-12-14T10:45:09Z

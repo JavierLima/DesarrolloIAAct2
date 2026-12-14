@@ -173,7 +173,7 @@ def test_para_salir_hace_falta_la_clave(db, con_jugador):
 
 def test_no_puede_salir_quien_no_esta_apuntado(db, con_jugador):
     codigo, _ = con_jugador
-    with pytest.raises(sv.PartidoError):
+    with pytest.raises(sv.ErrorNegocio, match="No estás apuntado a ese partido"):
         sv.salir_partido(db, codigo, "j2@example.com", AHORA, identificado=True)
 
 
