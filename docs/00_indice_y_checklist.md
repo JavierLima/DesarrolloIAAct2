@@ -45,6 +45,6 @@ Para reanudar el trabajo otro día, consulta [`ESTADO.md`](../ESTADO.md) en la r
 
 **Criterio 5: organización y presentación (10 %)**
 - [ ] Informe final en PDF
-- [ ] Código de pruebas en un repositorio público o en `.zip`
+- [x] Código de pruebas en un repositorio público: https://github.com/JavierLima/DesarrolloIAAct2
 - [x] `README.md` con las instrucciones de ejecución del entorno de pruebas
 - [x] `requirements.txt` con las dependencias

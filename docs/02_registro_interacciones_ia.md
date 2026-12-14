@@ -304,6 +304,33 @@ seguridad (CSP) la hace fallar, aunque el recorrido haya ido bien.
 
 ---
 
+## Prompt 6: subir el proyecto a GitHub
+**Fecha:** 14/12/2026 · **Tipo:** control de versiones
+
+**Alumno:**
+> git remote add origin https://github.com/JavierLima/DesarrolloIAAct2.git
+> git branch -M main
+> git push -u origin main
+
+**Asistente:** no hizo preguntas. Vio que la carpeta aún no era un repositorio de git, así que los comandos no podían
+funcionar tal cual: `git branch -M main` falla sin ningún commit. Antes de subir nada, revisó qué entraría:
+- que no entraran `instance/` (base de datos real y clave secreta), el enunciado `.docx` ni bases de datos;
+- que no apareciera el email del alumno ni la reserva real de la actividad 1.
+
+Después inicializó el repositorio, hizo un primer commit con todo lo hecho en los prompts 1 a 5 y ejecutó los tres
+comandos del alumno.
+
+**Archivos creados o cambiados:** repositorio de git (`.git/`); este registro, `ESTADO.md` y `docs/00`.
+
+**Verificación:** `git push` correcto: rama `main` creada en GitHub y enlazada con `origin/main`. Se subieron 98
+archivos.
+
+**Problemas:** ninguno. Git avisa de que convertirá los finales de línea LF a CRLF en Windows; no afecta al contenido.
+
+**Valoración del alumno:** *(pendiente)*
+
+---
+
 <!-- PLANTILLA para nuevas entradas (el asistente la rellena tras cada prompt)
 
 ## Prompt N: título corto

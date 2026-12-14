@@ -1,6 +1,6 @@
 # Estado del proyecto (para reanudar)
 
-**Última actualización:** 14/12/2026, tras el prompt 5.
+**Última actualización:** 14/12/2026, tras el prompt 6.
 **Actividad:** *Actividad 2: Generación de entornos de pruebas y casos de test asistidos por IA* (enunciado en
 `psuiadesoft02_act2.docx`, que no se publica).
 
@@ -18,6 +18,7 @@ en `docs/02_registro_interacciones_ia.md`, no modificar la app y responder en es
 | 3 | **328 pruebas unitarias** (`tests/unitarias/`), todas superadas. Lógica de negocio cubierta entre el 99 y el 100 %. Prueba de mutación manual: 12 de 12 fallos introducidos detectados. Ningún fallo de la app encontrado. |
 | 4 | **165 pruebas de integración** (`tests/integracion/`): 164 superadas y 1 fallo conocido. Cobertura total del 99 %. Mutación de la capa web: 12 de 12. **Primer fallo real de la app: FALLO-1** (el límite de intentos delata si una reserva existe; gravedad baja). |
 | 5 | **42 pruebas de interfaz** con Playwright (`tests/interfaz/`): 41 superadas y 1 fallo conocido. Mutación de la interfaz: 6 de 6. **FALLO-2**: el selector de fecha de la portada no tiene etiqueta accesible (gravedad baja). |
+| 6 | Proyecto subido a GitHub: https://github.com/JavierLima/DesarrolloIAAct2 (rama `main`). |
 
 **El entorno funciona.** Hay pruebas unitarias, de integración y de interfaz; faltan propiedades, concurrencia y estrés.
 
